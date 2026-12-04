@@ -308,16 +308,86 @@ def map_farsh_for_edition(cfg: EditionConfig, src_farsh_dir: str, out_farsh_dir:
     print(f"Mapped Farsh for '{cfg.edition_id}': {pages_done} pages, {items_total} items -> {out_farsh_dir} ({time.time()-t0:.1f}s)")
 
 
+DEFAULT_FARSH_DB = r'D:\Qeraat\QuranData\farsh.db'
+
+
+def export_farsh_to_db(farsh_dir: str, db_path: str, table_name: str):
+    """Export per-page Farsh JSON files into farsh.db matching the shmrly/madina table schema."""
+    if not table_name.isidentifier():
+        raise ValueError(f"Invalid SQLite table name: {table_name!r}")
+    t0 = time.time()
+    page_files = []
+    for fname in os.listdir(farsh_dir):
+        if fname.endswith('.json'):
+            stem = fname[:-5]
+            if stem.isdigit():
+                page_files.append((int(stem), os.path.join(farsh_dir, fname)))
+    page_files.sort(key=lambda pair: pair[0])
+
+    rows = []
+    for page_num, fpath in page_files:
+        with open(fpath, 'r', encoding='utf-8') as f:
+            items = json.load(f)
+        for it in items:
+            rows.append((
+                str(it['q']),
+                page_num,
+                str(it['c']),
+                float(it['x']),
+                float(it['y']),
+                float(it['w']),
+                str(it.get('s') or 'S'),
+                str(it.get('circ') or ''),
+            ))
+
+    conn = sqlite3.connect(db_path)
+    try:
+        cur = conn.cursor()
+        cur.execute(f'DROP TABLE IF EXISTS "{table_name}"')
+        cur.execute(
+            f'CREATE TABLE "{table_name}" (\n'
+            '\t"qaree"\tTEXT,\n'
+            '\t"page_number"\tINTEGER,\n'
+            '\t"color"\tTEXT,\n'
+            '\t"x"\tREAL,\n'
+            '\t"y"\tREAL,\n'
+            '\t"width"\tREAL,\n'
+            '\t"style"\tTEXT,\n'
+            '\t"circle"\tTEXT\n'
+            ')'
+        )
+        cur.executemany(
+            f'INSERT INTO "{table_name}" '
+            '("qaree", "page_number", "color", "x", "y", "width", "style", "circle") '
+            'VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            rows,
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+    print(
+        f"Exported table '{table_name}' into {db_path}: "
+        f"{len(page_files)} pages, {len(rows)} rows ({time.time()-t0:.2f}s)"
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description='Map Shamrly Farsh coordinates to a Shamrly-layout target edition.')
     parser.add_argument('--edition', required=True, choices=list(EDITIONS.keys()))
     parser.add_argument('--src', default=os.path.join(BOOKS_FARSH_ROOT, 'shmrly'))
     parser.add_argument('--out', default='')
+    parser.add_argument('--export-db', default='', help=f'Optional SQLite DB path (e.g. {DEFAULT_FARSH_DB}) to export table')
+    parser.add_argument('--table', default='', help='Target SQLite table name (defaults to --edition)')
+    parser.add_argument('--db-only', action='store_true', help='Skip JSON mapping and only export existing --out JSONs to --export-db')
     args = parser.parse_args()
 
     cfg = EDITIONS[args.edition]
     out_dir = args.out or os.path.join(BOOKS_FARSH_ROOT, cfg.edition_id)
-    map_farsh_for_edition(cfg, args.src, out_dir)
+    if not args.db_only:
+        map_farsh_for_edition(cfg, args.src, out_dir)
+    if args.export_db:
+        export_farsh_to_db(out_dir, args.export_db, args.table or cfg.edition_id)
 
 
 if __name__ == '__main__':
