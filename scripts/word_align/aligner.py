@@ -1,5 +1,4 @@
 """Core PAW-based Dynamic Programming Forced Aligner for Arabic Mushaf pages."""
-import math
 import os
 from typing import Dict, List, Optional, Tuple
 import numpy as np
@@ -13,6 +12,7 @@ from .anchors import (
     detect_medallions,
     find_medallion_by_template,
     detect_rub_stars,
+    find_extra_rub_stars_on_line,
     detect_sajdahs,
 )
 
@@ -43,14 +43,14 @@ def extract_line_paws(
     core_lo = max(0, y_base - int(round(30 * scale_y)))
     core_hi = min(sh, y_base + int(round(18 * scale_y)))
     tall_thresh = int(round(48 * scale_y))
-    min_core_px = int(round(88 * scale_y * scale_y))
-    min_thin_px = int(round(42 * scale_y * scale_y))
-    min_thin_h = int(round(27 * scale_y))
-    min_large_area = int(round(440 * scale_y * scale_y))
+    min_core_px = max(12, int(round(82 * scale_y * scale_y)))
+    min_thin_px = max(8, int(round(38 * scale_y * scale_y)))
+    min_thin_h = max(12, int(round(26 * scale_y)))
+    min_large_area = max(60, int(round(420 * scale_y * scale_y)))
 
     for i in range(1, num):
         x, y, w, h, area = stats[i]
-        if area < 15:
+        if area < 12:
             continue
         comp_mask = (lbl[y:y + h, x:x + w] == i)
         oy0 = max(y, core_lo)
@@ -65,20 +65,19 @@ def extract_line_paws(
         if not is_paw:
             continue
 
-        # Count tall vertical strokes in this PAW
-        any_col = comp_mask.any(axis=0)
-        top_y = np.where(any_col, np.argmax(comp_mask, axis=0) + y, y_base)
-        tall_cols = (y_base - top_y) >= tall_thresh
         tall_cnt = 0
-        in_run = False
-        for tc in tall_cols:
-            if tc and not in_run:
-                tall_cnt += 1
-                in_run = True
-            elif not tc:
-                in_run = False
+        if h >= int(round(40 * scale_y)):
+            any_col = comp_mask.any(axis=0)
+            top_y = np.where(any_col, np.argmax(comp_mask, axis=0) + y, y_base)
+            tall_cols = (y_base - top_y) >= tall_thresh
+            in_run = False
+            for tc in tall_cols:
+                if tc and not in_run:
+                    tall_cnt += 1
+                    in_run = True
+                elif not tc:
+                    in_run = False
 
-        # Is this PAW a standalone Alif-like vertical stroke?
         is_alif_like = (tall_cnt == 1 and w <= int(round(38 * scale_y)) and h >= int(round(45 * scale_y)))
 
         if oy1 > oy0 and core_px > 0:
@@ -101,8 +100,29 @@ def extract_line_paws(
             'is_alif_like': is_alif_like,
         })
 
-    paws.sort(key=lambda p: -p['cx'])
-    return paws, strip
+    # Filter out dots / tashkeel / small diacritics that passed core_px in crisp bold fonts:
+    # A small non-tall CC horizontally nested inside a wider PAW (and not overlapping it vertically
+    # at the same baseline core, or much smaller in area) belongs to that host PAW, not a new PAW.
+    filtered_paws = []
+    for idx_p, p in enumerate(paws):
+        is_nested_diacritic = False
+        if not p['is_alif_like'] and p['tall'] == 0 and p['w'] <= int(round(48 * scale_y)) and p['h'] <= int(round(36 * scale_y)):
+            for idx_q, q in enumerate(paws):
+                if idx_p == idx_q:
+                    continue
+                if (
+                    p['x0'] >= q['x0'] - int(round(4 * scale_y))
+                    and p['x1'] <= q['x1'] + int(round(4 * scale_y))
+                    and p['area'] < q['area'] * 0.55
+                    and q['w'] >= p['w'] * 1.15
+                ):
+                    is_nested_diacritic = True
+                    break
+        if not is_nested_diacritic:
+            filtered_paws.append(p)
+
+    filtered_paws.sort(key=lambda p: -p['cx'])
+    return filtered_paws, strip
 
 
 def _split_paw_at_valley(paw: Dict, strip: np.ndarray) -> Tuple[Dict, Dict]:
@@ -142,11 +162,9 @@ def align_segment_dp(
     seg_x_left: float,
     seg_x_right: float,
     W_img: int,
+    use_prior_x: bool = True,
 ) -> Tuple[List[Tuple[int, int]], float]:
-    """
-    Align M words (RTL) to K PAWs (RTL) using Dynamic Programming.
-    Returns (list of (x0, x1) spans, average per-word DP cost).
-    """
+    """Align M words (RTL) to K PAWs (RTL) using Dynamic Programming."""
     M = len(words)
     if M == 0:
         return [], 0.0
@@ -187,7 +205,11 @@ def align_segment_dp(
         starts_alif = w['starts_alif']
         starts_tall = w['starts_tall']
         exp_w_px = seg_span * (w['weight'] / tot_weight)
-        prior_cx = (w['old_x'] + 0.5 * w['old_w']) * W_img if (w['old_x'] is not None and w['old_w'] is not None) else None
+        prior_cx = (
+            (w['old_x'] + 0.5 * w['old_w']) * W_img
+            if (use_prior_x and w['old_x'] is not None and w['old_w'] is not None)
+            else None
+        )
 
         k_min = m
         k_max = K - (M - m)
@@ -204,7 +226,6 @@ def align_segment_dp(
                 span_cx = 0.5 * (span_x0 + span_x1)
                 span_tall = sum(paws[p]['tall'] for p in range(a, k))
 
-                # 1. PAW count cost
                 diff_p = abs(cnt - exp_p)
                 if diff_p == 0:
                     cost_paw = 0.0
@@ -213,25 +234,22 @@ def align_segment_dp(
                 else:
                     cost_paw = 3.2 + (diff_p - 1) * 8.0
 
-                # 2. Kashida-tolerant width cost
                 ratio = span_w / max(15.0, exp_w_px)
                 if ratio < 1.0:
                     cost_w = ((1.0 - ratio) ** 2) * 5.0
                 else:
                     cost_w = min(2.0, (ratio - 1.0) * 1.15)
 
-                # 3. Tall stroke count + initial Alif/tall alignment
                 cost_tall = abs(span_tall - exp_tall) * 0.85
                 first_paw = paws[a]
                 if starts_alif:
                     if first_paw['is_alif_like']:
-                        cost_tall -= 1.2  # Strong bonus for matching leading Alif!
+                        cost_tall -= 1.25
                     elif first_paw['tall'] == 0:
                         cost_tall += 1.4
                 elif not starts_tall and first_paw['is_alif_like']:
-                    cost_tall += 1.3  # Penalize stealing a leading Alif from the next/prev word!
+                    cost_tall += 1.35
 
-                # 4. Boundary gap bonus/penalty
                 cost_gap = 0.0
                 if m > 1:
                     g = gaps[a - 1]
@@ -240,9 +258,9 @@ def align_segment_dp(
                     elif g < 0:
                         cost_gap = 1.0
                     else:
-                        cost_gap = -min(g, 18.0) * 0.14
+                        gap_w = 0.17 if not use_prior_x else 0.14
+                        cost_gap = -min(g, 20.0) * gap_w
 
-                # 5. Weak prior from old x (optional, zero when no prior exists)
                 cost_prior = 0.0
                 if prior_cx is not None:
                     cost_prior = min(2.0, abs(span_cx - prior_cx) / 250.0) * 0.55
@@ -276,6 +294,26 @@ def align_segment_dp(
     return spans, avg_cost
 
 
+def _reorder_adjacent_anchors_rtl(ltoks: List[Dict], anchor_map: Dict[int, Dict]) -> List[Dict]:
+    """Sort contiguous matched hard-anchor runs in strict RTL visual order (decreasing cx)."""
+    out = list(ltoks)
+    i = 0
+    n = len(out)
+    while i < n:
+        if out[i]['row_idx'] in anchor_map:
+            j = i + 1
+            while j < n and out[j]['row_idx'] in anchor_map:
+                j += 1
+            if j - i > 1:
+                run = out[i:j]
+                run.sort(key=lambda t: -anchor_map[t['row_idx']]['cx'])
+                out[i:j] = run
+            i = j
+        else:
+            i += 1
+    return out
+
+
 def align_page(
     pnum: int,
     rows: List[Tuple],
@@ -283,18 +321,20 @@ def align_page(
     templates: Dict[str, Optional[np.ndarray]],
     cfg: EditionConfig,
 ) -> Dict:
-    """
-    Align all tokens on page `pnum`.
-    `rows`: list of (wordindex, surah, ayah, wordsno, aya_index, word, rawword, old_x, old_y, old_w)
-    Returns dict with aligned word entries + QA metrics.
-    """
+    """Align all tokens on page `pnum`."""
+    is_ornamental = pnum in cfg.ornamental_pages
     img_path = os.path.join(cfg.pages_dir, f'{pnum}.png')
-    black, red, W, H = load_ink_masks(img_path, cfg)
+    black, red, W, H = load_ink_masks(img_path, cfg, is_ornamental=is_ornamental)
     scale_y = H / float(cfg.ref_height)
 
-    lines = detect_lines(black, cfg)
-    medallions = detect_medallions(black, lines, cfg)
+    lines = detect_lines(black, cfg, is_ornamental=is_ornamental)
+    medallions = detect_medallions(
+        black, red, lines, cfg,
+        is_ornamental=is_ornamental,
+        orn_med_tmpl=templates.get('orn_medallion'),
+    )
 
+    orn_overrides = cfg.ornamental_line_overrides.get(pnum, {})
     uthmani_cache: Dict[int, List[str]] = {}
     tokens = []
     expected_rubs = []
@@ -302,10 +342,17 @@ def align_page(
     expected_meds = 0
 
     for idx, row in enumerate(rows):
-        wi, s, a, wn, aidx, word, rawword, ox, oy, ow = row
+        if len(row) >= 12:
+            wi, s, a, wn, aidx, word, rawword, mshfword, lineno, ox, oy, ow = row[:12]
+        else:
+            wi, s, a, wn, aidx, word, rawword, ox, oy, ow = row
+            mshfword, lineno = None, None
+
+        eff_lineno = orn_overrides.get((wi, wn), lineno)
         tok = {
             'row_idx': idx, 'id': wi, 's': s, 'a': a, 'n': wn, 'ayaIdx': aidx,
-            'word': word, 'rawword': rawword,
+            'word': word, 'rawword': rawword, 'mshfword': mshfword,
+            'lineno': eff_lineno,
             'old_x': ox, 'old_y': oy, 'old_w': ow,
         }
         if wn == 1001:
@@ -315,10 +362,13 @@ def align_page(
         elif wn == 999:
             expected_meds += 1
         else:
-            if aidx not in uthmani_cache:
-                uthmani_cache[aidx] = get_uthmani_words_for_ayah(quran_text, aidx)
-            u_list = uthmani_cache[aidx]
-            u_word = u_list[wn - 1] if (1 <= wn <= len(u_list)) else (word or rawword or '')
+            if mshfword:
+                u_word = mshfword
+            else:
+                if aidx not in uthmani_cache:
+                    uthmani_cache[aidx] = get_uthmani_words_for_ayah(quran_text, aidx)
+                u_list = uthmani_cache[aidx]
+                u_word = u_list[wn - 1] if (1 <= wn <= len(u_list)) else (word or rawword or '')
             feats = get_word_features(u_word)
             tok.update(feats)
             tok['uthmani'] = u_word
@@ -327,20 +377,44 @@ def align_page(
     rub_by_row = detect_rub_stars(black, lines, expected_rubs, templates.get('rub'), cfg)
     saj_by_row = detect_sajdahs(red, black, lines, expected_sajdahs, templates.get('sajdah'), cfg)
 
-    # Group tokens into DB lines by old_y (or fallback if no old_y)
+    use_lineno_grouping = bool(cfg.line_col or orn_overrides)
     db_lines: List[Dict] = []
-    for tok in tokens:
-        ty = tok['old_y'] if tok['old_y'] is not None else 0.0
-        if not db_lines or abs(ty - db_lines[-1]['y']) > 0.022:
-            db_lines.append({'y': ty, 'tokens': [tok]})
-        else:
-            db_lines[-1]['tokens'].append(tok)
+    if use_lineno_grouping:
+        by_ln: Dict[int, List[Dict]] = {}
+        for tok in tokens:
+            ln_num = int(tok['lineno']) if tok['lineno'] is not None else 1
+            by_ln.setdefault(ln_num, []).append(tok)
+        for ln_num in sorted(by_ln.keys()):
+            ys = [t['old_y'] for t in by_ln[ln_num] if t['old_y'] is not None]
+            db_lines.append({
+                'lineno': ln_num,
+                'y': float(np.median(ys)) if ys else 0.0,
+                'tokens': by_ln[ln_num],
+            })
+    else:
+        for tok in tokens:
+            ty = tok['old_y'] if tok['old_y'] is not None else 0.0
+            if not db_lines or abs(ty - db_lines[-1]['y']) > 0.022:
+                db_lines.append({'lineno': len(db_lines) + 1, 'y': ty, 'tokens': [tok]})
+            else:
+                db_lines[-1]['tokens'].append(tok)
 
-    # Map each db_line to closest detected image line
-    for dbl in db_lines:
-        target_y = (dbl['y'] - 0.022) * H
-        best_li = min(range(len(lines)), key=lambda li: abs(lines[li]['y_base'] - target_y))
-        dbl['img_line_idx'] = best_li
+    if is_ornamental and len(lines) == len(db_lines):
+        for idx, dbl in enumerate(db_lines):
+            dbl['img_line_idx'] = idx
+    elif cfg.line_y_centers and use_lineno_grouping and not is_ornamental:
+        grid_to_li = {ln['grid_line']: li for li, ln in enumerate(lines)}
+        for dbl in db_lines:
+            ln_num = dbl['lineno']
+            if ln_num in grid_to_li:
+                dbl['img_line_idx'] = grid_to_li[ln_num]
+            else:
+                target_y = cfg.line_y_centers[min(len(cfg.line_y_centers) - 1, max(0, ln_num - 1))] * H
+                dbl['img_line_idx'] = min(range(len(lines)), key=lambda li: abs(lines[li]['y_base'] - target_y))
+    else:
+        for dbl in db_lines:
+            target_y = (dbl['y'] - 0.022) * H
+            dbl['img_line_idx'] = min(range(len(lines)), key=lambda li: abs(lines[li]['y_base'] - target_y))
 
     meds_by_line: Dict[int, List[Dict]] = {}
     for m in medallions:
@@ -348,14 +422,81 @@ def align_page(
     for li in meds_by_line:
         meds_by_line[li].sort(key=lambda m: -m['cx'])
 
-    new_boxes: Dict[int, Tuple[int, int, int, int, float]] = {}  # row_idx -> (x0, y0, x1, y1, conf)
+    if use_lineno_grouping and not is_ornamental:
+        li_to_dbl_idx = {dbl['img_line_idx']: idx for idx, dbl in enumerate(db_lines)}
+        for anchor_dict in (saj_by_row, rub_by_row):
+            for ridx, ab in anchor_dict.items():
+                target_dbl_idx = li_to_dbl_idx.get(ab['line_idx'])
+                if target_dbl_idx is None:
+                    continue
+                cur_dbl_idx = None
+                tok_obj = None
+                for d_idx, dbl in enumerate(db_lines):
+                    for t in dbl['tokens']:
+                        if t['row_idx'] == ridx:
+                            cur_dbl_idx = d_idx
+                            tok_obj = t
+                            break
+                    if tok_obj is not None:
+                        break
+                if cur_dbl_idx is not None and cur_dbl_idx != target_dbl_idx:
+                    db_lines[cur_dbl_idx]['tokens'].remove(tok_obj)
+                    if target_dbl_idx < cur_dbl_idx:
+                        # Moved up to previous line:
+                        # - If Rub' (1001) has same (s, a) as words on that line, insert BEFORE its first word (wordsno=1)
+                        # - Otherwise insert right after the last token of same (s, a) (e.g., medallion 999)
+                        tgt_toks = db_lines[target_dbl_idx]['tokens']
+                        ins_pos = len(tgt_toks)
+                        if tok_obj['n'] == 1001:
+                            first_same = next(
+                                (k_i for k_i, tk in enumerate(tgt_toks)
+                                 if tk['s'] == tok_obj['s'] and tk['a'] == tok_obj['a'] and tk['n'] == 1),
+                                None,
+                            )
+                            if first_same is not None:
+                                ins_pos = first_same
+                            else:
+                                for k_i in range(len(tgt_toks) - 1, -1, -1):
+                                    if tgt_toks[k_i]['s'] == tok_obj['s'] and tgt_toks[k_i]['a'] == tok_obj['a']:
+                                        ins_pos = k_i + 1
+                                        break
+                        else:
+                            for k_i in range(len(tgt_toks) - 1, -1, -1):
+                                if tgt_toks[k_i]['s'] == tok_obj['s'] and tgt_toks[k_i]['a'] == tok_obj['a']:
+                                    ins_pos = k_i + 1
+                                    break
+                        tgt_toks.insert(ins_pos, tok_obj)
+                    else:
+                        # Moved down to next line -> belongs at the right start of that line
+                        db_lines[target_dbl_idx]['tokens'].insert(0, tok_obj)
+
+        for d_idx in range(len(db_lines) - 1):
+            cur_dbl = db_lines[d_idx]
+            nxt_dbl = db_lines[d_idx + 1]
+            cur_999 = [t for t in cur_dbl['tokens'] if t['n'] == 999]
+            nxt_999 = [t for t in nxt_dbl['tokens'] if t['n'] == 999]
+            cur_meds = meds_by_line.get(cur_dbl['img_line_idx'], [])
+            nxt_meds = meds_by_line.get(nxt_dbl['img_line_idx'], [])
+            if (
+                len(cur_999) == len(cur_meds) + 1
+                and len(nxt_999) == len(nxt_meds) - 1
+                and cur_dbl['tokens']
+            ):
+                last_999 = cur_999[-1]
+                pos = cur_dbl['tokens'].index(last_999)
+                trailing_after = [t for t in cur_dbl['tokens'][pos + 1:] if t['n'] not in (999, 1000, 1001)]
+                if not trailing_after:
+                    cur_dbl['tokens'].remove(last_999)
+                    nxt_dbl['tokens'].insert(0, last_999)
+
+    new_boxes: Dict[int, Tuple[int, int, int, int, float]] = {}
     meds_matched = 0
     seg_costs: List[float] = []
 
     for dbl in db_lines:
         li = dbl['img_line_idx']
         ln = lines[li]
-        ltoks = dbl['tokens']
+        ltoks = list(dbl['tokens'])
         lmeds = list(meds_by_line.get(li, []))
 
         tok_999 = [t for t in ltoks if t['n'] == 999]
@@ -378,13 +519,12 @@ def align_page(
                     if d < best_d:
                         best_d = d
                         best_j = j
-                if best_j is not None and best_d < 220:
+                if best_j is not None and best_d < 260:
                     used_m.add(best_j)
                     anchor_map[t['row_idx']] = lmeds[best_j]
                     matched_med_boxes.append(lmeds[best_j])
                     meds_matched += 1
                 else:
-                    # Fallback: template match on this line for touching medallions!
                     tm = find_medallion_by_template(black, ln, tx, templates.get('medallion'), matched_med_boxes)
                     if tm is not None:
                         anchor_map[t['row_idx']] = tm
@@ -397,10 +537,17 @@ def align_page(
             elif t['row_idx'] in saj_by_row:
                 anchor_map[t['row_idx']] = saj_by_row[t['row_idx']]
 
+        ltoks = _reorder_adjacent_anchors_rtl(ltoks, anchor_map)
+
         for ridx, ab in anchor_map.items():
             new_boxes[ridx] = (ab['x0'], ln['y_top'], ab['x1'], ln['y_bot'], 1.0)
 
-        paws, strip = extract_line_paws(black, ln, list(anchor_map.values()), scale_y)
+        exclude_boxes = list(anchor_map.values())
+        if cfg.rub_mode == 'black_star_ut' and not is_ornamental:
+            extra_rubs = find_extra_rub_stars_on_line(black, ln, templates.get('rub'), exclude_boxes)
+            exclude_boxes.extend(extra_rubs)
+
+        paws, strip = extract_line_paws(black, ln, exclude_boxes, scale_y)
         all_x0 = [p['x0'] for p in paws] + [ab['x0'] for ab in anchor_map.values()]
         all_x1 = [p['x1'] for p in paws] + [ab['x1'] for ab in anchor_map.values()]
         line_x_left = min(all_x0) if all_x0 else int(0.02 * W)
@@ -414,7 +561,10 @@ def align_page(
                 seg_left = float(ab['x1'])
                 if seg_words:
                     seg_paws = [p for p in paws if seg_left - 8 <= p['cx'] <= seg_right + 8]
-                    spans, avg_cost = align_segment_dp(seg_words, seg_paws, strip, seg_left, seg_right, W)
+                    spans, avg_cost = align_segment_dp(
+                        seg_words, seg_paws, strip, seg_left, seg_right, W,
+                        use_prior_x=cfg.use_prior_x,
+                    )
                     seg_costs.append(avg_cost)
                     conf = max(0.0, min(1.0, 1.0 - avg_cost / 15.0))
                     for sw, (sx0, sx1) in zip(seg_words, spans):
@@ -424,21 +574,27 @@ def align_page(
             elif t['n'] not in (999, 1000, 1001):
                 seg_words.append(t)
             else:
-                # Unmatched special marker fallback to old_x
-                ox = int(round((t['old_x'] or 0.0) * W))
-                ow = max(20, int(round((t['old_w'] or 0.03) * W)))
-                new_boxes[t['row_idx']] = (ox, ln['y_top'], ox + ow, ln['y_bot'], 0.2)
+                if t['n'] == 1001 and cfg.rub_mode == 'black_star_ut':
+                    rx1 = min(W, int(round(line_x_right)))
+                    rx0 = max(0, rx1 - max(24, int(round(28 * scale_y))))
+                    new_boxes[t['row_idx']] = (rx0, ln['y_top'], rx1, ln['y_bot'], 0.85)
+                else:
+                    ox = int(round((t['old_x'] or 0.0) * W))
+                    ow = max(20, int(round((t['old_w'] or 0.03) * W)))
+                    new_boxes[t['row_idx']] = (ox, ln['y_top'], ox + ow, ln['y_bot'], 0.2)
 
         if seg_words:
             seg_left = float(line_x_left)
             seg_paws = [p for p in paws if seg_left - 8 <= p['cx'] <= seg_right + 8]
-            spans, avg_cost = align_segment_dp(seg_words, seg_paws, strip, seg_left, seg_right, W)
+            spans, avg_cost = align_segment_dp(
+                seg_words, seg_paws, strip, seg_left, seg_right, W,
+                use_prior_x=cfg.use_prior_x,
+            )
             seg_costs.append(avg_cost)
             conf = max(0.0, min(1.0, 1.0 - avg_cost / 15.0))
             for sw, (sx0, sx1) in zip(seg_words, spans):
                 new_boxes[sw['row_idx']] = (sx0, ln['y_top'], sx1, ln['y_bot'], conf)
 
-    # Convert to normalized output records (x, y_top, width, height)
     aligned_items = []
     for tok in tokens:
         ridx = tok['row_idx']
@@ -451,9 +607,10 @@ def align_page(
             x0, y0, x1, y1, conf = int(ox), int(oy), int(ox + ow), int(oy + 0.055 * H), 0.1
 
         x_rat = round(max(0.0, min(1.0, x0 / float(W))), 4)
-        y_rat = round(max(0.0, min(1.0, y0 / float(H))), 4)
+        y_top_rat = round(max(0.0, min(1.0, y0 / float(H))), 4)
+        y_bot_rat = round(max(0.0, min(1.0, y1 / float(H))), 4)
         w_rat = round(max(0.002, min(1.0 - x_rat, (x1 - x0) / float(W))), 4)
-        h_rat = round(max(0.005, min(1.0 - y_rat, (y1 - y0) / float(H))), 4)
+        h_rat = round(max(0.005, min(1.0 - y_top_rat, (y1 - y0) / float(H))), 4)
 
         aligned_items.append({
             'id': tok['id'],
@@ -462,7 +619,8 @@ def align_page(
             'n': tok['n'],
             'ayaIdx': tok['ayaIdx'],
             'x': x_rat,
-            'y': y_rat,
+            'y': y_top_rat,
+            'y_bot': y_bot_rat,
             'w': w_rat,
             'h': h_rat,
             'conf': round(conf, 3),

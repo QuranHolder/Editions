@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 2,
+  "edition": "shmrlyut",
+  "name": "مصحف عثمان طه الموافق للشمرلي",
+  "yOrigin": "top",
+  "wordsallColumns": [
+    "x_shmrlyut",
+    "y_shmrlyut",
+    "w_shmrlyut",
+    "h_shmrlyut"
+  ],
+  "wordsallYOrigin": "bottom (matches existing y, y1, y2 in Wordsall; y_top = y - h)",
+  "coordinates": {
+    "x": "left edge ratio (0..1)",
+    "y": "top edge ratio (0..1)",
+    "w": "width ratio (0..1)",
+    "h": "height ratio (0..1)"
+  },
+  "specialWordsNo": {
+    "999": "ayah_end_medallion",
+    "1000": "sajdah_sign",
+    "1001": "rub_hizb_sign"
+  },
+  "pagesFrom": 2,
+  "pagesTo": 522,
+  "totalPages": 521,
+  "totalTokens": 83926,
+  "qaSummary": {
+    "medallions": "6236/6236",
+    "rubs": "199/239",
+    "sajdahs": "15/15",
+    "overallMeanDpCost": 0.467,
+    "flaggedPagesCount": 0
+  },
+  "flaggedPages": []
+}

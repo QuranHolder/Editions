@@ -2,11 +2,13 @@
 from typing import Dict, List, Tuple
 import json
 
-NON_CONNECTORS = set('اأإآٱدذرزوؤةىء')
-TALL_LETTERS = set('اأإآٱلكطظ')
+NON_CONNECTORS = set('اأإآٱدذرزوؤةى')
+TALL_LETTERS = set('اأإآٱلكطظک')
 ALIF_LETTERS = set('اأإآٱ')
-BASE_LETTERS = set('ابتثجحخدذرزسشصضطظعغفقكلمنهويأإآٱؤئىةء')
-WIDE_LETTERS = set('سشصضطظك')
+# Exclude standalone hamza (ء): in Uthmani/Othman Taha calligraphy it is a small floating glyph
+# filtered out of main-body PAWs, not a full baseline connected component.
+BASE_LETTERS = set('ابتثجحخدذرزسشصضطظعغفقكلمنهويأإآٱؤئىةیک')
+WIDE_LETTERS = set('سشصضطظكک')
 NARROW_LETTERS = set('اأإآٱلرذدزوء')
 
 
