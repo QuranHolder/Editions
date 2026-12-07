@@ -4,10 +4,13 @@ Local Visual Farsh Editor — Direct SQLite (farsh.db) <-> Books JSON editor.
 Features:
   - Direct read/write on D:/Qeraat/QuranData/farsh.db (table: shmrlyut, shmrly, madina)
   - Automatic session safety backup of farsh.db before first modification
-  - Two editing modes:
-      1. ALL_CLUSTERED: groups identical/overlapping marks across all 24 Qarees into one
+  - Three editing modes:
+      1. ALL_CLUSTERED: groups identical/overlapping marks across all Qarees into one
          handle (with xN badge) so a single drag fixes all shared Qarees at once.
-      2. Single Qaree (with optional "Sync Peers" toggle to propagate dx/dy/dw to peers).
+      2. Multi-Qaree (e.g. Warsh Shatibiyyah + Warsh Asbahani): filters to the chosen
+         Qarees, clusters shared spots with clear code badges (A+W vs A vs W), and
+         optionally syncs peers across remaining Qarees.
+      3. Single Qaree (with optional "Sync Peers" toggle to propagate dx/dy/dw to peers).
   - Optional side-by-side Shamrly original reference pane (image + original shmrly Farsh)
   - Optional Wordsall word-box overlay + one-key "Snap to Word" (W underline / Shift+W overline)
   - Drag to move, edge handles to resize width, Arrow keys nudge, Ctrl+Z / Ctrl+Y undo/redo,
@@ -157,9 +160,18 @@ class EditorState:
                 conn.close()
         excl_set = set(self.exclude_qarees)
         visible_qarees = [q for q in QAREE_LIST if q['code'] not in excl_set]
-        last_q = self.progress.get('lastQaree', 'ALL')
-        if last_q in excl_set:
-            last_q = 'ALL'
+        valid_codes = {q['code'] for q in visible_qarees if q['code'] != 'ALL'}
+        last_q = str(self.progress.get('lastQaree', 'ALL') or 'ALL').strip()
+        if last_q != 'ALL':
+            codes = [c.strip() for c in last_q.split(',') if c.strip() in valid_codes]
+            # Preserve order while deduplicating
+            seen = set()
+            dedup = []
+            for c in codes:
+                if c not in seen:
+                    seen.add(c)
+                    dedup.append(c)
+            last_q = ','.join(dedup) if dedup else 'ALL'
         return {
             'edition': self.cfg.edition_id,
             'editionName': self.cfg.name,
@@ -527,6 +539,79 @@ HTML_PAGE = r"""<!DOCTYPE html>
   label.chk:hover { border-color: var(--border); }
   label.chk input { accent-color: var(--accent); }
 
+  /* Multi-Qaree dropdown picker */
+  .qaree-picker { position: relative; }
+  .qaree-trigger {
+    display: inline-flex; align-items: center; gap: 7px;
+    max-width: 280px; text-align: right;
+  }
+  .qaree-trigger.multi-active {
+    border-color: var(--accent);
+    background: rgba(16,185,129,0.14);
+    color: #d1fae5;
+  }
+  .qaree-trigger span:first-child {
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .qaree-popover {
+    display: none; position: absolute; top: calc(100% + 6px); right: 0;
+    width: 440px; max-width: calc(100vw - 24px);
+    background: var(--panel); border: 1px solid #475569;
+    border-radius: 10px; box-shadow: 0 16px 40px rgba(0,0,0,0.6);
+    padding: 10px; z-index: 100;
+  }
+  .qaree-popover.open { display: block; }
+  .qaree-pop-head {
+    display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .qaree-pop-hint {
+    margin-right: auto; font-size: 11px; color: var(--muted);
+  }
+  .qaree-presets {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
+    margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .preset-btn {
+    padding: 3px 7px; font-size: 11px; border-radius: 999px;
+    background: rgba(59,130,246,0.14); color: #93c5fd;
+    border: 1px solid rgba(59,130,246,0.35);
+  }
+  .preset-btn:hover { background: rgba(59,130,246,0.28); color: #fff; }
+  .qaree-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px;
+    max-height: 360px; overflow-y: auto;
+  }
+  .qaree-opt {
+    display: flex; align-items: center; gap: 6px;
+    padding: 4px 6px; border-radius: 6px;
+    background: rgba(255,255,255,0.03); border: 1px solid transparent;
+    cursor: pointer; user-select: none; font-size: 12px;
+  }
+  .qaree-opt:hover { background: rgba(255,255,255,0.07); border-color: var(--border); }
+  .qaree-opt.checked {
+    background: rgba(16,185,129,0.14); border-color: rgba(16,185,129,0.45);
+    color: #ecfdf5;
+  }
+  .qaree-opt input { accent-color: var(--accent); margin: 0; cursor: pointer; }
+  .qaree-opt-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .qaree-opt-cnt {
+    font-size: 10.5px; padding: 1px 5px; border-radius: 999px;
+    background: rgba(148,163,184,0.16); color: #cbd5e1;
+    min-width: 22px; text-align: center;
+  }
+  .qaree-opt-cnt.zero { opacity: 0.4; }
+  .qaree-only-btn {
+    font-size: 10px; padding: 1px 5px; border-radius: 4px;
+    background: transparent; color: var(--muted); border: 1px solid transparent;
+    opacity: 0; transition: opacity 0.1s;
+  }
+  .qaree-opt:hover .qaree-only-btn { opacity: 1; }
+  .qaree-only-btn:hover { background: var(--panel2); color: #fff; border-color: var(--border); }
+  .pill.peer-ext {
+    background: rgba(148,163,184,0.15); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35);
+  }
+
   /* Main layout */
   .main {
     flex: 1; display: flex; min-height: 0; overflow: hidden;
@@ -639,7 +724,27 @@ HTML_PAGE = r"""<!DOCTYPE html>
   </div>
 
   <div class="group">
-    <select id="qareeSelect" title="اختر القارئ أو العرض المجمّع"></select>
+    <div class="qaree-picker" id="qareePicker">
+      <button type="button" id="btnQareePicker" class="qaree-trigger" title="اختر قارئاً واحداً أو عدة قراء للمراجعة معاً أو الكل">
+        <span id="qareeTriggerText">جميع القراء (مجمّع)</span>
+        <span style="opacity:.75;font-size:10px;">▾</span>
+      </button>
+      <div class="qaree-popover" id="qareePopover">
+        <div class="qaree-pop-head">
+          <button type="button" id="btnQareeAll" class="active">الكل (مجمّع)</button>
+          <button type="button" id="btnQareeClear" title="إلغاء تحديد جميع القراء للاختيار من جديد">مسح</button>
+          <span class="qaree-pop-hint" id="qareePopCount">عرض جميع القراء</span>
+        </div>
+        <div class="qaree-presets">
+          <span style="font-size:11px;color:var(--muted);">مجموعات سريعة:</span>
+          <button type="button" class="preset-btn" data-codes="A,W">ورش (شاطبية + أصبهاني)</button>
+          <button type="button" class="preset-btn" data-codes="A,W,R">طرق ورش (A+W+R)</button>
+          <button type="button" class="preset-btn" data-codes="C,D,G">أبو عمرو (C+D+G)</button>
+          <button type="button" class="preset-btn" data-codes="I,H,Z">ابن عامر (I+H+Z)</button>
+        </div>
+        <div class="qaree-grid" id="qareeGrid"></div>
+      </div>
+    </div>
     <label class="chk" title="عند التفعيل: أي تحريك لخط يحدّث تلقائياً باقي القراء المشتركين في نفس الموضع (اضغط Alt لتجاهل المزامنة مؤقتاً)">
       <input id="chkSyncPeers" type="checkbox" checked />
       مزامنة القراء
@@ -719,7 +824,7 @@ HTML_PAGE = r"""<!DOCTYPE html>
           <button id="btnAddLine">+ خط جديد</button>
           <button id="btnAddDot">+ نقطة جديدة</button>
         </div>
-        <div style="font-size:11px;color:var(--muted);margin-top:5px;">
+        <div id="addTargetHint" style="font-size:11px;color:var(--muted);margin-top:5px;">
           تُضاف للقارئ المحدد حالياً (في منتصف الصفحة لتسحبها للموضع المطلوب).
         </div>
       </div>
@@ -784,7 +889,8 @@ HTML_PAGE = r"""<!DOCTYPE html>
 const STATE = {
   meta: null,
   page: 2,
-  qaree: 'ALL',
+  allQarees: true,
+  selectedQarees: new Set(),
   syncPeers: true,
   tol: 0.015,
   showRef: false,
@@ -796,15 +902,31 @@ const STATE = {
   refItems: [],
   words: [],
   reviewedSet: new Set(),
-  // Render entities: each entity has { key, primary, members: [item,...] }
+  // Render entities: each entity has { key, primary, visibleMembers: [item,...], members: [item,...] }
   entities: [],
   selectedKeys: new Set(),
   undoStack: [],
   redoStack: [],
   qareeNames: {},
+  qareeOrder: {},
 };
 
 const $ = (id) => document.getElementById(id);
+
+function getOrderedSelectedCodes() {
+  return Array.from(STATE.selectedQarees).sort(
+    (a, b) => (STATE.qareeOrder[a] ?? 999) - (STATE.qareeOrder[b] ?? 999)
+  );
+}
+
+function serializeQareeSelection() {
+  if (STATE.allQarees || STATE.selectedQarees.size === 0) return 'ALL';
+  return getOrderedSelectedCodes().join(',');
+}
+
+function isMultiQareeMode() {
+  return !STATE.allQarees && STATE.selectedQarees.size >= 2;
+}
 
 function setStatus(msg, cls = '') {
   const el = $('statusMsg');
@@ -829,44 +951,73 @@ function arePeers(a, b, tol) {
   return true;
 }
 
-function buildEntities() {
-  const tol = STATE.tol;
-  const items = STATE.items;
-  if (STATE.qaree === 'ALL') {
-    // Cluster all items across Qarees by spatial proximity (connected components)
-    const n = items.length;
-    const visited = new Uint8Array(n);
-    const entities = [];
-    for (let i = 0; i < n; i++) {
-      if (visited[i]) continue;
-      visited[i] = 1;
-      const comp = [items[i]];
-      const queue = [items[i]];
-      while (queue.length) {
-        const cur = queue.pop();
-        for (let j = 0; j < n; j++) {
-          if (visited[j]) continue;
-          if (arePeers(cur, items[j], tol)) {
-            visited[j] = 1;
-            comp.push(items[j]);
-            queue.push(items[j]);
-          }
+function clusterItems(list, tol, preferOrder = false) {
+  const n = list.length;
+  const visited = new Uint8Array(n);
+  const clusters = [];
+  for (let i = 0; i < n; i++) {
+    if (visited[i]) continue;
+    visited[i] = 1;
+    const comp = [list[i]];
+    const queue = [list[i]];
+    while (queue.length) {
+      const cur = queue.pop();
+      for (let j = 0; j < n; j++) {
+        if (visited[j]) continue;
+        if (arePeers(cur, list[j], tol)) {
+          visited[j] = 1;
+          comp.push(list[j]);
+          queue.push(list[j]);
         }
       }
-      // Prefer 'Q', 'A', or 'K' as visual representative if present
+    }
+    if (preferOrder) {
+      comp.sort((a, b) => (STATE.qareeOrder[a.q] ?? 999) - (STATE.qareeOrder[b.q] ?? 999) || a.id - b.id);
+    } else {
       comp.sort((a, b) => {
         const rank = (q) => q === 'Q' ? 0 : q === 'A' ? 1 : q === 'K' ? 2 : 10;
         return rank(a.q) - rank(b.q) || a.id - b.id;
       });
-      entities.push({
-        key: 'c_' + comp[0].id,
-        primary: comp[0],
-        members: comp,
-      });
     }
-    STATE.entities = entities;
+    clusters.push(comp);
+  }
+  return clusters;
+}
+
+function formatClusterBadge(visibleMembers) {
+  const counts = new Map();
+  for (const m of visibleMembers) {
+    counts.set(m.q, (counts.get(m.q) || 0) + 1);
+  }
+  const codes = Array.from(counts.keys()).sort(
+    (a, b) => (STATE.qareeOrder[a] ?? 999) - (STATE.qareeOrder[b] ?? 999)
+  );
+  const allSelectedPresent = isMultiQareeMode() && codes.length >= STATE.selectedQarees.size;
+  let text;
+  if (codes.length <= 4) {
+    text = codes.map(q => counts.get(q) > 1 ? `${q}×${counts.get(q)}` : q).join('+');
   } else {
-    const filtered = items.filter(it => it.q === STATE.qaree);
+    text = '×' + visibleMembers.length;
+  }
+  return { text, allSelectedPresent, uniqueCount: codes.length };
+}
+
+function buildEntities() {
+  const tol = STATE.tol;
+  const items = STATE.items;
+  if (STATE.allQarees) {
+    const clusters = clusterItems(items, tol, false);
+    STATE.entities = clusters.map(comp => ({
+      key: 'c_' + comp[0].id,
+      primary: comp[0],
+      visibleMembers: comp,
+      members: comp,
+    }));
+  } else if (STATE.selectedQarees.size === 0) {
+    STATE.entities = [];
+  } else if (STATE.selectedQarees.size === 1) {
+    const [onlyQ] = Array.from(STATE.selectedQarees);
+    const filtered = items.filter(it => it.q === onlyQ);
     STATE.entities = filtered.map(it => {
       const peers = STATE.syncPeers
         ? items.filter(other => other.id === it.id || arePeers(it, other, tol))
@@ -874,7 +1025,32 @@ function buildEntities() {
       return {
         key: 'i_' + it.id,
         primary: it,
+        visibleMembers: [it],
         members: peers,
+      };
+    });
+  } else {
+    // Multi-Qaree mode: filter to selected Qarees, cluster overlaps across them,
+    // and optionally sync peers across remaining Qarees.
+    const filtered = items.filter(it => STATE.selectedQarees.has(it.q));
+    const clusters = clusterItems(filtered, tol, true);
+    STATE.entities = clusters.map(comp => {
+      let members = comp;
+      if (STATE.syncPeers) {
+        const byId = new Map(comp.map(m => [m.id, m]));
+        for (const other of items) {
+          if (byId.has(other.id)) continue;
+          if (comp.some(vm => arePeers(vm, other, tol))) {
+            byId.set(other.id, other);
+          }
+        }
+        members = Array.from(byId.values());
+      }
+      return {
+        key: 'm_' + comp[0].id,
+        primary: comp[0],
+        visibleMembers: comp,
+        members,
       };
     });
   }
@@ -893,7 +1069,16 @@ function getTargetItemsForMutation(ignoreSync = false) {
   const ents = getSelectedEntities();
   const byId = new Map();
   for (const e of ents) {
-    const list = (ignoreSync && STATE.qaree !== 'ALL') ? [e.primary] : e.members;
+    let list;
+    if (!ignoreSync || STATE.allQarees) {
+      list = e.members;
+    } else if (STATE.selectedQarees.size >= 2) {
+      // Alt+drag in multi-qaree mode ignores external synced peers first;
+      // if syncPeers is already off, isolates the primary item.
+      list = e.members.length > e.visibleMembers.length ? e.visibleMembers : [e.primary];
+    } else {
+      list = [e.primary];
+    }
     for (const m of list) byId.set(m.id, m);
   }
   return Array.from(byId.values());
@@ -929,8 +1114,14 @@ function updateReviewUI() {
   btn.textContent = isRev ? 'تمت المراجعة ✓' : 'تعليم كمراجعة';
   const totalPages = STATE.meta ? (STATE.meta.pagesTo - STATE.meta.pagesFrom + 1) : 521;
   const revCount = STATE.reviewedSet.size;
+  let extraLine = '';
+  if (!STATE.allQarees && STATE.selectedQarees.size > 0) {
+    const selRaw = STATE.items.filter(it => STATE.selectedQarees.has(it.q)).length;
+    extraLine = `سجلات القراء المحددين: <b>${selRaw}</b><br>`;
+  }
   $('pageStats').innerHTML =
     `إجمالي العلامات بالصفحة (كل القراء): <b>${STATE.items.length}</b><br>` +
+    extraLine +
     `العناصر المعروضة حالياً: <b>${STATE.entities.length}</b><br>` +
     `الكلمات المرصودة (Wordsall): <b>${STATE.words.length}</b><br>` +
     `الصفحات المراجعة: <b>${revCount} / ${totalPages}</b>`;
@@ -1136,29 +1327,44 @@ function renderSvgOn(svgEl, imgEl, entities, isMain) {
       }
     }
 
-    // Cluster count badge in ALL mode when multiple Qarees share this spot
-    if (isMain && STATE.qaree === 'ALL' && ent.members.length > 1) {
+    // Cluster badge: xN in ALL mode, or exact Qaree codes (A+W vs A vs W) in Multi-Qaree mode
+    const showAllBadge = isMain && STATE.allQarees && ent.members.length > 1;
+    const showMultiBadge = isMultiQareeMode() && ent.visibleMembers && ent.visibleMembers.length > 0;
+    if (showAllBadge || showMultiBadge) {
+      let badgeText = '';
+      let badgeFill = isSel ? '#2563eb' : 'rgba(15,23,42,0.78)';
+      if (showMultiBadge) {
+        const info = formatClusterBadge(ent.visibleMembers);
+        badgeText = info.text;
+        badgeFill = isSel
+          ? '#2563eb'
+          : (info.allSelectedPresent ? 'rgba(6,95,70,0.88)' : 'rgba(180,83,9,0.90)');
+      } else {
+        badgeText = '×' + ent.members.length;
+      }
+
       const bx = kind === 'line' ? (xAbs + wAbs + 6) : (xAbs + dotR + 6);
       const by = yAbs - 8;
+      const bw = Math.max(24, badgeText.length * 10 + 12);
       const pill = document.createElementNS(ns, 'rect');
       pill.setAttribute('x', bx - 2);
       pill.setAttribute('y', by - 12);
-      pill.setAttribute('width', ent.members.length >= 10 ? 32 : 24);
+      pill.setAttribute('width', bw);
       pill.setAttribute('height', 18);
       pill.setAttribute('rx', 9);
-      pill.setAttribute('fill', isSel ? '#2563eb' : 'rgba(15,23,42,0.78)');
+      pill.setAttribute('fill', badgeFill);
       pill.setAttribute('pointer-events', 'none');
       g.appendChild(pill);
 
       const bt = document.createElementNS(ns, 'text');
-      bt.setAttribute('x', bx + (ent.members.length >= 10 ? 14 : 10));
+      bt.setAttribute('x', bx - 2 + bw / 2);
       bt.setAttribute('y', by - 3);
       bt.setAttribute('fill', '#ffffff');
-      bt.setAttribute('font-size', 13);
+      bt.setAttribute('font-size', 12.5);
       bt.setAttribute('text-anchor', 'middle');
       bt.setAttribute('dominant-baseline', 'central');
       bt.setAttribute('class', 'cluster-badge');
-      bt.textContent = '×' + ent.members.length;
+      bt.textContent = badgeText;
       g.appendChild(bt);
     }
 
@@ -1168,17 +1374,44 @@ function renderSvgOn(svgEl, imgEl, entities, isMain) {
 
 function renderAll() {
   renderSvgOn($('mainSvg'), $('mainImg'), STATE.entities, true);
-  $('visibleStats').textContent = `(${STATE.entities.length} عنصر)`;
+  if (isMultiQareeMode()) {
+    let sharedCnt = 0;
+    for (const ent of STATE.entities) {
+      const uniqueQ = new Set(ent.visibleMembers.map(m => m.q));
+      if (uniqueQ.size >= STATE.selectedQarees.size) sharedCnt++;
+    }
+    const diffCnt = STATE.entities.length - sharedCnt;
+    $('visibleStats').textContent = `(${STATE.entities.length} عنصر: ${sharedCnt} مشترك، ${diffCnt} منفرد)`;
+  } else {
+    $('visibleStats').textContent = `(${STATE.entities.length} عنصر)`;
+  }
   if (STATE.showRef) {
-    const refFiltered = STATE.qaree === 'ALL'
-      ? STATE.refItems
-      : STATE.refItems.filter(it => it.q === STATE.qaree);
-    const refEnts = refFiltered.map(it => ({ key: 'r_' + it.id, primary: it, members: [it] }));
+    let refEnts;
+    if (STATE.allQarees) {
+      refEnts = STATE.refItems.map(it => ({ key: 'r_' + it.id, primary: it, visibleMembers: [it], members: [it] }));
+    } else if (STATE.selectedQarees.size === 0) {
+      refEnts = [];
+    } else if (STATE.selectedQarees.size === 1) {
+      const [onlyQ] = Array.from(STATE.selectedQarees);
+      refEnts = STATE.refItems
+        .filter(it => it.q === onlyQ)
+        .map(it => ({ key: 'r_' + it.id, primary: it, visibleMembers: [it], members: [it] }));
+    } else {
+      const refFiltered = STATE.refItems.filter(it => STATE.selectedQarees.has(it.q));
+      const refClusters = clusterItems(refFiltered, STATE.tol, true);
+      refEnts = refClusters.map(comp => ({
+        key: 'rm_' + comp[0].id,
+        primary: comp[0],
+        visibleMembers: comp,
+        members: comp,
+      }));
+    }
     renderSvgOn($('refSvg'), $('refImg'), refEnts, false);
     $('refStats').textContent = `(${refEnts.length} عنصر)`;
   }
   renderInspector();
   updateReviewUI();
+  updateQareePickerUI();
   $('btnUndo').disabled = STATE.undoStack.length === 0;
   $('btnRedo').disabled = STATE.redoStack.length === 0;
 }
@@ -1206,7 +1439,13 @@ function renderInspector() {
   $('inCirc').value = p.circ || '';
 
   const affected = getTargetItemsForMutation(false);
-  const qSet = Array.from(new Set(affected.map(it => it.q)));
+  const qSet = Array.from(new Set(affected.map(it => it.q))).sort(
+    (a, b) => {
+      const aSel = !STATE.allQarees && STATE.selectedQarees.has(a) ? 0 : 1;
+      const bSel = !STATE.allQarees && STATE.selectedQarees.has(b) ? 0 : 1;
+      return aSel - bSel || (STATE.qareeOrder[a] ?? 999) - (STATE.qareeOrder[b] ?? 999);
+    }
+  );
   $('peerSummary').textContent =
     affected.length > 1
       ? `التعديل سيُطبَّق على ${affected.length} سجل عبر ${qSet.length} قراء:`
@@ -1215,8 +1454,10 @@ function renderInspector() {
   pillsEl.innerHTML = '';
   for (const q of qSet) {
     const sp = document.createElement('span');
-    sp.className = 'pill' + (affected.length > 1 ? '' : ' warn');
+    const isExtPeer = !STATE.allQarees && !STATE.selectedQarees.has(q);
+    sp.className = 'pill' + (isExtPeer ? ' peer-ext' : (affected.length > 1 ? '' : ' warn'));
     sp.textContent = STATE.qareeNames[q] || q;
+    if (isExtPeer) sp.title = 'قارئ متزامن خارج التحديد الحالي (اضغط Alt لتجاهله)';
     pillsEl.appendChild(sp);
   }
 }
@@ -1374,7 +1615,7 @@ async function loadPage(p) {
     });
   }
   renderAll();
-  apiPost('/api/review', { lastPage: p, lastQaree: STATE.qaree }).catch(() => {});
+  apiPost('/api/review', { lastPage: p, lastQaree: serializeQareeSelection() }).catch(() => {});
   setStatus(`صفحة ${p} جاهزة (${STATE.items.length} سجل في farsh.db)`);
 }
 
@@ -1533,17 +1774,57 @@ function setupControls() {
     if (nextVal) STATE.reviewedSet.add(STATE.page);
     else STATE.reviewedSet.delete(STATE.page);
     updateReviewUI();
-    await apiPost('/api/review', { page: STATE.page, reviewed: nextVal, lastPage: STATE.page, lastQaree: STATE.qaree });
+    await apiPost('/api/review', { page: STATE.page, reviewed: nextVal, lastPage: STATE.page, lastQaree: serializeQareeSelection() });
     setStatus(nextVal ? `تم تعليم صفحة ${STATE.page} كمراجعة ✓` : `تم إلغاء علامة المراجعة لصفحة ${STATE.page}`);
   };
 
-  $('qareeSelect').onchange = () => {
-    STATE.qaree = $('qareeSelect').value;
-    STATE.selectedKeys.clear();
-    buildEntities();
-    renderAll();
-    apiPost('/api/review', { lastPage: STATE.page, lastQaree: STATE.qaree }).catch(() => {});
+  // Multi-Qaree dropdown picker events
+  const closeQareePopover = () => {
+    const pop = $('qareePopover');
+    if (!pop.classList.contains('open')) return;
+    pop.classList.remove('open');
+    if (!STATE.allQarees && STATE.selectedQarees.size === 0) {
+      STATE.allQarees = true;
+      applyQareeSelectionChange(true);
+    }
   };
+
+  $('btnQareePicker').onclick = (e) => {
+    e.stopPropagation();
+    const pop = $('qareePopover');
+    if (pop.classList.contains('open')) closeQareePopover();
+    else {
+      updateQareePickerUI();
+      pop.classList.add('open');
+    }
+  };
+  $('qareePopover').onclick = (e) => e.stopPropagation();
+  document.addEventListener('click', closeQareePopover);
+
+  $('btnQareeAll').onclick = () => {
+    STATE.allQarees = true;
+    STATE.selectedQarees.clear();
+    applyQareeSelectionChange(true);
+    $('qareePopover').classList.remove('open');
+  };
+
+  $('btnQareeClear').onclick = () => {
+    STATE.allQarees = false;
+    STATE.selectedQarees.clear();
+    applyQareeSelectionChange(false);
+  };
+
+  document.querySelectorAll('.preset-btn').forEach(btn => {
+    btn.onclick = () => {
+      const valid = new Set(STATE.meta.qarees.map(q => q.code).filter(c => c !== 'ALL'));
+      const codes = (btn.dataset.codes || '').split(',').map(c => c.trim()).filter(c => valid.has(c));
+      if (!codes.length) return;
+      STATE.allQarees = false;
+      STATE.selectedQarees = new Set(codes);
+      applyQareeSelectionChange(true);
+      $('qareePopover').classList.remove('open');
+    };
+  });
 
   $('chkSyncPeers').onchange = () => {
     STATE.syncPeers = $('chkSyncPeers').checked;
@@ -1673,13 +1954,19 @@ function setupControls() {
   };
 
   $('btnAddLine').onclick = async () => {
-    const q = STATE.qaree === 'ALL' ? 'K' : STATE.qaree;
-    await insertNewItems([{ q, c: '#ff0000', x: 0.45, y: 0.50, w: 0.08, s: 'S', circ: '' }], 'إضافة خط جديد');
+    const targetQarees = (STATE.allQarees || STATE.selectedQarees.size === 0)
+      ? ['K']
+      : getOrderedSelectedCodes();
+    const specs = targetQarees.map(q => ({ q, c: '#ff0000', x: 0.45, y: 0.50, w: 0.08, s: 'S', circ: '' }));
+    await insertNewItems(specs, targetQarees.length > 1 ? `إضافة خط جديد لـ ${targetQarees.join('+')}` : 'إضافة خط جديد');
   };
 
   $('btnAddDot').onclick = async () => {
-    const q = STATE.qaree === 'ALL' ? 'K' : STATE.qaree;
-    await insertNewItems([{ q, c: '#ff0000', x: 0.50, y: 0.50, w: 0.05, s: 'S', circ: '4' }], 'إضافة نقطة جديدة');
+    const targetQarees = (STATE.allQarees || STATE.selectedQarees.size === 0)
+      ? ['K']
+      : getOrderedSelectedCodes();
+    const specs = targetQarees.map(q => ({ q, c: '#ff0000', x: 0.50, y: 0.50, w: 0.05, s: 'S', circ: '4' }));
+    await insertNewItems(specs, targetQarees.length > 1 ? `إضافة نقطة جديدة لـ ${targetQarees.join('+')}` : 'إضافة نقطة جديدة');
   };
 
   $('btnExportPage').onclick = async () => {
@@ -1702,6 +1989,15 @@ function setupControls() {
 
   // Keyboard shortcuts
   window.addEventListener('keydown', async (e) => {
+    if (e.key === 'Escape' && $('qareePopover').classList.contains('open')) {
+      e.preventDefault();
+      $('qareePopover').classList.remove('open');
+      if (!STATE.allQarees && STATE.selectedQarees.size === 0) {
+        STATE.allQarees = true;
+        applyQareeSelectionChange(true);
+      }
+      return;
+    }
     if (['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); return undo(); }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); return redo(); }
@@ -1725,6 +2021,132 @@ function setupControls() {
   });
 }
 
+function applyQareeSelectionChange(persist = true) {
+  STATE.selectedKeys.clear();
+  buildEntities();
+  renderAll();
+  if (persist) {
+    apiPost('/api/review', { lastPage: STATE.page, lastQaree: serializeQareeSelection() }).catch(() => {});
+  }
+}
+
+function updateQareePickerUI() {
+  const triggerBtn = $('btnQareePicker');
+  const triggerText = $('qareeTriggerText');
+  const btnAll = $('btnQareeAll');
+  const popCount = $('qareePopCount');
+  const addHint = $('addTargetHint');
+  const codes = getOrderedSelectedCodes();
+
+  if (STATE.allQarees) {
+    triggerText.textContent = 'جميع القراء (مجمّع)';
+    triggerBtn.title = 'عرض جميع القراء مجمّعين بدون تكرار';
+    triggerBtn.classList.remove('multi-active');
+    btnAll.classList.add('active');
+    popCount.textContent = 'وضع الكل (مجمّع)';
+    if (addHint) addHint.textContent = 'تُضاف لـ قالون (K) افتراضياً في وضع الكل (اختر قارئاً أو أكثر للتخصيص).';
+  } else if (codes.length === 0) {
+    triggerText.textContent = 'لم يُحدَّد قارئ بعد...';
+    triggerBtn.title = 'اختر قارئاً واحداً أو أكثر';
+    triggerBtn.classList.remove('multi-active');
+    btnAll.classList.remove('active');
+    popCount.textContent = 'اختر قارئاً واحداً أو أكثر';
+    if (addHint) addHint.textContent = 'اختر قارئاً أو أكثر من الأعلى.';
+  } else if (codes.length === 1) {
+    const q = codes[0];
+    triggerText.textContent = STATE.qareeNames[q] || q;
+    triggerBtn.title = STATE.qareeNames[q] || q;
+    triggerBtn.classList.remove('multi-active');
+    btnAll.classList.remove('active');
+    popCount.textContent = 'قارئ واحد محدد';
+    if (addHint) addHint.textContent = `تُضاف لـ: ${STATE.qareeNames[q] || q} (في منتصف الصفحة).`;
+  } else {
+    const shortNames = codes.map(c => (STATE.qareeNames[c] || c).replace(/\s*\([^)]+\)\s*$/, ''));
+    triggerText.textContent =
+      codes.length === 2
+        ? `${shortNames[0]} + ${shortNames[1]}`
+        : `(${codes.length} قراء): ${codes.join(' + ')}`;
+    triggerBtn.title = codes.map(c => STATE.qareeNames[c] || c).join(' • ');
+    triggerBtn.classList.add('multi-active');
+    btnAll.classList.remove('active');
+    popCount.textContent = `${codes.length} قراء محددون معاً`;
+    if (addHint) addHint.textContent = `تُضاف معاً لـ (${codes.length} قراء): ${codes.join(' + ')} (في منتصف الصفحة).`;
+  }
+
+  // Count marks per Qaree on the current page
+  const pageCounts = new Map();
+  for (const it of STATE.items) {
+    pageCounts.set(it.q, (pageCounts.get(it.q) || 0) + 1);
+  }
+
+  document.querySelectorAll('#qareeGrid .qaree-opt').forEach(row => {
+    const code = row.dataset.code;
+    const isChecked = !STATE.allQarees && STATE.selectedQarees.has(code);
+    row.classList.toggle('checked', isChecked);
+    const cb = row.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = isChecked;
+    const cntEl = row.querySelector('.qaree-opt-cnt');
+    if (cntEl) {
+      const cnt = pageCounts.get(code) || 0;
+      cntEl.textContent = cnt;
+      cntEl.classList.toggle('zero', cnt === 0);
+    }
+  });
+}
+
+function buildQareePickerGrid(qarees) {
+  const grid = $('qareeGrid');
+  grid.innerHTML = '';
+  for (const q of qarees) {
+    if (q.code === 'ALL') continue;
+    const row = document.createElement('label');
+    row.className = 'qaree-opt';
+    row.dataset.code = q.code;
+
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.onchange = () => {
+      if (STATE.allQarees) {
+        STATE.allQarees = false;
+        STATE.selectedQarees.clear();
+      }
+      if (cb.checked) STATE.selectedQarees.add(q.code);
+      else STATE.selectedQarees.delete(q.code);
+      applyQareeSelectionChange(STATE.selectedQarees.size > 0);
+    };
+
+    const nameSpan = document.createElement('span');
+    nameSpan.className = 'qaree-opt-name';
+    nameSpan.textContent = q.name;
+    nameSpan.title = q.name;
+
+    const onlyBtn = document.createElement('button');
+    onlyBtn.type = 'button';
+    onlyBtn.className = 'qaree-only-btn';
+    onlyBtn.textContent = 'فقط';
+    onlyBtn.title = `عرض ${q.name} فقط`;
+    onlyBtn.onclick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      STATE.allQarees = false;
+      STATE.selectedQarees = new Set([q.code]);
+      applyQareeSelectionChange(true);
+      $('qareePopover').classList.remove('open');
+    };
+
+    const cntSpan = document.createElement('span');
+    cntSpan.className = 'qaree-opt-cnt zero';
+    cntSpan.textContent = '0';
+    cntSpan.title = 'عدد العلامات في هذه الصفحة';
+
+    row.appendChild(cb);
+    row.appendChild(nameSpan);
+    row.appendChild(onlyBtn);
+    row.appendChild(cntSpan);
+    grid.appendChild(row);
+  }
+}
+
 async function init() {
   const meta = await apiGet('/api/meta');
   STATE.meta = meta;
@@ -1735,17 +2157,28 @@ async function init() {
   $('pageRangeLabel').textContent = `/ ${meta.pagesTo}`;
   $('metaFooter').textContent = `farsh.db [${meta.table}] • ${meta.totalRows.toLocaleString()} سجل`;
 
-  const sel = $('qareeSelect');
-  sel.innerHTML = '';
-  for (const q of meta.qarees) {
+  meta.qarees.forEach((q, idx) => {
     STATE.qareeNames[q.code] = q.name;
-    const opt = document.createElement('option');
-    opt.value = q.code;
-    opt.textContent = q.name;
-    sel.appendChild(opt);
+    STATE.qareeOrder[q.code] = idx;
+  });
+  buildQareePickerGrid(meta.qarees);
+
+  const validCodes = new Set(meta.qarees.map(q => q.code).filter(c => c !== 'ALL'));
+  const saved = String(meta.lastQaree || 'ALL').trim();
+  if (saved === 'ALL' || !saved) {
+    STATE.allQarees = true;
+    STATE.selectedQarees.clear();
+  } else {
+    const codes = saved.split(',').map(c => c.trim()).filter(c => validCodes.has(c));
+    if (codes.length) {
+      STATE.allQarees = false;
+      STATE.selectedQarees = new Set(codes);
+    } else {
+      STATE.allQarees = true;
+      STATE.selectedQarees.clear();
+    }
   }
-  STATE.qaree = meta.lastQaree || 'ALL';
-  sel.value = STATE.qaree;
+  updateQareePickerUI();
 
   if (!meta.hasRef) $('btnToggleRef').disabled = true;
 
