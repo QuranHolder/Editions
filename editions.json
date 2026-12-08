@@ -505,5 +505,18 @@
     "isImage": true,
     "approxSizeMb": 95,
     "folder": "tajweed_uthmani"
+  },
+  {
+    "id": "tjwidwarshazrak",
+    "name": "مصحف ورش من طريق الأزرق - التجويد",
+    "englishName": "Warsh Azraq Tajweed Mushaf",
+    "description": "مصحف التجويد الملون برواية ورش عن نافع من طريق الأزرق (٦٠٤ صفحة)",
+    "dialect": "oldmadina",
+    "pagesFrom": 1,
+    "pagesTo": 604,
+    "totalPages": 604,
+    "isImage": true,
+    "approxSizeMb": 94,
+    "folder": "tjwidwarshazrak"
   }
 ]
