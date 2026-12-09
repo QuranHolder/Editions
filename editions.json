@@ -519,4 +519,18 @@
     "approxSizeMb": 94,
     "folder": "tjwidwarshazrak"
   }
+  ,
+  {
+    "id": "warshshj",
+    "name": "مصحف ورش من طريق الأزرق - الشارقة"
+    "englishName": "Warsh Azraq Mushaf - Sharjah",
+    "description": "مصحف ورش مجمع القرآن الكريم بالشارقة",
+    "dialect": "madina",
+    "pagesFrom": 1,
+    "pagesTo": 604,
+    "totalPages": 604,
+    "isImage": true,
+    "approxSizeMb": 501,
+    "folder": "warshshj"
+  }
 ]
