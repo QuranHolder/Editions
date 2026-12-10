@@ -1,0 +1,800 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-10T05:02:39Z",
+  "coordFormat": {
+    "words": "compact_tuple [id, s, a, n, x, y_bottom, w, h]",
+    "bounds": "page -> [[ayaIdx, s, a, xEnd, yEndTop, xStart, yStartTop]]",
+    "yOriginWords": "bottom",
+    "yOriginBounds": "top"
+  },
+  "dialectDefaults": {
+    "madina": "madina",
+    "oldmadina": "oldMadina",
+    "shmrly": "shmrly"
+  },
+  "similarityThresholds": {
+    "min_dice": 0.9,
+    "min_y_corr": 0.92,
+    "min_line_x_corr": 0.72,
+    "max_y_shift": 0.006
+  },
+  "editions": {
+    "aamer": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "hafs",
+      "source": "similarity_check",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "hafs",
+        "sampledPages": 10,
+        "dice": 1.0,
+        "yCorr": 0.9926,
+        "lineXCorr": 0.9412,
+        "yShift": 0.0,
+        "verdict": "identical_layout"
+      }
+    },
+    "Asbahanitjwid": {
+      "dialect": "oldmadina",
+      "mode": "dedicated",
+      "source": "auto_aligned",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "Asbahanitjwid",
+      "similarity": {
+        "matchedBase": "oldMadina",
+        "sampledPages": 10,
+        "dice": 0.8952,
+        "yCorr": 0.9567,
+        "lineXCorr": 0.3381,
+        "yShift": 0.002,
+        "verdict": "different_layout"
+      },
+      "qa": {
+        "medallions": "5710/6236",
+        "rubs": "0/239",
+        "sajdahs": "0/15",
+        "meanDpCost": 2.894,
+        "flaggedPagesCount": 425
+      }
+    },
+    "asbhani": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "hafs",
+      "source": "similarity_check",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "hafs",
+        "sampledPages": 10,
+        "dice": 0.9924,
+        "yCorr": 0.9586,
+        "lineXCorr": 0.8598,
+        "yShift": 0.0,
+        "verdict": "identical_layout"
+      }
+    },
+    "hafs": {
+      "dialect": "madina",
+      "mode": "dedicated",
+      "source": "auto_aligned",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "hafs",
+      "similarity": {
+        "matchedBase": "madina",
+        "sampledPages": 10,
+        "dice": 0.9556,
+        "yCorr": 0.8584,
+        "lineXCorr": 0.7618,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      },
+      "qa": {
+        "medallions": "5137/6236",
+        "rubs": "0/239",
+        "sajdahs": "0/15",
+        "meanDpCost": 2.479,
+        "flaggedPagesCount": 415
+      }
+    },
+    "ibnaamer": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "hafs",
+      "source": "similarity_check",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "hafs",
+        "sampledPages": 10,
+        "dice": 1.0,
+        "yCorr": 0.9936,
+        "lineXCorr": 0.935,
+        "yShift": 0.0,
+        "verdict": "identical_layout"
+      }
+    },
+    "jafar": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "hafs",
+      "source": "similarity_check",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "hafs",
+        "sampledPages": 10,
+        "dice": 0.9946,
+        "yCorr": 0.9836,
+        "lineXCorr": 0.8191,
+        "yShift": 0.0013,
+        "verdict": "identical_layout"
+      }
+    },
+    "kathir": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "hafs",
+      "source": "similarity_check",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "hafs",
+        "sampledPages": 10,
+        "dice": 0.9954,
+        "yCorr": 0.9822,
+        "lineXCorr": 0.9012,
+        "yShift": 0.0007,
+        "verdict": "identical_layout"
+      }
+    },
+    "libya": {
+      "dialect": "madina",
+      "mode": "dedicated",
+      "source": "auto_aligned",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "libya",
+      "similarity": null,
+      "qa": {
+        "medallions": "166/6236",
+        "rubs": "0/239",
+        "sajdahs": "0/15",
+        "meanDpCost": 3.114,
+        "flaggedPagesCount": 604
+      }
+    },
+    "madina": {
+      "dialect": "madina",
+      "mode": "dedicated",
+      "source": "bootstrap",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "madina"
+    },
+    "madina10": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "similarity_check",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "madina",
+        "sampledPages": 10,
+        "dice": 0.9957,
+        "yCorr": 0.9142,
+        "lineXCorr": 0.9226,
+        "yShift": 0.0013,
+        "verdict": "identical_layout"
+      }
+    },
+    "madinaold1": {
+      "dialect": "oldmadina",
+      "mode": "dedicated",
+      "source": "auto_aligned",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "madinaold1",
+      "similarity": {
+        "matchedBase": "oldMadina",
+        "sampledPages": 10,
+        "dice": 0.854,
+        "yCorr": 0.6312,
+        "lineXCorr": 0.4707,
+        "yShift": 0.0039,
+        "verdict": "different_layout"
+      },
+      "qa": {
+        "medallions": "6188/6236",
+        "rubs": "0/239",
+        "sajdahs": "0/15",
+        "meanDpCost": 0.793,
+        "flaggedPagesCount": 25
+      }
+    },
+    "mesaha": {
+      "dialect": "custom",
+      "mode": "unsupported_layout",
+      "pagesFrom": 2,
+      "pagesTo": 827,
+      "totalPages": 826,
+      "reason": "non_standard_page_count_826"
+    },
+    "mtajwid": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "tjwid",
+      "source": "similarity_check",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "tjwid",
+        "sampledPages": 10,
+        "dice": 1.0,
+        "yCorr": 0.9776,
+        "lineXCorr": 0.9744,
+        "yShift": 0.0013,
+        "verdict": "identical_layout"
+      }
+    },
+    "oldMadina": {
+      "dialect": "oldmadina",
+      "mode": "dedicated",
+      "source": "bootstrap",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "oldMadina"
+    },
+    "qalon": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "hafs",
+      "source": "similarity_check",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "hafs",
+        "sampledPages": 10,
+        "dice": 0.9937,
+        "yCorr": 0.9547,
+        "lineXCorr": 0.8158,
+        "yShift": 0.0013,
+        "verdict": "identical_layout"
+      }
+    },
+    "shmrly": {
+      "dialect": "shmrly",
+      "mode": "dedicated",
+      "source": "bootstrap",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "shmrly"
+    },
+    "shmrly10": {
+      "dialect": "shmrly",
+      "mode": "dedicated",
+      "source": "auto_aligned",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "shmrly10",
+      "similarity": {
+        "matchedBase": "shmrly",
+        "sampledPages": 10,
+        "dice": 0.9701,
+        "yCorr": 0.8858,
+        "lineXCorr": 0.736,
+        "yShift": 0.0039,
+        "verdict": "different_layout"
+      },
+      "qa": {
+        "medallions": "6223/6236",
+        "rubs": "141/239",
+        "sajdahs": "0/15",
+        "meanDpCost": 0.788,
+        "flaggedPagesCount": 6
+      }
+    },
+    "shmrly_nahas_asim_aamer": {
+      "dialect": "shmrly",
+      "mode": "inherits",
+      "inheritsFrom": "shmrly_nahas_hafs_qasr",
+      "source": "similarity_check",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "similarity": {
+        "matchedBase": "shmrly_nahas_hafs_qasr",
+        "sampledPages": 10,
+        "dice": 0.9984,
+        "yCorr": 0.9982,
+        "lineXCorr": 0.9828,
+        "yShift": 0.0,
+        "verdict": "identical_layout"
+      }
+    },
+    "shmrly_nahas_basri": {
+      "dialect": "shmrly",
+      "mode": "inherits",
+      "inheritsFrom": "shmrly_nahas_hafs_qasr",
+      "source": "similarity_check",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "similarity": {
+        "matchedBase": "shmrly_nahas_hafs_qasr",
+        "sampledPages": 10,
+        "dice": 1.0,
+        "yCorr": 0.9996,
+        "lineXCorr": 0.9591,
+        "yShift": 0.0,
+        "verdict": "identical_layout"
+      }
+    },
+    "shmrly_nahas_hafs_qasr": {
+      "dialect": "shmrly",
+      "mode": "dedicated",
+      "source": "auto_aligned",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "shmrly_nahas_hafs_qasr",
+      "similarity": {
+        "matchedBase": "shmrly",
+        "sampledPages": 10,
+        "dice": 0.9173,
+        "yCorr": 0.6757,
+        "lineXCorr": 0.5717,
+        "yShift": 0.002,
+        "verdict": "different_layout"
+      },
+      "qa": {
+        "medallions": "6134/6236",
+        "rubs": "215/239",
+        "sajdahs": "0/15",
+        "meanDpCost": 0.828,
+        "flaggedPagesCount": 73
+      }
+    },
+    "shmrly_nahas_hamzah": {
+      "dialect": "shmrly",
+      "mode": "inherits",
+      "inheritsFrom": "shmrly_nahas_hafs_qasr",
+      "source": "similarity_check",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "similarity": {
+        "matchedBase": "shmrly_nahas_hafs_qasr",
+        "sampledPages": 10,
+        "dice": 0.9984,
+        "yCorr": 0.9984,
+        "lineXCorr": 0.9645,
+        "yShift": 0.0,
+        "verdict": "identical_layout"
+      }
+    },
+    "shmrly_nahas_kisaikhalaf": {
+      "dialect": "shmrly",
+      "mode": "dedicated",
+      "source": "auto_aligned",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "shmrly_nahas_kisaikhalaf",
+      "similarity": {
+        "matchedBase": "shmrly_nahas_hafs_qasr",
+        "sampledPages": 10,
+        "dice": 0.95,
+        "yCorr": 0.9062,
+        "lineXCorr": 0.3714,
+        "yShift": 0.0026,
+        "verdict": "different_layout"
+      },
+      "qa": {
+        "medallions": "6044/6236",
+        "rubs": "186/239",
+        "sajdahs": "0/15",
+        "meanDpCost": 1.352,
+        "flaggedPagesCount": 46
+      }
+    },
+    "shmrly_nahas_shoba": {
+      "dialect": "shmrly",
+      "mode": "inherits",
+      "inheritsFrom": "shmrly_nahas_hafs_qasr",
+      "source": "similarity_check",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "similarity": {
+        "matchedBase": "shmrly_nahas_hafs_qasr",
+        "sampledPages": 10,
+        "dice": 0.9983,
+        "yCorr": 0.996,
+        "lineXCorr": 0.9819,
+        "yShift": 0.0,
+        "verdict": "identical_layout"
+      }
+    },
+    "shmrly_nahas_silah": {
+      "dialect": "shmrly",
+      "mode": "inherits",
+      "inheritsFrom": "shmrly_nahas_hafs_qasr",
+      "source": "similarity_check",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "similarity": {
+        "matchedBase": "shmrly_nahas_hafs_qasr",
+        "sampledPages": 10,
+        "dice": 1.0,
+        "yCorr": 0.9989,
+        "lineXCorr": 0.9866,
+        "yShift": 0.0,
+        "verdict": "identical_layout"
+      }
+    },
+    "shmrly_nahas_twst": {
+      "dialect": "shmrly",
+      "mode": "inherits",
+      "inheritsFrom": "shmrly_nahas_hafs_qasr",
+      "source": "similarity_check",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "similarity": {
+        "matchedBase": "shmrly_nahas_hafs_qasr",
+        "sampledPages": 10,
+        "dice": 0.9983,
+        "yCorr": 0.9936,
+        "lineXCorr": 0.9699,
+        "yShift": 0.0,
+        "verdict": "identical_layout"
+      }
+    },
+    "shmrly_nahas_twst_": {
+      "dialect": "shmrly",
+      "mode": "inherits",
+      "inheritsFrom": "shmrly_nahas_hafs_qasr",
+      "source": "similarity_check",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "similarity": {
+        "matchedBase": "shmrly_nahas_hafs_qasr",
+        "sampledPages": 10,
+        "dice": 0.9985,
+        "yCorr": 0.9982,
+        "lineXCorr": 0.9771,
+        "yShift": 0.0,
+        "verdict": "identical_layout"
+      }
+    },
+    "shmrly_nahas_warsh": {
+      "dialect": "shmrly",
+      "mode": "inherits",
+      "inheritsFrom": "shmrly_nahas_hafs_qasr",
+      "source": "similarity_check",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "similarity": {
+        "matchedBase": "shmrly_nahas_hafs_qasr",
+        "sampledPages": 10,
+        "dice": 0.9984,
+        "yCorr": 0.9984,
+        "lineXCorr": 0.9831,
+        "yShift": 0.0,
+        "verdict": "identical_layout"
+      }
+    },
+    "shmrly_qalon": {
+      "dialect": "shmrly",
+      "mode": "inherits",
+      "inheritsFrom": "shmrlyDoc",
+      "source": "similarity_check",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "similarity": {
+        "matchedBase": "shmrlyDoc",
+        "sampledPages": 10,
+        "dice": 0.998,
+        "yCorr": 0.9705,
+        "lineXCorr": 0.9141,
+        "yShift": 0.0013,
+        "verdict": "identical_layout"
+      }
+    },
+    "shmrly_shoba": {
+      "dialect": "shmrly",
+      "mode": "inherits",
+      "inheritsFrom": "shmrlyDoc",
+      "source": "similarity_check",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "similarity": {
+        "matchedBase": "shmrlyDoc",
+        "sampledPages": 10,
+        "dice": 0.9994,
+        "yCorr": 0.9861,
+        "lineXCorr": 0.9069,
+        "yShift": 0.0013,
+        "verdict": "identical_layout"
+      }
+    },
+    "shmrlyDoc": {
+      "dialect": "shmrly",
+      "mode": "dedicated",
+      "source": "auto_aligned",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "shmrlyDoc",
+      "similarity": {
+        "matchedBase": "shmrlyut",
+        "sampledPages": 10,
+        "dice": 0.8616,
+        "yCorr": 0.8279,
+        "lineXCorr": 0.2384,
+        "yShift": 0.0026,
+        "verdict": "different_layout"
+      },
+      "qa": {
+        "medallions": "0/6236",
+        "rubs": "0/239",
+        "sajdahs": "0/15",
+        "meanDpCost": 0.646,
+        "flaggedPagesCount": 521
+      }
+    },
+    "shmrlyQ": {
+      "dialect": "shmrly",
+      "mode": "inherits",
+      "inheritsFrom": "shmrly",
+      "source": "similarity_check",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "similarity": {
+        "matchedBase": "shmrly",
+        "sampledPages": 10,
+        "dice": 1.0,
+        "yCorr": 0.9834,
+        "lineXCorr": 0.9394,
+        "yShift": 0.0013,
+        "verdict": "identical_layout"
+      }
+    },
+    "shmrlyT": {
+      "dialect": "shmrly",
+      "mode": "dedicated",
+      "source": "auto_aligned",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "shmrlyT",
+      "similarity": {
+        "matchedBase": "shmrlyut",
+        "sampledPages": 10,
+        "dice": 0.9136,
+        "yCorr": 0.8483,
+        "lineXCorr": 0.3314,
+        "yShift": 0.002,
+        "verdict": "different_layout"
+      },
+      "qa": {
+        "medallions": "6112/6236",
+        "rubs": "16/239",
+        "sajdahs": "0/15",
+        "meanDpCost": 0.011,
+        "flaggedPagesCount": 91
+      }
+    },
+    "shmrlyut": {
+      "dialect": "shmrly",
+      "mode": "dedicated",
+      "source": "bootstrap",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "shmrlyut"
+    },
+    "shoba": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "hafs",
+      "source": "similarity_check",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "hafs",
+        "sampledPages": 10,
+        "dice": 1.0,
+        "yCorr": 0.9908,
+        "lineXCorr": 0.9187,
+        "yShift": 0.0007,
+        "verdict": "identical_layout"
+      }
+    },
+    "tajweed_uthmani": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "similarity_check",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "madina",
+        "sampledPages": 10,
+        "dice": 0.9967,
+        "yCorr": 0.8817,
+        "lineXCorr": 0.8146,
+        "yShift": 0.0039,
+        "verdict": "identical_layout"
+      }
+    },
+    "thkwan": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "hafs",
+      "source": "similarity_check",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "hafs",
+        "sampledPages": 10,
+        "dice": 0.9999,
+        "yCorr": 0.9908,
+        "lineXCorr": 0.9427,
+        "yShift": 0.0,
+        "verdict": "identical_layout"
+      }
+    },
+    "tjwid": {
+      "dialect": "oldmadina",
+      "mode": "dedicated",
+      "source": "bootstrap",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "tjwid"
+    },
+    "tjwidwarshazrak": {
+      "dialect": "oldmadina",
+      "mode": "dedicated",
+      "source": "auto_aligned",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "tjwidwarshazrak",
+      "similarity": {
+        "matchedBase": "tjwid",
+        "sampledPages": 10,
+        "dice": 0.9691,
+        "yCorr": 0.9115,
+        "lineXCorr": 0.803,
+        "yShift": 0.0026,
+        "verdict": "different_layout"
+      },
+      "qa": {
+        "medallions": "6118/6236",
+        "rubs": "0/239",
+        "sajdahs": "0/15",
+        "meanDpCost": -0.344,
+        "flaggedPagesCount": 87
+      }
+    },
+    "twst": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "hafs",
+      "source": "similarity_check",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "hafs",
+        "sampledPages": 10,
+        "dice": 1.0,
+        "yCorr": 0.9967,
+        "lineXCorr": 0.9612,
+        "yShift": 0.0,
+        "verdict": "identical_layout"
+      }
+    },
+    "warsh": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "hafs",
+      "source": "similarity_check",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "hafs",
+        "sampledPages": 10,
+        "dice": 0.9938,
+        "yCorr": 0.9735,
+        "lineXCorr": 0.837,
+        "yShift": 0.0,
+        "verdict": "identical_layout"
+      }
+    },
+    "warshkf": {
+      "dialect": "madina",
+      "mode": "dedicated",
+      "source": "auto_aligned",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "warshkf",
+      "similarity": {
+        "matchedBase": "madinaold1",
+        "sampledPages": 10,
+        "dice": 0.6561,
+        "yCorr": 0.1976,
+        "lineXCorr": 0.2276,
+        "yShift": 0.0053,
+        "verdict": "different_layout"
+      },
+      "qa": {
+        "medallions": "0/6236",
+        "rubs": "0/239",
+        "sajdahs": "0/15",
+        "meanDpCost": 2.513,
+        "flaggedPagesCount": 604
+      }
+    },
+    "warshshj": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "similarity_check",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "madina",
+        "sampledPages": 10,
+        "dice": 0.9907,
+        "yCorr": 0.9727,
+        "lineXCorr": 0.8051,
+        "yShift": 0.0013,
+        "verdict": "identical_layout"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "edition": "oldMadina",
+  "name": "مصحف المدينة القديم",
+  "dialect": "oldmadina",
+  "source": "bootstrap",
+  "sourceDetail": "Books/words/oldmadina + wathkro/tjwid_bounds.json",
+  "pagesFrom": 1,
+  "pagesTo": 604,
+  "hasWords": true,
+  "hasBounds": true,
+  "totalWordTokens": 83927,
+  "exportedAt": "2026-12-10T04:26:35Z"
+}

@@ -23,23 +23,45 @@ def load_ink_masks(
     b = im[:, :, 2].astype(np.int16)
 
     if is_ornamental:
-        light = (r > 200) & (g > 210) & (b > 220)
-        _, lbl, _, _ = cv2.connectedComponentsWithStats(light.astype(np.uint8), connectivity=4)
+        light = (r > 200) & (g > 210) & (b > 220) & alpha
+        _, lbl, stats, _ = cv2.connectedComponentsWithStats(light.astype(np.uint8), connectivity=4)
         center_lbl = lbl[H // 2, W // 2]
-        oval_bg = (lbl == center_lbl).astype(np.uint8)
+        if center_lbl == 0 and len(stats) > 1:
+            # Center pixel landed on ink; pick largest bright region near center
+            center_lbl = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+        oval_bg = (lbl == center_lbl).astype(np.uint8) if center_lbl > 0 else np.zeros((H, W), dtype=np.uint8)
         contours, _ = cv2.findContours(oval_bg, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         oval_filled = np.zeros((H, W), dtype=np.uint8)
-        cv2.drawContours(oval_filled, contours, -1, 1, thickness=cv2.FILLED)
+        if contours:
+            cv2.drawContours(oval_filled, contours, -1, 1, thickness=cv2.FILLED)
         oval_inner = cv2.erode(
             oval_filled,
             cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21)),
         ) > 0
         black = oval_inner & (r < 115) & (g < 115) & (b < 120)
         ring_ink = oval_inner & (r < 180) & (g < 180) & (b < 190)
-        return black, ring_ink, W, H
+        # Only use oval-cropped result if it actually captured an ornamental oval with text;
+        # otherwise fall through to standard ink extraction (handles transparent/white opening pages).
+        if oval_inner.mean() >= 0.08 and black.sum() >= 500:
+            return black, ring_ink, W, H
 
     t = cfg.black_max_rgb
     black = alpha & (r < t) & (g < t) & (b < t)
+    if cfg.include_colored_text:
+        min_rgb = np.minimum(np.minimum(r, g), b)
+        max_rgb = np.maximum(np.maximum(r, g), b)
+        # Capture vivid colored Tajweed/Qeraat text words while avoiding pale paper/gold banner fills
+        colored_ink = alpha & (min_rgb < 165) & ((max_rgb - min_rgb) > 40) & (min_rgb < 120)
+        black = black | colored_ink
+
+    if cfg.crop_box is not None:
+        cx0, cy0, cx1, cy1 = cfg.crop_box
+        ix0, ix1 = max(0, int(round(cx0 * W))), min(W, int(round(cx1 * W)))
+        iy0, iy1 = max(0, int(round(cy0 * H))), min(H, int(round(cy1 * H)))
+        crop_mask = np.zeros((H, W), dtype=bool)
+        crop_mask[iy0:iy1, ix0:ix1] = True
+        black = black & crop_mask
+        alpha = alpha & crop_mask
 
     banner_rows = None
     if cfg.banner_mask_mode == 'teal':

@@ -1,0 +1,72 @@
+{
+  "edition": "shmrly10",
+  "name": "مصحف التيسير العشر (تخطيط الشمرلي)",
+  "dialect": "shmrly",
+  "source": "auto_aligned",
+  "pagesFrom": 2,
+  "pagesTo": 522,
+  "hasWords": true,
+  "hasBounds": true,
+  "totalWordTokens": 83926,
+  "calibration": {
+    "includeColoredText": true,
+    "cropBox": null,
+    "lineYCenters": [
+      0.0654,
+      0.13,
+      0.1954,
+      0.2592,
+      0.3223,
+      0.3854,
+      0.45,
+      0.5115,
+      0.5777,
+      0.6423,
+      0.7054,
+      0.7692,
+      0.8338,
+      0.8962,
+      0.9623
+    ]
+  },
+  "qaSummary": {
+    "medallions": "6223/6236",
+    "rubs": "141/239",
+    "sajdahs": "0/15",
+    "meanDpCost": 0.788,
+    "flaggedPagesCount": 6
+  },
+  "flaggedPagesSample": [
+    {
+      "page": 2,
+      "meds": "4/7",
+      "dp": 3.311
+    },
+    {
+      "page": 3,
+      "meds": "1/4",
+      "dp": 1.525
+    },
+    {
+      "page": 442,
+      "meds": "22/23",
+      "dp": 1.634
+    },
+    {
+      "page": 486,
+      "meds": "13/14",
+      "dp": 1.158
+    },
+    {
+      "page": 509,
+      "meds": "28/30",
+      "dp": 1.255
+    },
+    {
+      "page": 518,
+      "meds": "15/18",
+      "dp": 1.105
+    }
+  ],
+  "alignedAt": "2026-12-10T04:45:16Z"
+}

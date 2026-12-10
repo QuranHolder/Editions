@@ -399,6 +399,19 @@ def align_page(
             else:
                 db_lines[-1]['tokens'].append(tok)
 
+    if not lines:
+        # Fallback synthetic line grid so empty/unusual pages never crash min()
+        centers = cfg.line_y_centers or tuple(0.04 + i * (0.92 / 14.0) for i in range(15))
+        step_px = max(20, int(round(H * (centers[1] - centers[0]))) if len(centers) > 1 else H // 15)
+        for idx_c, cy in enumerate(centers):
+            yb = int(round(cy * H))
+            lines.append({
+                'y_base': yb,
+                'y_top': max(0, yb - int(step_px * 0.65)),
+                'y_bot': min(H, yb + int(step_px * 0.35)),
+                'grid_line': idx_c + 1,
+            })
+
     if is_ornamental and len(lines) == len(db_lines):
         for idx, dbl in enumerate(db_lines):
             dbl['img_line_idx'] = idx

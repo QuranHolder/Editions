@@ -1,0 +1,192 @@
+{
+  "edition": "shmrlyDoc",
+  "name": "مصحف الشمرلي خط حاسب",
+  "dialect": "shmrly",
+  "source": "auto_aligned",
+  "pagesFrom": 2,
+  "pagesTo": 522,
+  "hasWords": true,
+  "hasBounds": true,
+  "totalWordTokens": 83926,
+  "calibration": {
+    "includeColoredText": false,
+    "cropBox": null,
+    "lineYCenters": [
+      0.0511,
+      0.1169,
+      0.1842,
+      0.25,
+      0.3155,
+      0.3806,
+      0.4468,
+      0.514,
+      0.5819,
+      0.6499,
+      0.7157,
+      0.7826,
+      0.8487,
+      0.9128,
+      0.979
+    ]
+  },
+  "qaSummary": {
+    "medallions": "0/6236",
+    "rubs": "0/239",
+    "sajdahs": "0/15",
+    "meanDpCost": 0.646,
+    "flaggedPagesCount": 521
+  },
+  "flaggedPagesSample": [
+    {
+      "page": 2,
+      "meds": "0/7",
+      "dp": 1.149
+    },
+    {
+      "page": 3,
+      "meds": "0/4",
+      "dp": -0.057
+    },
+    {
+      "page": 4,
+      "meds": "0/11",
+      "dp": 0.343
+    },
+    {
+      "page": 5,
+      "meds": "0/8",
+      "dp": 0.037
+    },
+    {
+      "page": 6,
+      "meds": "0/6",
+      "dp": -0.298
+    },
+    {
+      "page": 7,
+      "meds": "0/9",
+      "dp": 0.21
+    },
+    {
+      "page": 8,
+      "meds": "0/11",
+      "dp": 0.285
+    },
+    {
+      "page": 9,
+      "meds": "0/10",
+      "dp": 0.173
+    },
+    {
+      "page": 10,
+      "meds": "0/5",
+      "dp": -0.155
+    },
+    {
+      "page": 11,
+      "meds": "0/10",
+      "dp": -0.179
+    },
+    {
+      "page": 12,
+      "meds": "0/8",
+      "dp": -0.003
+    },
+    {
+      "page": 13,
+      "meds": "0/7",
+      "dp": -0.068
+    },
+    {
+      "page": 14,
+      "meds": "0/8",
+      "dp": -0.104
+    },
+    {
+      "page": 15,
+      "meds": "0/7",
+      "dp": -0.119
+    },
+    {
+      "page": 16,
+      "meds": "0/8",
+      "dp": -0.188
+    },
+    {
+      "page": 17,
+      "meds": "0/9",
+      "dp": -0.051
+    },
+    {
+      "page": 18,
+      "meds": "0/8",
+      "dp": 0.071
+    },
+    {
+      "page": 19,
+      "meds": "0/9",
+      "dp": -0.103
+    },
+    {
+      "page": 20,
+      "meds": "0/6",
+      "dp": 0.188
+    },
+    {
+      "page": 21,
+      "meds": "0/9",
+      "dp": -0.082
+    },
+    {
+      "page": 22,
+      "meds": "0/10",
+      "dp": 0.393
+    },
+    {
+      "page": 23,
+      "meds": "0/9",
+      "dp": 0.232
+    },
+    {
+      "page": 24,
+      "meds": "0/6",
+      "dp": 0.475
+    },
+    {
+      "page": 25,
+      "meds": "0/8",
+      "dp": -0.162
+    },
+    {
+      "page": 26,
+      "meds": "0/6",
+      "dp": 0.169
+    },
+    {
+      "page": 27,
+      "meds": "0/6",
+      "dp": 0.201
+    },
+    {
+      "page": 28,
+      "meds": "0/11",
+      "dp": 0.247
+    },
+    {
+      "page": 29,
+      "meds": "0/7",
+      "dp": 0.131
+    },
+    {
+      "page": 30,
+      "meds": "0/4",
+      "dp": 0.064
+    },
+    {
+      "page": 31,
+      "meds": "0/8",
+      "dp": -0.078
+    }
+  ],
+  "alignedAt": "2026-12-10T05:00:11Z"
+}

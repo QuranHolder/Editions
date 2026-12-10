@@ -1,0 +1,192 @@
+{
+  "edition": "Asbahanitjwid",
+  "name": "Asbahanitjwid",
+  "dialect": "oldmadina",
+  "source": "auto_aligned",
+  "pagesFrom": 1,
+  "pagesTo": 604,
+  "hasWords": true,
+  "hasBounds": true,
+  "totalWordTokens": 83926,
+  "calibration": {
+    "includeColoredText": true,
+    "cropBox": null,
+    "lineYCenters": [
+      0.0452,
+      0.1108,
+      0.1772,
+      0.2435,
+      0.3102,
+      0.376,
+      0.4431,
+      0.5094,
+      0.5761,
+      0.6425,
+      0.709,
+      0.7752,
+      0.8419,
+      0.9082,
+      0.9749
+    ]
+  },
+  "qaSummary": {
+    "medallions": "5710/6236",
+    "rubs": "0/239",
+    "sajdahs": "0/15",
+    "meanDpCost": 2.894,
+    "flaggedPagesCount": 425
+  },
+  "flaggedPagesSample": [
+    {
+      "page": 1,
+      "meds": "3/7",
+      "dp": 4.4
+    },
+    {
+      "page": 2,
+      "meds": "0/5",
+      "dp": 4.885
+    },
+    {
+      "page": 5,
+      "meds": "5/5",
+      "dp": 3.107
+    },
+    {
+      "page": 6,
+      "meds": "5/8",
+      "dp": 0.752
+    },
+    {
+      "page": 7,
+      "meds": "10/11",
+      "dp": 0.338
+    },
+    {
+      "page": 8,
+      "meds": "8/9",
+      "dp": 1.781
+    },
+    {
+      "page": 9,
+      "meds": "4/4",
+      "dp": 4.805
+    },
+    {
+      "page": 11,
+      "meds": "6/7",
+      "dp": 2.341
+    },
+    {
+      "page": 14,
+      "meds": "4/5",
+      "dp": 5.589
+    },
+    {
+      "page": 15,
+      "meds": "6/8",
+      "dp": 0.447
+    },
+    {
+      "page": 17,
+      "meds": "6/7",
+      "dp": 0.606
+    },
+    {
+      "page": 20,
+      "meds": "8/8",
+      "dp": 4.428
+    },
+    {
+      "page": 21,
+      "meds": "6/7",
+      "dp": 1.726
+    },
+    {
+      "page": 22,
+      "meds": "4/4",
+      "dp": 5.836
+    },
+    {
+      "page": 23,
+      "meds": "8/8",
+      "dp": 4.43
+    },
+    {
+      "page": 24,
+      "meds": "7/10",
+      "dp": 2.587
+    },
+    {
+      "page": 26,
+      "meds": "6/7",
+      "dp": 2.76
+    },
+    {
+      "page": 27,
+      "meds": "5/5",
+      "dp": 3.077
+    },
+    {
+      "page": 29,
+      "meds": "4/4",
+      "dp": 3.725
+    },
+    {
+      "page": 31,
+      "meds": "6/6",
+      "dp": 3.146
+    },
+    {
+      "page": 32,
+      "meds": "7/8",
+      "dp": 2.35
+    },
+    {
+      "page": 33,
+      "meds": "4/5",
+      "dp": 0.174
+    },
+    {
+      "page": 38,
+      "meds": "2/4",
+      "dp": 1.235
+    },
+    {
+      "page": 39,
+      "meds": "7/8",
+      "dp": 1.79
+    },
+    {
+      "page": 41,
+      "meds": "4/4",
+      "dp": 6.289
+    },
+    {
+      "page": 43,
+      "meds": "3/3",
+      "dp": 2.49
+    },
+    {
+      "page": 44,
+      "meds": "4/5",
+      "dp": 0.803
+    },
+    {
+      "page": 48,
+      "meds": "1/1",
+      "dp": 2.835
+    },
+    {
+      "page": 50,
+      "meds": "9/9",
+      "dp": 2.494
+    },
+    {
+      "page": 51,
+      "meds": "6/6",
+      "dp": 5.497
+    }
+  ],
+  "alignedAt": "2026-12-10T04:51:37Z"
+}

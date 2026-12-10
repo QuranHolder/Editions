@@ -76,6 +76,10 @@ class EditionConfig:
     # Ink classification thresholds (RGBA)
     black_max_rgb: int = 95
     alpha_min: int = 128
+    # When True, include colored Tajweed/Qeraat text words (red/green/blue/magenta) as foreground ink
+    include_colored_text: bool = False
+    # Optional normalized inner text crop box (x0, y0, x1, y1) to mask out outer ornamental page frames
+    crop_box: Optional[Tuple[float, float, float, float]] = None
     # Edition-specific visual detector modes
     banner_mask_mode: Optional[str] = None          # None | 'teal'
     medallion_mode: str = 'black_ring'              # 'black_ring' | 'red_petals'

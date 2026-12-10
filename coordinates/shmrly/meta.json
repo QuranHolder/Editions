@@ -1,0 +1,13 @@
+{
+  "edition": "shmrly",
+  "name": "مصحف الشمرلي",
+  "dialect": "shmrly",
+  "source": "bootstrap",
+  "sourceDetail": "editions/words/shmrly/shmrly_words.db + wathkro/shmrly_bounds.json",
+  "pagesFrom": 2,
+  "pagesTo": 522,
+  "hasWords": true,
+  "hasBounds": true,
+  "totalWordTokens": 83927,
+  "exportedAt": "2026-12-10T04:26:43Z"
+}

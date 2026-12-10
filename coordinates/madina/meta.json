@@ -1,0 +1,13 @@
+{
+  "edition": "madina",
+  "name": "مصحف المدينة المنورة",
+  "dialect": "madina",
+  "source": "bootstrap",
+  "sourceDetail": "Books/words/madina + wathkro/madina_bounds.json",
+  "pagesFrom": 1,
+  "pagesTo": 604,
+  "hasWords": true,
+  "hasBounds": true,
+  "totalWordTokens": 77436,
+  "exportedAt": "2026-12-10T04:26:22Z"
+}

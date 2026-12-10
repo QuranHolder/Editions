@@ -1,0 +1,13 @@
+{
+  "edition": "shmrlyut",
+  "name": "مصحف موافق للشمرلي عثمان طه",
+  "dialect": "shmrly",
+  "source": "bootstrap",
+  "sourceDetail": "Wordsall (*_shmrlyut) + wathkro/shmrlyut_bounds.json",
+  "pagesFrom": 2,
+  "pagesTo": 522,
+  "hasWords": true,
+  "hasBounds": true,
+  "totalWordTokens": 83926,
+  "exportedAt": "2026-12-10T04:26:47Z"
+}

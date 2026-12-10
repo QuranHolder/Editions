@@ -1,0 +1,12 @@
+{
+  "boxHeight": 0.0657,
+  "leftMargin": 0.01,
+  "rightMargin": 0.01,
+  "fixTopRatio": 0,
+  "leftEndThresh": 0.035,
+  "gridY0": 0.0054,
+  "gridStep": 0.06595,
+  "gridStartPage": 3,
+  "ornatePitchRatio": 0.0637,
+  "ornateBoxHeightRatio": 0.0637
+}

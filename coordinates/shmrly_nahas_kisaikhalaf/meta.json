@@ -1,0 +1,192 @@
+{
+  "edition": "shmrly_nahas_kisaikhalaf",
+  "name": "shmrly_nahas_kisaikhalaf",
+  "dialect": "shmrly",
+  "source": "auto_aligned",
+  "pagesFrom": 2,
+  "pagesTo": 522,
+  "hasWords": true,
+  "hasBounds": true,
+  "totalWordTokens": 83926,
+  "calibration": {
+    "includeColoredText": true,
+    "cropBox": null,
+    "lineYCenters": [
+      0.0592,
+      0.1259,
+      0.1918,
+      0.2577,
+      0.3228,
+      0.3895,
+      0.452,
+      0.5196,
+      0.5847,
+      0.6505,
+      0.7148,
+      0.7815,
+      0.8474,
+      0.9133,
+      0.98
+    ]
+  },
+  "qaSummary": {
+    "medallions": "6044/6236",
+    "rubs": "186/239",
+    "sajdahs": "0/15",
+    "meanDpCost": 1.352,
+    "flaggedPagesCount": 46
+  },
+  "flaggedPagesSample": [
+    {
+      "page": 2,
+      "meds": "1/7",
+      "dp": 6.362
+    },
+    {
+      "page": 3,
+      "meds": "1/4",
+      "dp": 8.033
+    },
+    {
+      "page": 64,
+      "meds": "5/6",
+      "dp": 1.2
+    },
+    {
+      "page": 109,
+      "meds": "10/11",
+      "dp": 1.378
+    },
+    {
+      "page": 123,
+      "meds": "9/9",
+      "dp": 2.246
+    },
+    {
+      "page": 169,
+      "meds": "6/7",
+      "dp": 1.899
+    },
+    {
+      "page": 233,
+      "meds": "9/9",
+      "dp": 3.711
+    },
+    {
+      "page": 284,
+      "meds": "9/10",
+      "dp": 2.291
+    },
+    {
+      "page": 337,
+      "meds": "11/12",
+      "dp": 1.77
+    },
+    {
+      "page": 344,
+      "meds": "12/13",
+      "dp": 1.065
+    },
+    {
+      "page": 349,
+      "meds": "9/11",
+      "dp": 2.887
+    },
+    {
+      "page": 358,
+      "meds": "7/7",
+      "dp": 3.268
+    },
+    {
+      "page": 370,
+      "meds": "18/19",
+      "dp": 4.818
+    },
+    {
+      "page": 372,
+      "meds": "18/18",
+      "dp": 2.533
+    },
+    {
+      "page": 392,
+      "meds": "8/8",
+      "dp": 2.355
+    },
+    {
+      "page": 419,
+      "meds": "17/19",
+      "dp": 1.472
+    },
+    {
+      "page": 422,
+      "meds": "10/11",
+      "dp": 1.581
+    },
+    {
+      "page": 434,
+      "meds": "4/4",
+      "dp": 3.744
+    },
+    {
+      "page": 442,
+      "meds": "22/23",
+      "dp": 2.688
+    },
+    {
+      "page": 446,
+      "meds": "0/26",
+      "dp": 15.0
+    },
+    {
+      "page": 448,
+      "meds": "0/23",
+      "dp": 15.0
+    },
+    {
+      "page": 455,
+      "meds": "21/24",
+      "dp": 1.607
+    },
+    {
+      "page": 464,
+      "meds": "0/9",
+      "dp": 15.0
+    },
+    {
+      "page": 470,
+      "meds": "8/9",
+      "dp": 1.714
+    },
+    {
+      "page": 472,
+      "meds": "0/9",
+      "dp": 15.0
+    },
+    {
+      "page": 474,
+      "meds": "0/5",
+      "dp": 15.0
+    },
+    {
+      "page": 476,
+      "meds": "0/6",
+      "dp": 15.0
+    },
+    {
+      "page": 477,
+      "meds": "6/7",
+      "dp": 0.649
+    },
+    {
+      "page": 480,
+      "meds": "0/20",
+      "dp": 15.0
+    },
+    {
+      "page": 488,
+      "meds": "12/13",
+      "dp": 0.968
+    }
+  ],
+  "alignedAt": "2026-12-10T05:01:28Z"
+}

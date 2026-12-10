@@ -1,0 +1,192 @@
+{
+  "edition": "libya",
+  "name": "مصحف أوقاف ليبيا (قالون)",
+  "dialect": "madina",
+  "source": "auto_aligned",
+  "pagesFrom": 1,
+  "pagesTo": 604,
+  "hasWords": true,
+  "hasBounds": true,
+  "totalWordTokens": 83926,
+  "calibration": {
+    "includeColoredText": true,
+    "cropBox": null,
+    "lineYCenters": [
+      0.0444,
+      0.1111,
+      0.1767,
+      0.2422,
+      0.3089,
+      0.3756,
+      0.4411,
+      0.5056,
+      0.5711,
+      0.6378,
+      0.7033,
+      0.7689,
+      0.8344,
+      0.9,
+      0.9656
+    ]
+  },
+  "qaSummary": {
+    "medallions": "166/6236",
+    "rubs": "0/239",
+    "sajdahs": "0/15",
+    "meanDpCost": 3.114,
+    "flaggedPagesCount": 604
+  },
+  "flaggedPagesSample": [
+    {
+      "page": 1,
+      "meds": "0/7",
+      "dp": 6.075
+    },
+    {
+      "page": 2,
+      "meds": "0/5",
+      "dp": 13.835
+    },
+    {
+      "page": 3,
+      "meds": "0/11",
+      "dp": 2.025
+    },
+    {
+      "page": 4,
+      "meds": "0/8",
+      "dp": 2.44
+    },
+    {
+      "page": 5,
+      "meds": "0/5",
+      "dp": 2.192
+    },
+    {
+      "page": 6,
+      "meds": "0/8",
+      "dp": 1.627
+    },
+    {
+      "page": 7,
+      "meds": "0/11",
+      "dp": 1.267
+    },
+    {
+      "page": 8,
+      "meds": "0/9",
+      "dp": 2.684
+    },
+    {
+      "page": 9,
+      "meds": "0/4",
+      "dp": 1.839
+    },
+    {
+      "page": 10,
+      "meds": "0/8",
+      "dp": 1.506
+    },
+    {
+      "page": 11,
+      "meds": "0/7",
+      "dp": 2.459
+    },
+    {
+      "page": 12,
+      "meds": "0/7",
+      "dp": 1.927
+    },
+    {
+      "page": 13,
+      "meds": "0/5",
+      "dp": 2.349
+    },
+    {
+      "page": 14,
+      "meds": "0/5",
+      "dp": 1.33
+    },
+    {
+      "page": 15,
+      "meds": "0/8",
+      "dp": 1.92
+    },
+    {
+      "page": 16,
+      "meds": "0/4",
+      "dp": 2.253
+    },
+    {
+      "page": 17,
+      "meds": "0/7",
+      "dp": 2.28
+    },
+    {
+      "page": 18,
+      "meds": "0/7",
+      "dp": 2.569
+    },
+    {
+      "page": 19,
+      "meds": "0/7",
+      "dp": 2.244
+    },
+    {
+      "page": 20,
+      "meds": "0/8",
+      "dp": 1.874
+    },
+    {
+      "page": 21,
+      "meds": "0/7",
+      "dp": 1.712
+    },
+    {
+      "page": 22,
+      "meds": "0/4",
+      "dp": 2.317
+    },
+    {
+      "page": 23,
+      "meds": "0/8",
+      "dp": 1.491
+    },
+    {
+      "page": 24,
+      "meds": "0/10",
+      "dp": 2.135
+    },
+    {
+      "page": 25,
+      "meds": "0/6",
+      "dp": 1.735
+    },
+    {
+      "page": 26,
+      "meds": "0/7",
+      "dp": 1.808
+    },
+    {
+      "page": 27,
+      "meds": "2/5",
+      "dp": 2.263
+    },
+    {
+      "page": 28,
+      "meds": "0/5",
+      "dp": 1.365
+    },
+    {
+      "page": 29,
+      "meds": "0/4",
+      "dp": 2.542
+    },
+    {
+      "page": 30,
+      "meds": "0/6",
+      "dp": 1.763
+    }
+  ],
+  "alignedAt": "2026-12-10T05:02:39Z"
+}

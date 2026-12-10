@@ -1,0 +1,551 @@
+2026-12-10 06:26:12 [INFO] Discovered 42 editions in D:\editions
+2026-12-10 06:26:12 [INFO] === Phase 1: Bootstrapping existing verified base editions ===
+2026-12-10 06:26:22 [INFO]   [BOOTSTRAPPED] madina       | words=True (77436 tokens) | bounds=True
+2026-12-10 06:26:35 [INFO]   [BOOTSTRAPPED] oldMadina    | words=True (83927 tokens) | bounds=True
+2026-12-10 06:26:38 [INFO]   [BOOTSTRAPPED] tjwid        | words=True (83927 tokens) | bounds=True
+2026-12-10 06:26:38 [INFO]   [BOOTSTRAPPED] libya        | words=False (0 tokens) | bounds=True
+2026-12-10 06:26:43 [INFO]   [BOOTSTRAPPED] shmrly       | words=True (83927 tokens) | bounds=True
+2026-12-10 06:26:47 [INFO]   [BOOTSTRAPPED] shmrlyut     | words=True (83926 tokens) | bounds=True
+2026-12-10 06:26:47 [INFO] === Phase 2: Scanning similarity across 42 editions (pages=[10, 48, 96, 152, 210, 275, 340, 405, 460, 508]) ===
+2026-12-10 06:26:59 [INFO]   [UNSUPPORTED] mesaha                     (826 pages)
+2026-12-10 06:27:28 [INFO]   [DEDICATED] shmrly_nahas_hafs_qasr     (closest=shmrly, dice=0.917, yc=0.676, lxc=0.572) -> QUEUED
+2026-12-10 06:27:29 [INFO]   [DEDICATED] shmrlyDoc                  (closest=shmrlyut, dice=0.862, yc=0.828, lxc=0.238) -> QUEUED
+2026-12-10 06:27:29 [INFO]   [DEDICATED] shmrlyT                    (closest=shmrlyut, dice=0.914, yc=0.848, lxc=0.331) -> QUEUED
+2026-12-10 06:27:30 [INFO]   [DEDICATED] shmrly10                   (closest=shmrly, dice=0.970, yc=0.886, lxc=0.736) -> QUEUED
+2026-12-10 06:27:31 [INFO]   [INHERITS]  shmrlyQ                    -> shmrly                   (dice=1.000, yc=0.983, lxc=0.939, ysh=0.0013)
+2026-12-10 06:27:31 [INFO]   [INHERITS]  shmrly_shoba               -> shmrlyDoc                (dice=0.999, yc=0.986, lxc=0.907, ysh=0.0013)
+2026-12-10 06:27:32 [INFO]   [INHERITS]  shmrly_qalon               -> shmrlyDoc                (dice=0.998, yc=0.971, lxc=0.914, ysh=0.0013)
+2026-12-10 06:27:33 [INFO]   [INHERITS]  shmrly_nahas_shoba         -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.996, lxc=0.982, ysh=0.0000)
+2026-12-10 06:27:34 [INFO]   [INHERITS]  shmrly_nahas_twst          -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.994, lxc=0.970, ysh=0.0000)
+2026-12-10 06:27:34 [INFO]   [INHERITS]  shmrly_nahas_silah         -> shmrly_nahas_hafs_qasr   (dice=1.000, yc=0.999, lxc=0.987, ysh=0.0000)
+2026-12-10 06:27:35 [INFO]   [DEDICATED] shmrly_nahas_kisaikhalaf   (closest=shmrly_nahas_hafs_qasr, dice=0.950, yc=0.906, lxc=0.371) -> QUEUED
+2026-12-10 06:27:36 [INFO]   [INHERITS]  shmrly_nahas_hamzah        -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.998, lxc=0.965, ysh=0.0000)
+2026-12-10 06:27:37 [INFO]   [INHERITS]  shmrly_nahas_basri         -> shmrly_nahas_hafs_qasr   (dice=1.000, yc=1.000, lxc=0.959, ysh=0.0000)
+2026-12-10 06:27:38 [INFO]   [INHERITS]  shmrly_nahas_twst_         -> shmrly_nahas_hafs_qasr   (dice=0.999, yc=0.998, lxc=0.977, ysh=0.0000)
+2026-12-10 06:27:39 [INFO]   [INHERITS]  shmrly_nahas_asim_aamer    -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.998, lxc=0.983, ysh=0.0000)
+2026-12-10 06:27:39 [INFO]   [INHERITS]  shmrly_nahas_warsh         -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.998, lxc=0.983, ysh=0.0000)
+2026-12-10 06:27:40 [INFO]   [DEDICATED] hafs                       (closest=madina, dice=0.956, yc=0.858, lxc=0.762) -> QUEUED
+2026-12-10 06:27:41 [INFO]   [DEDICATED] Asbahanitjwid              (closest=oldMadina, dice=0.895, yc=0.957, lxc=0.338) -> QUEUED
+2026-12-10 06:27:41 [INFO]   [DEDICATED] madinaold1                 (closest=oldMadina, dice=0.854, yc=0.631, lxc=0.471) -> QUEUED
+2026-12-10 06:27:42 [INFO]   [DEDICATED] tjwidwarshazrak            (closest=tjwid, dice=0.969, yc=0.911, lxc=0.803) -> QUEUED
+2026-12-10 06:27:43 [INFO]   [DEDICATED] warshkf                    (closest=madinaold1, dice=0.656, yc=0.198, lxc=0.228) -> QUEUED
+2026-12-10 06:27:44 [INFO]   [DEDICATED] madina10                   (closest=madina, dice=0.996, yc=0.914, lxc=0.923) -> QUEUED
+2026-12-10 06:27:45 [INFO]   [DEDICATED] tajweed_uthmani            (closest=madina, dice=0.997, yc=0.882, lxc=0.815) -> QUEUED
+2026-12-10 06:27:46 [INFO]   [INHERITS]  qalon                      -> hafs                     (dice=0.994, yc=0.955, lxc=0.816, ysh=0.0013)
+2026-12-10 06:27:47 [INFO]   [INHERITS]  thkwan                     -> hafs                     (dice=1.000, yc=0.991, lxc=0.943, ysh=0.0000)
+2026-12-10 06:27:48 [INFO]   [INHERITS]  shoba                      -> hafs                     (dice=1.000, yc=0.991, lxc=0.919, ysh=0.0007)
+2026-12-10 06:27:50 [INFO]   [INHERITS]  warsh                      -> hafs                     (dice=0.994, yc=0.974, lxc=0.837, ysh=0.0000)
+2026-12-10 06:27:51 [INFO]   [INHERITS]  asbhani                    -> hafs                     (dice=0.992, yc=0.959, lxc=0.860, ysh=0.0000)
+2026-12-10 06:27:53 [INFO]   [INHERITS]  kathir                     -> hafs                     (dice=0.995, yc=0.982, lxc=0.901, ysh=0.0007)
+2026-12-10 06:27:54 [INFO]   [INHERITS]  mtajwid                    -> tjwid                    (dice=1.000, yc=0.978, lxc=0.974, ysh=0.0013)
+2026-12-10 06:27:55 [INFO]   [INHERITS]  ibnaamer                   -> hafs                     (dice=1.000, yc=0.994, lxc=0.935, ysh=0.0000)
+2026-12-10 06:27:57 [INFO]   [INHERITS]  jafar                      -> hafs                     (dice=0.995, yc=0.984, lxc=0.819, ysh=0.0013)
+2026-12-10 06:27:58 [INFO]   [INHERITS]  twst                       -> hafs                     (dice=1.000, yc=0.997, lxc=0.961, ysh=0.0000)
+2026-12-10 06:27:59 [INFO]   [INHERITS]  warshshj                   -> madina                   (dice=0.991, yc=0.973, lxc=0.805, ysh=0.0013)
+2026-12-10 06:28:01 [INFO]   [INHERITS]  aamer                      -> hafs                     (dice=1.000, yc=0.993, lxc=0.941, ysh=0.0000)
+2026-12-10 06:28:01 [INFO] Scan complete: 13 edition(s) queued for dedicated alignment: ['shmrly_nahas_hafs_qasr', 'shmrlyDoc', 'shmrlyT', 'shmrly10', 'shmrly_nahas_kisaikhalaf', 'libya', 'hafs', 'Asbahanitjwid', 'madinaold1', 'tjwidwarshazrak', 'warshkf', 'madina10', 'tajweed_uthmani']
+2026-12-10 06:28:01 [INFO] Scan-only finished in 108.7s. Manifest saved to D:\editions\coordinates\manifest.json
+2026-12-10 06:28:44 [INFO] Discovered 42 editions in D:\editions
+2026-12-10 06:28:44 [INFO] --- Aligning dedicated edition: hafs (مصحف حفص عن عاصم) ---
+2026-12-10 06:28:46 [INFO]   [CALIBRATED] hafs: 1308x2025, family=madina, colored=True, crop_box=None, 15-line-grid=True (15/15 samples)
+2026-12-10 06:28:47 [INFO]   Running PAW forced alignment on 2 pages (1 workers)...
+2026-12-10 06:28:47 [INFO]   [QA] hafs: meds=0/0, rubs=0/0, sajdahs=0/0, meanDP=0.954, flagged=0 (3.3s)
+2026-12-10 06:28:47 [INFO]   [QA-IMG] Saved 1 overlay(s) to D:\editions\coordinates\_qa\hafs
+2026-12-10 06:28:47 [INFO]   [DRY-RUN/PARTIAL] Skipping manifest & full export write for hafs.
+2026-12-10 06:28:47 [INFO] --- Aligning dedicated edition: shmrly_nahas_hafs_qasr (مصحف حفص بطرق قصر المنفصل (الشمرلي)) ---
+2026-12-10 06:28:49 [INFO]   [CALIBRATED] shmrly_nahas_hafs_qasr: 884x1380, family=shmrly, colored=False, crop_box=None, 15-line-grid=True (13/15 samples)
+2026-12-10 06:28:50 [INFO]   Running PAW forced alignment on 2 pages (1 workers)...
+2026-12-10 06:28:51 [INFO]   [QA] shmrly_nahas_hafs_qasr: meds=14/14, rubs=1/1, sajdahs=0/1, meanDP=0.504, flagged=0 (3.3s)
+2026-12-10 06:28:51 [INFO]   [QA-IMG] Saved 1 overlay(s) to D:\editions\coordinates\_qa\shmrly_nahas_hafs_qasr
+2026-12-10 06:28:51 [INFO]   [DRY-RUN/PARTIAL] Skipping manifest & full export write for shmrly_nahas_hafs_qasr.
+2026-12-10 06:28:51 [INFO] --- Aligning dedicated edition: warshkf (مصحف ورش عن نافع - مجمع الملك فهد) ---
+2026-12-10 06:28:53 [INFO]   [CALIBRATED] warshkf: 798x1140, family=madina, colored=True, crop_box=(0.2168, 0.1754, 0.8847, 0.8342), 15-line-grid=False (0/15 samples)
+2026-12-10 06:28:53 [INFO]   Running PAW forced alignment on 2 pages (1 workers)...
+2026-12-10 06:28:54 [INFO]   [QA] warshkf: meds=0/0, rubs=0/0, sajdahs=0/0, meanDP=2.936, flagged=2 (2.8s)
+2026-12-10 06:28:54 [INFO]   [QA-IMG] Saved 1 overlay(s) to D:\editions\coordinates\_qa\warshkf
+2026-12-10 06:28:54 [INFO]   [DRY-RUN/PARTIAL] Skipping manifest & full export write for warshkf.
+2026-12-10 06:28:54 [INFO] Batch finished in 9.8s.
+2026-12-10 06:30:44 [INFO] Discovered 42 editions in D:\editions
+2026-12-10 06:30:44 [INFO] --- Aligning dedicated edition: hafs (مصحف حفص عن عاصم) ---
+2026-12-10 06:30:46 [INFO]   [CALIBRATED] hafs: 1308x2025, family=madina, colored=True, crop_box=None, 15-line-grid=True (15/15 samples)
+2026-12-10 06:30:47 [INFO]   Running PAW forced alignment on 2 pages (1 workers)...
+2026-12-10 06:30:48 [INFO]   [QA] hafs: meds=12/13, rubs=0/1, sajdahs=0/0, meanDP=1.504, flagged=1 (4.4s)
+2026-12-10 06:30:48 [INFO]   [QA-IMG] Saved 1 overlay(s) to D:\editions\coordinates\_qa\hafs
+2026-12-10 06:30:48 [INFO]   [DRY-RUN/PARTIAL] Skipping manifest & full export write for hafs.
+2026-12-10 06:30:48 [INFO] --- Aligning dedicated edition: warshkf (مصحف ورش عن نافع - مجمع الملك فهد) ---
+2026-12-10 06:30:50 [INFO]   [CALIBRATED] warshkf: 798x1140, family=madina, colored=True, crop_box=(0.213, 0.1307, 0.8885, 0.8684), 15-line-grid=True (14/15 samples)
+2026-12-10 06:30:51 [INFO]   Running PAW forced alignment on 2 pages (1 workers)...
+2026-12-10 06:30:51 [INFO]   [QA] warshkf: meds=0/13, rubs=0/1, sajdahs=0/0, meanDP=1.942, flagged=2 (2.9s)
+2026-12-10 06:30:51 [INFO]   [QA-IMG] Saved 1 overlay(s) to D:\editions\coordinates\_qa\warshkf
+2026-12-10 06:30:51 [INFO]   [DRY-RUN/PARTIAL] Skipping manifest & full export write for warshkf.
+2026-12-10 06:30:51 [INFO] Batch finished in 7.8s.
+2026-12-10 06:32:04 [INFO] Discovered 42 editions in D:\editions
+2026-12-10 06:32:04 [INFO] === Phase 2: Scanning similarity across 42 editions (pages=[10, 48, 96, 152, 210, 275, 340, 405, 460, 508]) ===
+2026-12-10 06:32:15 [INFO]   [UNSUPPORTED] mesaha                     (826 pages)
+2026-12-10 06:32:41 [INFO]   [DEDICATED] shmrly_nahas_hafs_qasr     (closest=shmrly, dice=0.917, yc=0.676, lxc=0.572) -> QUEUED
+2026-12-10 06:32:41 [INFO]   [DEDICATED] shmrlyDoc                  (closest=shmrlyut, dice=0.862, yc=0.828, lxc=0.238) -> QUEUED
+2026-12-10 06:32:42 [INFO]   [DEDICATED] shmrlyT                    (closest=shmrlyut, dice=0.914, yc=0.848, lxc=0.331) -> QUEUED
+2026-12-10 06:32:42 [INFO]   [DEDICATED] shmrly10                   (closest=shmrly, dice=0.970, yc=0.886, lxc=0.736) -> QUEUED
+2026-12-10 06:32:43 [INFO]   [INHERITS]  shmrlyQ                    -> shmrly                   (dice=1.000, yc=0.983, lxc=0.939, ysh=0.0013)
+2026-12-10 06:32:43 [INFO]   [INHERITS]  shmrly_shoba               -> shmrlyDoc                (dice=0.999, yc=0.986, lxc=0.907, ysh=0.0013)
+2026-12-10 06:32:44 [INFO]   [INHERITS]  shmrly_qalon               -> shmrlyDoc                (dice=0.998, yc=0.971, lxc=0.914, ysh=0.0013)
+2026-12-10 06:32:44 [INFO]   [INHERITS]  shmrly_nahas_shoba         -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.996, lxc=0.982, ysh=0.0000)
+2026-12-10 06:32:45 [INFO]   [INHERITS]  shmrly_nahas_twst          -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.994, lxc=0.970, ysh=0.0000)
+2026-12-10 06:32:45 [INFO]   [INHERITS]  shmrly_nahas_silah         -> shmrly_nahas_hafs_qasr   (dice=1.000, yc=0.999, lxc=0.987, ysh=0.0000)
+2026-12-10 06:32:46 [INFO]   [DEDICATED] shmrly_nahas_kisaikhalaf   (closest=shmrly_nahas_hafs_qasr, dice=0.950, yc=0.906, lxc=0.371) -> QUEUED
+2026-12-10 06:32:47 [INFO]   [INHERITS]  shmrly_nahas_hamzah        -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.998, lxc=0.965, ysh=0.0000)
+2026-12-10 06:32:48 [INFO]   [INHERITS]  shmrly_nahas_basri         -> shmrly_nahas_hafs_qasr   (dice=1.000, yc=1.000, lxc=0.959, ysh=0.0000)
+2026-12-10 06:32:48 [INFO]   [INHERITS]  shmrly_nahas_twst_         -> shmrly_nahas_hafs_qasr   (dice=0.999, yc=0.998, lxc=0.977, ysh=0.0000)
+2026-12-10 06:32:49 [INFO]   [INHERITS]  shmrly_nahas_asim_aamer    -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.998, lxc=0.983, ysh=0.0000)
+2026-12-10 06:32:49 [INFO]   [INHERITS]  shmrly_nahas_warsh         -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.998, lxc=0.983, ysh=0.0000)
+2026-12-10 06:32:49 [INFO]   [DEDICATED] hafs                       (closest=madina, dice=0.956, yc=0.858, lxc=0.762) -> QUEUED
+2026-12-10 06:32:50 [INFO]   [DEDICATED] Asbahanitjwid              (closest=oldMadina, dice=0.895, yc=0.957, lxc=0.338) -> QUEUED
+2026-12-10 06:32:50 [INFO]   [DEDICATED] madinaold1                 (closest=oldMadina, dice=0.854, yc=0.631, lxc=0.471) -> QUEUED
+2026-12-10 06:32:51 [INFO]   [DEDICATED] tjwidwarshazrak            (closest=tjwid, dice=0.969, yc=0.911, lxc=0.803) -> QUEUED
+2026-12-10 06:32:52 [INFO]   [DEDICATED] warshkf                    (closest=madinaold1, dice=0.656, yc=0.198, lxc=0.228) -> QUEUED
+2026-12-10 06:32:52 [INFO]   [INHERITS]  madina10                   -> madina                   (dice=0.996, yc=0.914, lxc=0.923, ysh=0.0013)
+2026-12-10 06:32:53 [INFO]   [INHERITS]  tajweed_uthmani            -> madina                   (dice=0.997, yc=0.882, lxc=0.815, ysh=0.0039)
+2026-12-10 06:32:53 [INFO]   [INHERITS]  qalon                      -> hafs                     (dice=0.994, yc=0.955, lxc=0.816, ysh=0.0013)
+2026-12-10 06:32:54 [INFO]   [INHERITS]  thkwan                     -> hafs                     (dice=1.000, yc=0.991, lxc=0.943, ysh=0.0000)
+2026-12-10 06:32:54 [INFO]   [INHERITS]  shoba                      -> hafs                     (dice=1.000, yc=0.991, lxc=0.919, ysh=0.0007)
+2026-12-10 06:32:55 [INFO]   [INHERITS]  warsh                      -> hafs                     (dice=0.994, yc=0.974, lxc=0.837, ysh=0.0000)
+2026-12-10 06:32:55 [INFO]   [INHERITS]  asbhani                    -> hafs                     (dice=0.992, yc=0.959, lxc=0.860, ysh=0.0000)
+2026-12-10 06:32:56 [INFO]   [INHERITS]  kathir                     -> hafs                     (dice=0.995, yc=0.982, lxc=0.901, ysh=0.0007)
+2026-12-10 06:32:56 [INFO]   [INHERITS]  mtajwid                    -> tjwid                    (dice=1.000, yc=0.978, lxc=0.974, ysh=0.0013)
+2026-12-10 06:32:57 [INFO]   [INHERITS]  ibnaamer                   -> hafs                     (dice=1.000, yc=0.994, lxc=0.935, ysh=0.0000)
+2026-12-10 06:32:57 [INFO]   [INHERITS]  jafar                      -> hafs                     (dice=0.995, yc=0.984, lxc=0.819, ysh=0.0013)
+2026-12-10 06:32:58 [INFO]   [INHERITS]  twst                       -> hafs                     (dice=1.000, yc=0.997, lxc=0.961, ysh=0.0000)
+2026-12-10 06:32:59 [INFO]   [INHERITS]  warshshj                   -> madina                   (dice=0.991, yc=0.973, lxc=0.805, ysh=0.0013)
+2026-12-10 06:32:59 [INFO]   [INHERITS]  aamer                      -> hafs                     (dice=1.000, yc=0.993, lxc=0.941, ysh=0.0000)
+2026-12-10 06:32:59 [INFO] Scan complete: 11 edition(s) queued for dedicated alignment: ['shmrly_nahas_hafs_qasr', 'shmrlyDoc', 'shmrlyT', 'shmrly10', 'shmrly_nahas_kisaikhalaf', 'libya', 'hafs', 'Asbahanitjwid', 'madinaold1', 'tjwidwarshazrak', 'warshkf']
+2026-12-10 06:32:59 [INFO] Scan-only finished in 55.6s. Manifest saved to D:\editions\coordinates\manifest.json
+2026-12-10 06:39:15 [INFO] Discovered 42 editions in D:\editions
+2026-12-10 06:39:15 [INFO] === Phase 1: Bootstrapping existing verified base editions ===
+2026-12-10 06:39:16 [INFO]   [SKIP] madina already bootstrapped.
+2026-12-10 06:39:18 [INFO]   [SKIP] oldMadina already bootstrapped.
+2026-12-10 06:39:18 [INFO]   [SKIP] tjwid already bootstrapped.
+2026-12-10 06:39:18 [INFO]   [SKIP] libya already bootstrapped.
+2026-12-10 06:39:18 [INFO]   [SKIP] shmrly already bootstrapped.
+2026-12-10 06:39:19 [INFO]   [SKIP] shmrlyut already bootstrapped.
+2026-12-10 06:39:19 [INFO] === Phase 2: Scanning similarity across 42 editions (pages=[10, 48, 96, 152, 210, 275, 340, 405, 460, 508]) ===
+2026-12-10 06:39:24 [INFO]   [UNSUPPORTED] mesaha                     (826 pages)
+2026-12-10 06:39:34 [INFO]   [DEDICATED] shmrly_nahas_hafs_qasr     (closest=shmrly, dice=0.917, yc=0.676, lxc=0.572) -> QUEUED
+2026-12-10 06:39:34 [INFO]   [DEDICATED] shmrlyDoc                  (closest=shmrlyut, dice=0.862, yc=0.828, lxc=0.238) -> QUEUED
+2026-12-10 06:39:34 [INFO]   [DEDICATED] shmrlyT                    (closest=shmrlyut, dice=0.914, yc=0.848, lxc=0.331) -> QUEUED
+2026-12-10 06:39:34 [INFO]   [DEDICATED] shmrly10                   (closest=shmrly, dice=0.970, yc=0.886, lxc=0.736) -> QUEUED
+2026-12-10 06:39:35 [INFO]   [INHERITS]  shmrlyQ                    -> shmrly                   (dice=1.000, yc=0.983, lxc=0.939, ysh=0.0013)
+2026-12-10 06:39:35 [INFO]   [INHERITS]  shmrly_shoba               -> shmrlyDoc                (dice=0.999, yc=0.986, lxc=0.907, ysh=0.0013)
+2026-12-10 06:39:35 [INFO]   [INHERITS]  shmrly_qalon               -> shmrlyDoc                (dice=0.998, yc=0.971, lxc=0.914, ysh=0.0013)
+2026-12-10 06:39:35 [INFO]   [INHERITS]  shmrly_nahas_shoba         -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.996, lxc=0.982, ysh=0.0000)
+2026-12-10 06:39:36 [INFO]   [INHERITS]  shmrly_nahas_twst          -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.994, lxc=0.970, ysh=0.0000)
+2026-12-10 06:39:36 [INFO]   [INHERITS]  shmrly_nahas_silah         -> shmrly_nahas_hafs_qasr   (dice=1.000, yc=0.999, lxc=0.987, ysh=0.0000)
+2026-12-10 06:39:36 [INFO]   [DEDICATED] shmrly_nahas_kisaikhalaf   (closest=shmrly_nahas_hafs_qasr, dice=0.950, yc=0.906, lxc=0.371) -> QUEUED
+2026-12-10 06:39:37 [INFO]   [INHERITS]  shmrly_nahas_hamzah        -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.998, lxc=0.965, ysh=0.0000)
+2026-12-10 06:39:37 [INFO]   [INHERITS]  shmrly_nahas_basri         -> shmrly_nahas_hafs_qasr   (dice=1.000, yc=1.000, lxc=0.959, ysh=0.0000)
+2026-12-10 06:39:38 [INFO]   [INHERITS]  shmrly_nahas_twst_         -> shmrly_nahas_hafs_qasr   (dice=0.999, yc=0.998, lxc=0.977, ysh=0.0000)
+2026-12-10 06:39:38 [INFO]   [INHERITS]  shmrly_nahas_asim_aamer    -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.998, lxc=0.983, ysh=0.0000)
+2026-12-10 06:39:39 [INFO]   [INHERITS]  shmrly_nahas_warsh         -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.998, lxc=0.983, ysh=0.0000)
+2026-12-10 06:39:40 [INFO]   [DEDICATED] hafs                       (closest=madina, dice=0.956, yc=0.858, lxc=0.762) -> QUEUED
+2026-12-10 06:39:40 [INFO]   [DEDICATED] Asbahanitjwid              (closest=oldMadina, dice=0.895, yc=0.957, lxc=0.338) -> QUEUED
+2026-12-10 06:39:41 [INFO]   [DEDICATED] madinaold1                 (closest=oldMadina, dice=0.854, yc=0.631, lxc=0.471) -> QUEUED
+2026-12-10 06:39:42 [INFO]   [DEDICATED] tjwidwarshazrak            (closest=tjwid, dice=0.969, yc=0.911, lxc=0.803) -> QUEUED
+2026-12-10 06:39:43 [INFO]   [DEDICATED] warshkf                    (closest=madinaold1, dice=0.656, yc=0.198, lxc=0.228) -> QUEUED
+2026-12-10 06:39:44 [INFO]   [INHERITS]  madina10                   -> madina                   (dice=0.996, yc=0.914, lxc=0.923, ysh=0.0013)
+2026-12-10 06:39:45 [INFO]   [INHERITS]  tajweed_uthmani            -> madina                   (dice=0.997, yc=0.882, lxc=0.815, ysh=0.0039)
+2026-12-10 06:39:46 [INFO]   [INHERITS]  qalon                      -> hafs                     (dice=0.994, yc=0.955, lxc=0.816, ysh=0.0013)
+2026-12-10 06:39:47 [INFO]   [INHERITS]  thkwan                     -> hafs                     (dice=1.000, yc=0.991, lxc=0.943, ysh=0.0000)
+2026-12-10 06:39:48 [INFO]   [INHERITS]  shoba                      -> hafs                     (dice=1.000, yc=0.991, lxc=0.919, ysh=0.0007)
+2026-12-10 06:39:49 [INFO]   [INHERITS]  warsh                      -> hafs                     (dice=0.994, yc=0.974, lxc=0.837, ysh=0.0000)
+2026-12-10 06:39:50 [INFO]   [INHERITS]  asbhani                    -> hafs                     (dice=0.992, yc=0.959, lxc=0.860, ysh=0.0000)
+2026-12-10 06:39:51 [INFO]   [INHERITS]  kathir                     -> hafs                     (dice=0.995, yc=0.982, lxc=0.901, ysh=0.0007)
+2026-12-10 06:39:52 [INFO]   [INHERITS]  mtajwid                    -> tjwid                    (dice=1.000, yc=0.978, lxc=0.974, ysh=0.0013)
+2026-12-10 06:39:53 [INFO]   [INHERITS]  ibnaamer                   -> hafs                     (dice=1.000, yc=0.994, lxc=0.935, ysh=0.0000)
+2026-12-10 06:39:54 [INFO]   [INHERITS]  jafar                      -> hafs                     (dice=0.995, yc=0.984, lxc=0.819, ysh=0.0013)
+2026-12-10 06:39:55 [INFO]   [INHERITS]  twst                       -> hafs                     (dice=1.000, yc=0.997, lxc=0.961, ysh=0.0000)
+2026-12-10 06:39:56 [INFO]   [INHERITS]  warshshj                   -> madina                   (dice=0.991, yc=0.973, lxc=0.805, ysh=0.0013)
+2026-12-10 06:39:57 [INFO]   [INHERITS]  aamer                      -> hafs                     (dice=1.000, yc=0.993, lxc=0.941, ysh=0.0000)
+2026-12-10 06:39:57 [INFO] Scan complete: 11 edition(s) queued for dedicated alignment: ['shmrly_nahas_hafs_qasr', 'shmrlyDoc', 'shmrlyT', 'shmrly10', 'shmrly_nahas_kisaikhalaf', 'libya', 'hafs', 'Asbahanitjwid', 'madinaold1', 'tjwidwarshazrak', 'warshkf']
+2026-12-10 06:39:57 [INFO] === Phase 3: Running dedicated alignment for 11 edition(s) ===
+2026-12-10 06:39:57 [INFO] [1/11] Starting shmrly_nahas_hafs_qasr...
+2026-12-10 06:39:57 [INFO] --- Aligning dedicated edition: shmrly_nahas_hafs_qasr (مصحف حفص بطرق قصر المنفصل (الشمرلي)) ---
+2026-12-10 06:39:59 [INFO]   [CALIBRATED] shmrly_nahas_hafs_qasr: 884x1380, family=shmrly, colored=False, crop_box=None, 15-line-grid=True (13/15 samples)
+2026-12-10 06:40:46 [INFO]   Running PAW forced alignment on 521 pages (8 workers)...
+2026-12-10 06:41:24 [ERROR] Failed aligning shmrly_nahas_hafs_qasr: min() iterable argument is empty
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Python314\Lib\concurrent\futures\process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "D:\editions\scripts\word_align\batch_coordinates.py", line 143, in _run_page_worker
+    return align_page(
+        pnum,
+    ...<3 lines>...
+        _WORKER_CTX['cfg'],
+    )
+  File "D:\editions\scripts\word_align\aligner.py", line 417, in align_page
+    dbl['img_line_idx'] = min(range(len(lines)), key=lambda li: abs(lines[li]['y_base'] - target_y))
+                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() iterable argument is empty
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\editions\scripts\word_align\batch_coordinates.py", line 1240, in main
+    align_and_export_edition(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        discovered[ed_id], args.coords_root, manifest, log,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        workers=args.workers, qa_samples=args.qa_samples, dry_run=args.dry_run,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\editions\scripts\word_align\batch_coordinates.py", line 1066, in align_and_export_edition
+    results.append(fut.result())
+                   ~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+ValueError: min() iterable argument is empty
+2026-12-10 06:41:24 [INFO] [2/11] Starting shmrlyDoc...
+2026-12-10 06:41:24 [INFO] --- Aligning dedicated edition: shmrlyDoc (مصحف الشمرلي خط حاسب) ---
+2026-12-10 06:41:26 [INFO]   [CALIBRATED] shmrlyDoc: 907x1428, family=shmrly, colored=False, crop_box=None, 15-line-grid=True (10/15 samples)
+2026-12-10 06:42:11 [INFO]   Running PAW forced alignment on 521 pages (8 workers)...
+2026-12-10 06:42:19 [INFO]     shmrlyDoc: 100/521 pages (55.5s)
+2026-12-10 06:42:27 [INFO]     shmrlyDoc: 200/521 pages (63.0s)
+2026-12-10 06:42:34 [INFO]     shmrlyDoc: 300/521 pages (70.3s)
+2026-12-10 06:42:39 [INFO]     shmrlyDoc: 400/521 pages (75.0s)
+2026-12-10 06:42:43 [ERROR] Failed aligning shmrlyDoc: min() iterable argument is empty
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Python314\Lib\concurrent\futures\process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "D:\editions\scripts\word_align\batch_coordinates.py", line 143, in _run_page_worker
+    return align_page(
+        pnum,
+    ...<3 lines>...
+        _WORKER_CTX['cfg'],
+    )
+  File "D:\editions\scripts\word_align\aligner.py", line 413, in align_page
+    dbl['img_line_idx'] = min(range(len(lines)), key=lambda li: abs(lines[li]['y_base'] - target_y))
+                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() iterable argument is empty
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\editions\scripts\word_align\batch_coordinates.py", line 1240, in main
+    align_and_export_edition(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        discovered[ed_id], args.coords_root, manifest, log,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        workers=args.workers, qa_samples=args.qa_samples, dry_run=args.dry_run,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\editions\scripts\word_align\batch_coordinates.py", line 1066, in align_and_export_edition
+    results.append(fut.result())
+                   ~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+ValueError: min() iterable argument is empty
+2026-12-10 06:42:43 [INFO] [3/11] Starting shmrlyT...
+2026-12-10 06:42:43 [INFO] --- Aligning dedicated edition: shmrlyT (مصحف الشمرلي بالتجويد) ---
+2026-12-10 06:42:47 [INFO]   [CALIBRATED] shmrlyT: 1667x2542, family=shmrly, colored=True, crop_box=None, 15-line-grid=True (15/15 samples)
+2026-12-10 06:43:07 [INFO]   Running PAW forced alignment on 521 pages (8 workers)...
+2026-12-10 06:43:22 [INFO]     shmrlyT: 100/521 pages (39.2s)
+2026-12-10 06:43:37 [INFO]     shmrlyT: 200/521 pages (53.9s)
+2026-12-10 06:43:52 [INFO]     shmrlyT: 300/521 pages (68.8s)
+2026-12-10 06:44:07 [INFO]     shmrlyT: 400/521 pages (84.0s)
+2026-12-10 06:44:20 [INFO]     shmrlyT: 500/521 pages (96.5s)
+2026-12-10 06:44:21 [INFO]     shmrlyT: 521/521 pages (98.2s)
+2026-12-10 06:44:22 [INFO]   [QA] shmrlyT: meds=6112/6236, rubs=16/239, sajdahs=0/15, meanDP=0.011, flagged=91 (98.6s)
+2026-12-10 06:44:22 [INFO]   [QA-IMG] Saved 3 overlay(s) to D:\editions\coordinates\_qa\shmrlyT
+2026-12-10 06:44:23 [INFO]   [SAVED] D:\editions\coordinates\shmrlyT + manifest.json updated!
+2026-12-10 06:44:23 [INFO] [4/11] Starting shmrly10...
+2026-12-10 06:44:23 [INFO] --- Aligning dedicated edition: shmrly10 (مصحف التيسير العشر (تخطيط الشمرلي)) ---
+2026-12-10 06:44:24 [INFO]   [CALIBRATED] shmrly10: 852x1300, family=shmrly, colored=True, crop_box=None, 15-line-grid=True (13/15 samples)
+2026-12-10 06:44:43 [INFO]   Running PAW forced alignment on 521 pages (8 workers)...
+2026-12-10 06:44:50 [INFO]     shmrly10: 100/521 pages (26.8s)
+2026-12-10 06:44:54 [INFO]     shmrly10: 200/521 pages (30.9s)
+2026-12-10 06:44:58 [INFO]     shmrly10: 300/521 pages (35.0s)
+2026-12-10 06:45:03 [INFO]     shmrly10: 400/521 pages (40.0s)
+2026-12-10 06:45:11 [INFO]     shmrly10: 500/521 pages (47.5s)
+2026-12-10 06:45:12 [INFO]     shmrly10: 521/521 pages (48.6s)
+2026-12-10 06:45:13 [INFO]   [QA] shmrly10: meds=6223/6236, rubs=141/239, sajdahs=0/15, meanDP=0.788, flagged=6 (49.5s)
+2026-12-10 06:45:13 [INFO]   [QA-IMG] Saved 3 overlay(s) to D:\editions\coordinates\_qa\shmrly10
+2026-12-10 06:45:16 [INFO]   [SAVED] D:\editions\coordinates\shmrly10 + manifest.json updated!
+2026-12-10 06:45:16 [INFO] [5/11] Starting shmrly_nahas_kisaikhalaf...
+2026-12-10 06:45:16 [INFO] --- Aligning dedicated edition: shmrly_nahas_kisaikhalaf (shmrly_nahas_kisaikhalaf) ---
+2026-12-10 06:45:18 [INFO]   [CALIBRATED] shmrly_nahas_kisaikhalaf: 787x1199, family=shmrly, colored=True, crop_box=None, 15-line-grid=True (13/15 samples)
+2026-12-10 06:45:46 [INFO]   Running PAW forced alignment on 521 pages (8 workers)...
+2026-12-10 06:45:54 [INFO]     shmrly_nahas_kisaikhalaf: 100/521 pages (37.1s)
+2026-12-10 06:45:57 [INFO]     shmrly_nahas_kisaikhalaf: 200/521 pages (41.1s)
+2026-12-10 06:46:01 [INFO]     shmrly_nahas_kisaikhalaf: 300/521 pages (44.8s)
+2026-12-10 06:46:05 [INFO]     shmrly_nahas_kisaikhalaf: 400/521 pages (48.6s)
+2026-12-10 06:46:09 [ERROR] Failed aligning shmrly_nahas_kisaikhalaf: min() iterable argument is empty
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Python314\Lib\concurrent\futures\process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "D:\editions\scripts\word_align\batch_coordinates.py", line 143, in _run_page_worker
+    return align_page(
+        pnum,
+    ...<3 lines>...
+        _WORKER_CTX['cfg'],
+    )
+  File "D:\editions\scripts\word_align\aligner.py", line 413, in align_page
+    dbl['img_line_idx'] = min(range(len(lines)), key=lambda li: abs(lines[li]['y_base'] - target_y))
+                          ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() iterable argument is empty
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\editions\scripts\word_align\batch_coordinates.py", line 1240, in main
+    align_and_export_edition(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        discovered[ed_id], args.coords_root, manifest, log,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        workers=args.workers, qa_samples=args.qa_samples, dry_run=args.dry_run,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\editions\scripts\word_align\batch_coordinates.py", line 1066, in align_and_export_edition
+    results.append(fut.result())
+                   ~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+ValueError: min() iterable argument is empty
+2026-12-10 06:46:09 [INFO] [6/11] Starting libya...
+2026-12-10 06:46:09 [INFO] --- Aligning dedicated edition: libya (مصحف أوقاف ليبيا (قالون)) ---
+2026-12-10 06:46:10 [INFO]   [CALIBRATED] libya: 579x900, family=madina, colored=True, crop_box=None, 15-line-grid=True (13/15 samples)
+2026-12-10 06:46:34 [INFO]   Running PAW forced alignment on 604 pages (8 workers)...
+2026-12-10 06:46:40 [INFO]     libya: 100/604 pages (30.4s)
+2026-12-10 06:46:43 [INFO]     libya: 200/604 pages (33.3s)
+2026-12-10 06:46:46 [INFO]     libya: 300/604 pages (36.4s)
+2026-12-10 06:46:49 [INFO]     libya: 400/604 pages (39.5s)
+2026-12-10 06:46:55 [INFO]     libya: 500/604 pages (45.9s)
+2026-12-10 06:47:02 [ERROR] Failed aligning libya: min() iterable argument is empty
+concurrent.futures.process._RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "C:\Python314\Lib\concurrent\futures\process.py", line 254, in _process_worker
+    r = call_item.fn(*call_item.args, **call_item.kwargs)
+  File "D:\editions\scripts\word_align\batch_coordinates.py", line 143, in _run_page_worker
+    return align_page(
+        pnum,
+    ...<3 lines>...
+        _WORKER_CTX['cfg'],
+    )
+  File "D:\editions\scripts\word_align\aligner.py", line 413, in align_page
+    })
+    
+ValueError: min() iterable argument is empty
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\editions\scripts\word_align\batch_coordinates.py", line 1240, in main
+    align_and_export_edition(
+    ~~~~~~~~~~~~~~~~~~~~~~~~^
+        discovered[ed_id], args.coords_root, manifest, log,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        workers=args.workers, qa_samples=args.qa_samples, dry_run=args.dry_run,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "D:\editions\scripts\word_align\batch_coordinates.py", line 1066, in align_and_export_edition
+    results.append(fut.result())
+                   ~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 447, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Python314\Lib\concurrent\futures\_base.py", line 396, in __get_result
+    raise self._exception
+ValueError: min() iterable argument is empty
+2026-12-10 06:47:02 [INFO] [7/11] Starting hafs...
+2026-12-10 06:47:02 [INFO] --- Aligning dedicated edition: hafs (مصحف حفص عن عاصم) ---
+2026-12-10 06:47:06 [INFO]   [CALIBRATED] hafs: 1308x2025, family=madina, colored=True, crop_box=None, 15-line-grid=True (15/15 samples)
+2026-12-10 06:47:53 [INFO]   Running PAW forced alignment on 604 pages (8 workers)...
+2026-12-10 06:48:10 [INFO]     hafs: 100/604 pages (68.1s)
+2026-12-10 06:48:23 [INFO]     hafs: 200/604 pages (80.8s)
+2026-12-10 06:48:36 [INFO]     hafs: 300/604 pages (93.9s)
+2026-12-10 06:48:49 [INFO]     hafs: 400/604 pages (107.0s)
+2026-12-10 06:49:01 [INFO]     hafs: 500/604 pages (119.5s)
+2026-12-10 06:49:13 [INFO]     hafs: 600/604 pages (130.9s)
+2026-12-10 06:49:13 [INFO]     hafs: 604/604 pages (131.2s)
+2026-12-10 06:49:14 [INFO]   [QA] hafs: meds=5137/6236, rubs=0/239, sajdahs=0/15, meanDP=2.479, flagged=415 (131.9s)
+2026-12-10 06:49:14 [INFO]   [QA-IMG] Saved 3 overlay(s) to D:\editions\coordinates\_qa\hafs
+2026-12-10 06:49:18 [INFO]   [SAVED] D:\editions\coordinates\hafs + manifest.json updated!
+2026-12-10 06:49:18 [INFO] [8/11] Starting Asbahanitjwid...
+2026-12-10 06:49:18 [INFO] --- Aligning dedicated edition: Asbahanitjwid (Asbahanitjwid) ---
+2026-12-10 06:49:23 [INFO]   [CALIBRATED] Asbahanitjwid: 1409x2189, family=madina, colored=True, crop_box=None, 15-line-grid=True (14/15 samples)
+2026-12-10 06:50:12 [INFO]   Running PAW forced alignment on 604 pages (8 workers)...
+2026-12-10 06:50:27 [INFO]     Asbahanitjwid: 100/604 pages (68.3s)
+2026-12-10 06:50:40 [INFO]     Asbahanitjwid: 200/604 pages (81.9s)
+2026-12-10 06:50:53 [INFO]     Asbahanitjwid: 300/604 pages (95.0s)
+2026-12-10 06:51:06 [INFO]     Asbahanitjwid: 400/604 pages (107.7s)
+2026-12-10 06:51:19 [INFO]     Asbahanitjwid: 500/604 pages (120.5s)
+2026-12-10 06:51:31 [INFO]     Asbahanitjwid: 600/604 pages (132.8s)
+2026-12-10 06:51:31 [INFO]     Asbahanitjwid: 604/604 pages (133.0s)
+2026-12-10 06:51:32 [INFO]   [QA] Asbahanitjwid: meds=5710/6236, rubs=0/239, sajdahs=0/15, meanDP=2.894, flagged=425 (134.0s)
+2026-12-10 06:51:33 [INFO]   [QA-IMG] Saved 3 overlay(s) to D:\editions\coordinates\_qa\Asbahanitjwid
+2026-12-10 06:51:37 [INFO]   [SAVED] D:\editions\coordinates\Asbahanitjwid + manifest.json updated!
+2026-12-10 06:51:37 [INFO] [9/11] Starting madinaold1...
+2026-12-10 06:51:37 [INFO] --- Aligning dedicated edition: madinaold1 (madinaold1) ---
+2026-12-10 06:51:40 [INFO]   [CALIBRATED] madinaold1: 1260x2038, family=madina, colored=False, crop_box=None, 15-line-grid=True (15/15 samples)
+2026-12-10 06:52:29 [INFO]   Running PAW forced alignment on 604 pages (8 workers)...
+2026-12-10 06:52:40 [INFO]     madinaold1: 100/604 pages (63.5s)
+2026-12-10 06:52:51 [INFO]     madinaold1: 200/604 pages (74.7s)
+2026-12-10 06:53:02 [INFO]     madinaold1: 300/604 pages (85.6s)
+2026-12-10 06:53:12 [INFO]     madinaold1: 400/604 pages (95.1s)
+2026-12-10 06:53:23 [INFO]     madinaold1: 500/604 pages (105.8s)
+2026-12-10 06:53:33 [INFO]     madinaold1: 600/604 pages (116.4s)
+2026-12-10 06:53:33 [INFO]     madinaold1: 604/604 pages (116.6s)
+2026-12-10 06:53:34 [INFO]   [QA] madinaold1: meds=6188/6236, rubs=0/239, sajdahs=0/15, meanDP=0.793, flagged=25 (117.4s)
+2026-12-10 06:53:35 [INFO]   [QA-IMG] Saved 3 overlay(s) to D:\editions\coordinates\_qa\madinaold1
+2026-12-10 06:53:38 [INFO]   [SAVED] D:\editions\coordinates\madinaold1 + manifest.json updated!
+2026-12-10 06:53:38 [INFO] [10/11] Starting tjwidwarshazrak...
+2026-12-10 06:53:38 [INFO] --- Aligning dedicated edition: tjwidwarshazrak (مصحف ورش من طريق الأزرق - التجويد) ---
+2026-12-10 06:53:41 [INFO]   [CALIBRATED] tjwidwarshazrak: 1180x1766, family=madina, colored=True, crop_box=None, 15-line-grid=True (15/15 samples)
+2026-12-10 06:54:23 [INFO]   Running PAW forced alignment on 604 pages (8 workers)...
+2026-12-10 06:54:35 [INFO]     tjwidwarshazrak: 100/604 pages (56.7s)
+2026-12-10 06:54:44 [INFO]     tjwidwarshazrak: 200/604 pages (66.1s)
+2026-12-10 06:54:54 [INFO]     tjwidwarshazrak: 300/604 pages (76.3s)
+2026-12-10 06:55:04 [INFO]     tjwidwarshazrak: 400/604 pages (86.1s)
+2026-12-10 06:55:13 [INFO]     tjwidwarshazrak: 500/604 pages (94.8s)
+2026-12-10 06:55:22 [INFO]     tjwidwarshazrak: 600/604 pages (104.4s)
+2026-12-10 06:55:23 [INFO]     tjwidwarshazrak: 604/604 pages (104.6s)
+2026-12-10 06:55:23 [INFO]   [QA] tjwidwarshazrak: meds=6118/6236, rubs=0/239, sajdahs=0/15, meanDP=-0.344, flagged=87 (105.4s)
+2026-12-10 06:55:24 [INFO]   [QA-IMG] Saved 3 overlay(s) to D:\editions\coordinates\_qa\tjwidwarshazrak
+2026-12-10 06:55:27 [INFO]   [SAVED] D:\editions\coordinates\tjwidwarshazrak + manifest.json updated!
+2026-12-10 06:55:27 [INFO] [11/11] Starting warshkf...
+2026-12-10 06:55:27 [INFO] --- Aligning dedicated edition: warshkf (مصحف ورش عن نافع - مجمع الملك فهد) ---
+2026-12-10 06:55:28 [INFO]   [CALIBRATED] warshkf: 798x1140, family=madina, colored=True, crop_box=(0.213, 0.1307, 0.8885, 0.8684), 15-line-grid=True (14/15 samples)
+2026-12-10 06:56:12 [INFO]   Running PAW forced alignment on 604 pages (8 workers)...
+2026-12-10 06:56:18 [INFO]     warshkf: 100/604 pages (50.9s)
+2026-12-10 06:56:24 [INFO]     warshkf: 200/604 pages (56.9s)
+2026-12-10 06:56:29 [INFO]     warshkf: 300/604 pages (61.9s)
+2026-12-10 06:56:34 [INFO]     warshkf: 400/604 pages (67.5s)
+2026-12-10 06:56:38 [INFO]     warshkf: 500/604 pages (71.0s)
+2026-12-10 06:56:41 [INFO]     warshkf: 600/604 pages (73.9s)
+2026-12-10 06:56:41 [INFO]     warshkf: 604/604 pages (74.0s)
+2026-12-10 06:56:41 [INFO]   [QA] warshkf: meds=0/6236, rubs=0/239, sajdahs=0/15, meanDP=2.513, flagged=604 (74.4s)
+2026-12-10 06:56:41 [INFO]   [QA-IMG] Saved 3 overlay(s) to D:\editions\coordinates\_qa\warshkf
+2026-12-10 06:56:43 [INFO]   [SAVED] D:\editions\coordinates\warshkf + manifest.json updated!
+2026-12-10 06:56:43 [INFO] === All batch tasks completed in 1048.3s ===
+2026-12-10 06:56:57 [INFO] Discovered 42 editions in D:\editions
+2026-12-10 06:56:57 [INFO] === Phase 1: Bootstrapping existing verified base editions ===
+2026-12-10 06:56:58 [INFO]   [SKIP] madina already bootstrapped.
+2026-12-10 06:56:59 [INFO]   [SKIP] oldMadina already bootstrapped.
+2026-12-10 06:56:59 [INFO]   [SKIP] tjwid already bootstrapped.
+2026-12-10 06:56:59 [INFO]   [SKIP] libya already bootstrapped.
+2026-12-10 06:56:59 [INFO]   [SKIP] shmrly already bootstrapped.
+2026-12-10 06:57:00 [INFO]   [SKIP] shmrlyut already bootstrapped.
+2026-12-10 06:57:00 [INFO] === Phase 2: Scanning similarity across 42 editions (pages=[10, 48, 96, 152, 210, 275, 340, 405, 460, 508]) ===
+2026-12-10 06:57:04 [INFO]   [UNSUPPORTED] mesaha                     (826 pages)
+2026-12-10 06:57:14 [INFO]   [DEDICATED] shmrly_nahas_hafs_qasr     (closest=shmrly, dice=0.917, yc=0.676, lxc=0.572) -> QUEUED
+2026-12-10 06:57:14 [INFO]   [DEDICATED] shmrlyDoc                  (closest=shmrlyut, dice=0.862, yc=0.828, lxc=0.238) -> QUEUED
+2026-12-10 06:57:14 [INFO]   [DEDICATED-DONE] shmrlyT                    (kept in base pool)
+2026-12-10 06:57:14 [INFO]   [DEDICATED-DONE] shmrly10                   (kept in base pool)
+2026-12-10 06:57:14 [INFO]   [INHERITS]  shmrlyQ                    -> shmrly                   (dice=1.000, yc=0.983, lxc=0.939, ysh=0.0013)
+2026-12-10 06:57:15 [INFO]   [INHERITS]  shmrly_shoba               -> shmrlyDoc                (dice=0.999, yc=0.986, lxc=0.907, ysh=0.0013)
+2026-12-10 06:57:15 [INFO]   [INHERITS]  shmrly_qalon               -> shmrlyDoc                (dice=0.998, yc=0.971, lxc=0.914, ysh=0.0013)
+2026-12-10 06:57:15 [INFO]   [INHERITS]  shmrly_nahas_shoba         -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.996, lxc=0.982, ysh=0.0000)
+2026-12-10 06:57:15 [INFO]   [INHERITS]  shmrly_nahas_twst          -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.994, lxc=0.970, ysh=0.0000)
+2026-12-10 06:57:16 [INFO]   [INHERITS]  shmrly_nahas_silah         -> shmrly_nahas_hafs_qasr   (dice=1.000, yc=0.999, lxc=0.987, ysh=0.0000)
+2026-12-10 06:57:16 [INFO]   [DEDICATED] shmrly_nahas_kisaikhalaf   (closest=shmrly_nahas_hafs_qasr, dice=0.950, yc=0.906, lxc=0.371) -> QUEUED
+2026-12-10 06:57:16 [INFO]   [INHERITS]  shmrly_nahas_hamzah        -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.998, lxc=0.965, ysh=0.0000)
+2026-12-10 06:57:17 [INFO]   [INHERITS]  shmrly_nahas_basri         -> shmrly_nahas_hafs_qasr   (dice=1.000, yc=1.000, lxc=0.959, ysh=0.0000)
+2026-12-10 06:57:17 [INFO]   [INHERITS]  shmrly_nahas_twst_         -> shmrly_nahas_hafs_qasr   (dice=0.999, yc=0.998, lxc=0.977, ysh=0.0000)
+2026-12-10 06:57:17 [INFO]   [INHERITS]  shmrly_nahas_asim_aamer    -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.998, lxc=0.983, ysh=0.0000)
+2026-12-10 06:57:17 [INFO]   [INHERITS]  shmrly_nahas_warsh         -> shmrly_nahas_hafs_qasr   (dice=0.998, yc=0.998, lxc=0.983, ysh=0.0000)
+2026-12-10 06:57:17 [INFO]   [DEDICATED-DONE] hafs                       (kept in base pool)
+2026-12-10 06:57:17 [INFO]   [DEDICATED-DONE] Asbahanitjwid              (kept in base pool)
+2026-12-10 06:57:17 [INFO]   [DEDICATED-DONE] madinaold1                 (kept in base pool)
+2026-12-10 06:57:17 [INFO]   [DEDICATED-DONE] tjwidwarshazrak            (kept in base pool)
+2026-12-10 06:57:17 [INFO]   [DEDICATED-DONE] warshkf                    (kept in base pool)
+2026-12-10 06:57:18 [INFO]   [INHERITS]  madina10                   -> madina                   (dice=0.996, yc=0.914, lxc=0.923, ysh=0.0013)
+2026-12-10 06:57:18 [INFO]   [INHERITS]  tajweed_uthmani            -> madina                   (dice=0.997, yc=0.882, lxc=0.815, ysh=0.0039)
+2026-12-10 06:57:19 [INFO]   [INHERITS]  qalon                      -> hafs                     (dice=0.994, yc=0.955, lxc=0.816, ysh=0.0013)
+2026-12-10 06:57:19 [INFO]   [INHERITS]  thkwan                     -> hafs                     (dice=1.000, yc=0.991, lxc=0.943, ysh=0.0000)
+2026-12-10 06:57:19 [INFO]   [INHERITS]  shoba                      -> hafs                     (dice=1.000, yc=0.991, lxc=0.919, ysh=0.0007)
+2026-12-10 06:57:20 [INFO]   [INHERITS]  warsh                      -> hafs                     (dice=0.994, yc=0.974, lxc=0.837, ysh=0.0000)
+2026-12-10 06:57:20 [INFO]   [INHERITS]  asbhani                    -> hafs                     (dice=0.992, yc=0.959, lxc=0.860, ysh=0.0000)
+2026-12-10 06:57:21 [INFO]   [INHERITS]  kathir                     -> hafs                     (dice=0.995, yc=0.982, lxc=0.901, ysh=0.0007)
+2026-12-10 06:57:21 [INFO]   [INHERITS]  mtajwid                    -> tjwid                    (dice=1.000, yc=0.978, lxc=0.974, ysh=0.0013)
+2026-12-10 06:57:21 [INFO]   [INHERITS]  ibnaamer                   -> hafs                     (dice=1.000, yc=0.994, lxc=0.935, ysh=0.0000)
+2026-12-10 06:57:22 [INFO]   [INHERITS]  jafar                      -> hafs                     (dice=0.995, yc=0.984, lxc=0.819, ysh=0.0013)
+2026-12-10 06:57:22 [INFO]   [INHERITS]  twst                       -> hafs                     (dice=1.000, yc=0.997, lxc=0.961, ysh=0.0000)
+2026-12-10 06:57:23 [INFO]   [INHERITS]  warshshj                   -> madina                   (dice=0.991, yc=0.973, lxc=0.805, ysh=0.0013)
+2026-12-10 06:57:23 [INFO]   [INHERITS]  aamer                      -> hafs                     (dice=1.000, yc=0.993, lxc=0.941, ysh=0.0000)
+2026-12-10 06:57:23 [INFO] Scan complete: 4 edition(s) queued for dedicated alignment: ['shmrly_nahas_hafs_qasr', 'shmrlyDoc', 'shmrly_nahas_kisaikhalaf', 'libya']
+2026-12-10 06:57:23 [INFO] === Phase 3: Running dedicated alignment for 4 edition(s) ===
+2026-12-10 06:57:23 [INFO] [1/4] Starting shmrly_nahas_hafs_qasr...
+2026-12-10 06:57:23 [INFO] --- Aligning dedicated edition: shmrly_nahas_hafs_qasr (مصحف حفص بطرق قصر المنفصل (الشمرلي)) ---
+2026-12-10 06:57:24 [INFO]   [CALIBRATED] shmrly_nahas_hafs_qasr: 884x1380, family=shmrly, colored=False, crop_box=None, 15-line-grid=True (13/15 samples)
+2026-12-10 06:57:53 [INFO]   Running PAW forced alignment on 521 pages (8 workers)...
+2026-12-10 06:58:01 [INFO]     shmrly_nahas_hafs_qasr: 100/521 pages (38.2s)
+2026-12-10 06:58:08 [INFO]     shmrly_nahas_hafs_qasr: 200/521 pages (45.2s)
+2026-12-10 06:58:16 [INFO]     shmrly_nahas_hafs_qasr: 300/521 pages (52.9s)
+2026-12-10 06:58:24 [INFO]     shmrly_nahas_hafs_qasr: 400/521 pages (60.6s)
+2026-12-10 06:58:31 [INFO]     shmrly_nahas_hafs_qasr: 500/521 pages (68.2s)
+2026-12-10 06:58:32 [INFO]     shmrly_nahas_hafs_qasr: 521/521 pages (69.2s)
+2026-12-10 06:58:33 [INFO]   [QA] shmrly_nahas_hafs_qasr: meds=6134/6236, rubs=215/239, sajdahs=0/15, meanDP=0.828, flagged=73 (70.0s)
+2026-12-10 06:58:33 [INFO]   [QA-IMG] Saved 3 overlay(s) to D:\editions\coordinates\_qa\shmrly_nahas_hafs_qasr
+2026-12-10 06:58:37 [INFO]   [SAVED] D:\editions\coordinates\shmrly_nahas_hafs_qasr + manifest.json updated!
+2026-12-10 06:58:37 [INFO] [2/4] Starting shmrlyDoc...
+2026-12-10 06:58:37 [INFO] --- Aligning dedicated edition: shmrlyDoc (مصحف الشمرلي خط حاسب) ---
+2026-12-10 06:58:39 [INFO]   [CALIBRATED] shmrlyDoc: 907x1428, family=shmrly, colored=False, crop_box=None, 15-line-grid=True (10/15 samples)
+2026-12-10 06:59:27 [INFO]   Running PAW forced alignment on 521 pages (8 workers)...
+2026-12-10 06:59:35 [INFO]     shmrlyDoc: 100/521 pages (58.0s)
+2026-12-10 06:59:42 [INFO]     shmrlyDoc: 200/521 pages (65.5s)
+2026-12-10 06:59:50 [INFO]     shmrlyDoc: 300/521 pages (73.4s)
+2026-12-10 06:59:59 [INFO]     shmrlyDoc: 400/521 pages (81.7s)
+2026-12-10 07:00:06 [INFO]     shmrlyDoc: 500/521 pages (88.9s)
+2026-12-10 07:00:07 [INFO]     shmrlyDoc: 521/521 pages (89.9s)
+2026-12-10 07:00:08 [INFO]   [QA] shmrlyDoc: meds=0/6236, rubs=0/239, sajdahs=0/15, meanDP=0.646, flagged=521 (90.6s)
+2026-12-10 07:00:08 [INFO]   [QA-IMG] Saved 3 overlay(s) to D:\editions\coordinates\_qa\shmrlyDoc
+2026-12-10 07:00:11 [INFO]   [SAVED] D:\editions\coordinates\shmrlyDoc + manifest.json updated!
+2026-12-10 07:00:11 [INFO] [3/4] Starting shmrly_nahas_kisaikhalaf...
+2026-12-10 07:00:11 [INFO] --- Aligning dedicated edition: shmrly_nahas_kisaikhalaf (shmrly_nahas_kisaikhalaf) ---
+2026-12-10 07:00:12 [INFO]   [CALIBRATED] shmrly_nahas_kisaikhalaf: 787x1199, family=shmrly, colored=True, crop_box=None, 15-line-grid=True (13/15 samples)
+2026-12-10 07:01:05 [INFO]   Running PAW forced alignment on 521 pages (8 workers)...
+2026-12-10 07:01:12 [INFO]     shmrly_nahas_kisaikhalaf: 100/521 pages (61.4s)
+2026-12-10 07:01:16 [INFO]     shmrly_nahas_kisaikhalaf: 200/521 pages (65.0s)
+2026-12-10 07:01:19 [INFO]     shmrly_nahas_kisaikhalaf: 300/521 pages (68.3s)
+2026-12-10 07:01:23 [INFO]     shmrly_nahas_kisaikhalaf: 400/521 pages (71.7s)
+2026-12-10 07:01:26 [INFO]     shmrly_nahas_kisaikhalaf: 500/521 pages (74.8s)
+2026-12-10 07:01:26 [INFO]     shmrly_nahas_kisaikhalaf: 521/521 pages (75.3s)
+2026-12-10 07:01:27 [INFO]   [QA] shmrly_nahas_kisaikhalaf: meds=6044/6236, rubs=186/239, sajdahs=0/15, meanDP=1.352, flagged=46 (75.7s)
+2026-12-10 07:01:27 [INFO]   [QA-IMG] Saved 3 overlay(s) to D:\editions\coordinates\_qa\shmrly_nahas_kisaikhalaf
+2026-12-10 07:01:28 [INFO]   [SAVED] D:\editions\coordinates\shmrly_nahas_kisaikhalaf + manifest.json updated!
+2026-12-10 07:01:28 [INFO] [4/4] Starting libya...
+2026-12-10 07:01:28 [INFO] --- Aligning dedicated edition: libya (مصحف أوقاف ليبيا (قالون)) ---
+2026-12-10 07:01:28 [INFO]   [CALIBRATED] libya: 579x900, family=madina, colored=True, crop_box=None, 15-line-grid=True (13/15 samples)
+2026-12-10 07:01:59 [INFO]   Running PAW forced alignment on 604 pages (8 workers)...
+2026-12-10 07:02:06 [INFO]     libya: 100/604 pages (37.8s)
+2026-12-10 07:02:11 [INFO]     libya: 200/604 pages (43.3s)
+2026-12-10 07:02:17 [INFO]     libya: 300/604 pages (48.8s)
+2026-12-10 07:02:22 [INFO]     libya: 400/604 pages (54.2s)
+2026-12-10 07:02:29 [INFO]     libya: 500/604 pages (60.6s)
+2026-12-10 07:02:35 [INFO]     libya: 600/604 pages (67.3s)
+2026-12-10 07:02:35 [INFO]     libya: 604/604 pages (67.4s)
+2026-12-10 07:02:36 [INFO]   [QA] libya: meds=166/6236, rubs=0/239, sajdahs=0/15, meanDP=3.114, flagged=604 (68.2s)
+2026-12-10 07:02:36 [INFO]   [QA-IMG] Saved 3 overlay(s) to D:\editions\coordinates\_qa\libya
+2026-12-10 07:02:39 [INFO]   [SAVED] D:\editions\coordinates\libya + manifest.json updated!
+2026-12-10 07:02:39 [INFO] === All batch tasks completed in 342.1s ===
