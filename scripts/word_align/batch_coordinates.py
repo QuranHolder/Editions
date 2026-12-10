@@ -931,7 +931,7 @@ def auto_calibrate_edition(info: Dict[str, Any], log: logging.Logger) -> Edition
         black_max_rgb=105,
         include_colored_text=include_colored,
         crop_box=crop_box,
-        medallion_mode='black_ring',
+        medallion_mode='any_ring',
         sajdah_mode='black_arch',
         rub_mode='black_star',
         rub_template_page=6 if is_shmrly else 11,
@@ -1020,7 +1020,7 @@ def align_and_export_edition(
         }
         marker_rows = c.execute(
             f'SELECT wordindex, surah, ayah, wordsno, aya_index, word, rawword, '
-            f'{mshf_sel}, {line_sel}, {x_sel}, {y_sel}, {w_sel} '
+            f'{mshf_sel}, {line_sel}, COALESCE({x_sel}, x2), COALESCE({y_sel}, y2), COALESCE({w_sel}, width2) '
             f'FROM wordsall WHERE wordsno IN (999, 1000, 1001) ORDER BY wordindex, wordsno'
         ).fetchall()
         for mr in marker_rows:

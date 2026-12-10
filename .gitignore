@@ -1,0 +1,5 @@
+# Temporary QA overlays, logs, and Python bytecode
+coordinates/_qa/
+coordinates/batch.log
+**/__pycache__/
+*.pyc

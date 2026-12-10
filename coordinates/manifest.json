@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T05:02:39Z",
+  "updatedAt": "2026-12-10T05:38:29Z",
   "coordFormat": {
     "words": "compact_tuple [id, s, a, n, x, y_bottom, w, h]",
     "bounds": "page -> [[ayaIdx, s, a, xEnd, yEndTop, xStart, yStartTop]]",
@@ -56,11 +56,11 @@
         "verdict": "different_layout"
       },
       "qa": {
-        "medallions": "5710/6236",
+        "medallions": "5761/6236",
         "rubs": "0/239",
         "sajdahs": "0/15",
-        "meanDpCost": 2.894,
-        "flaggedPagesCount": 425
+        "meanDpCost": 2.912,
+        "flaggedPagesCount": 420
       }
     },
     "asbhani": {
@@ -100,11 +100,11 @@
         "verdict": "different_layout"
       },
       "qa": {
-        "medallions": "5137/6236",
+        "medallions": "5841/6236",
         "rubs": "0/239",
         "sajdahs": "0/15",
-        "meanDpCost": 2.479,
-        "flaggedPagesCount": 415
+        "meanDpCost": 2.382,
+        "flaggedPagesCount": 284
       }
     },
     "ibnaamer": {
@@ -170,11 +170,11 @@
       "path": "libya",
       "similarity": null,
       "qa": {
-        "medallions": "166/6236",
+        "medallions": "4776/6236",
         "rubs": "0/239",
         "sajdahs": "0/15",
-        "meanDpCost": 3.114,
-        "flaggedPagesCount": 604
+        "meanDpCost": 6.506,
+        "flaggedPagesCount": 581
       }
     },
     "madina": {
@@ -567,11 +567,11 @@
         "verdict": "different_layout"
       },
       "qa": {
-        "medallions": "0/6236",
+        "medallions": "5697/6236",
         "rubs": "0/239",
         "sajdahs": "0/15",
-        "meanDpCost": 0.646,
-        "flaggedPagesCount": 521
+        "meanDpCost": 1.66,
+        "flaggedPagesCount": 97
       }
     },
     "shmrlyQ": {
@@ -772,11 +772,11 @@
         "verdict": "different_layout"
       },
       "qa": {
-        "medallions": "0/6236",
+        "medallions": "5662/6236",
         "rubs": "0/239",
         "sajdahs": "0/15",
-        "meanDpCost": 2.513,
-        "flaggedPagesCount": 604
+        "meanDpCost": 5.295,
+        "flaggedPagesCount": 601
       }
     },
     "warshshj": {

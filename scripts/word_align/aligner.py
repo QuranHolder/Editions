@@ -519,26 +519,29 @@ def align_page(
                 anchor_map[t['row_idx']] = m
                 meds_matched += 1
         else:
+            med_tmpl_src = red if cfg.medallion_mode == 'any_ring' else black
             used_m = set()
             matched_med_boxes = []
+            max_match_d = max(260.0, 0.25 * W)
             for t in tok_999:
-                tx = (t['old_x'] + 0.5 * (t['old_w'] or 0.05)) * W if t['old_x'] is not None else W * 0.5
+                has_prior_x = t['old_x'] is not None
+                tx = (t['old_x'] + 0.5 * (t['old_w'] or 0.05)) * W if has_prior_x else None
                 best_j = None
                 best_d = 1e9
                 for j, m in enumerate(lmeds):
                     if j in used_m:
                         continue
-                    d = abs(m['cx'] - tx)
+                    d = abs(m['cx'] - tx) if tx is not None else 0.0
                     if d < best_d:
                         best_d = d
                         best_j = j
-                if best_j is not None and best_d < 260:
+                if best_j is not None and (tx is None or best_d < max_match_d):
                     used_m.add(best_j)
                     anchor_map[t['row_idx']] = lmeds[best_j]
                     matched_med_boxes.append(lmeds[best_j])
                     meds_matched += 1
                 else:
-                    tm = find_medallion_by_template(black, ln, tx, templates.get('medallion'), matched_med_boxes)
+                    tm = find_medallion_by_template(med_tmpl_src, ln, tx, templates.get('medallion'), matched_med_boxes)
                     if tm is not None:
                         anchor_map[t['row_idx']] = tm
                         matched_med_boxes.append(tm)

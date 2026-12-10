@@ -82,6 +82,16 @@ def load_ink_masks(
 
     if cfg.medallion_mode == 'red_petals':
         red = alpha & (r > 125) & ((r - g) > 55) & ((r - b) > 55)
+    elif cfg.medallion_mode == 'any_ring':
+        # Broad medallion mask: captures black, olive-gold (hafs), grey (shmrlyDoc),
+        # olive-brown (libya), and pale cyan-grey (warshkf) ayah rings
+        min_rgb_all = np.minimum(np.minimum(r, g), b)
+        red = alpha & (min_rgb_all < 195)
+        # Remove dense border stripes from medallion mask too
+        if (col_frac > 0.55).any():
+            red[:, col_frac > 0.55] = False
+        if (row_frac > 0.65).any():
+            red[row_frac > 0.65, :] = False
     else:
         red = alpha & (r > 125) & ((r - b) > 55) & (g < 130)
     if banner_rows is not None:
@@ -185,6 +195,12 @@ def detect_medallions(
         return _detect_medallions_ornamental(red, lines, orn_med_tmpl)
     if cfg.medallion_mode == 'red_petals':
         return _detect_medallions_red_petals(black, red, lines, cfg)
+    if cfg.medallion_mode == 'any_ring':
+        meds = _detect_medallions_black_ring(red, lines, cfg)
+        if not meds:
+            closed = cv2.morphologyEx(red.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((3, 3), np.uint8)) > 0
+            meds = _detect_medallions_black_ring(closed, lines, cfg)
+        return meds
     return _detect_medallions_black_ring(black, lines, cfg)
 
 
@@ -332,10 +348,13 @@ def _detect_medallions_black_ring(
 ) -> List[Dict]:
     """Detect Ayah-end ornamental rings (wordsno=999) via CC geometry + enclosed hole."""
     H, W = black.shape
-    scale = H / float(cfg.ref_height)
-    min_sz = int(round(cfg.medallion_min_px * scale))
-    max_sz = int(round(125 * scale))
-    min_hole = int(round(cfg.medallion_min_hole_px * scale * scale))
+    eff_H = H * (cfg.crop_box[3] - cfg.crop_box[1]) if cfg.crop_box is not None else float(H)
+    scale = eff_H / float(cfg.ref_height)
+    is_broad = (cfg.medallion_mode == 'any_ring')
+    min_sz = int(round((40 if is_broad else cfg.medallion_min_px) * scale))
+    max_sz = int(round(130 * scale))
+    min_area = int((600 if is_broad else 900) * scale * scale)
+    min_hole = int(round((240 if is_broad else cfg.medallion_min_hole_px) * scale * scale))
 
     num, labels, stats, centroids = cv2.connectedComponentsWithStats(black.astype(np.uint8), connectivity=8)
     medallions = []
@@ -344,9 +363,9 @@ def _detect_medallions_black_ring(
         if not (min_sz <= w <= max_sz and min_sz <= h <= max_sz):
             continue
         ar = w / float(h)
-        if not (0.76 <= ar <= 1.28):
+        if not (0.72 <= ar <= 1.32):
             continue
-        if not (int(900 * scale * scale) <= area <= int(8500 * scale * scale)):
+        if not (min_area <= area <= int(9000 * scale * scale)):
             continue
         crop = (labels[y:y + h, x:x + w] == i).astype(np.uint8)
         padded = np.zeros((h + 2, w + 2), dtype=np.uint8)
@@ -377,7 +396,7 @@ def _detect_medallions_black_ring(
 def find_medallion_by_template(
     black: np.ndarray,
     line: Dict,
-    expected_x: float,
+    expected_x: Optional[float],
     med_tmpl: Optional[np.ndarray],
     existing_meds: List[Dict],
 ) -> Optional[Dict]:
@@ -388,8 +407,12 @@ def find_medallion_by_template(
     th, tw = med_tmpl.shape[:2]
     y0 = max(0, line['y_top'] - 25)
     y1 = min(H, line['y_bot'] + 15)
-    x0 = max(0, int(expected_x) - 190)
-    x1 = min(W, int(expected_x) + 190)
+    if expected_x is None:
+        x0, x1 = 0, W
+    else:
+        win_x = max(190, int(round(0.22 * W)))
+        x0 = max(0, int(expected_x) - win_x)
+        x1 = min(W, int(expected_x) + win_x)
     if (y1 - y0) < th or (x1 - x0) < tw:
         return None
     roi = black[y0:y1, x0:x1].astype(np.uint8) * 255
@@ -423,20 +446,33 @@ def build_marker_templates(cfg: EditionConfig, conn) -> Dict[str, Optional[np.nd
     }
     c = conn.cursor()
 
-    p4_path = os.path.join(cfg.pages_dir, '4.png')
-    if os.path.exists(p4_path):
-        b4, r4, _, _ = load_ink_masks(p4_path, cfg)
-        lines4 = detect_lines(b4, cfg)
-        meds4 = detect_medallions(b4, r4, lines4, cfg)
-        if meds4:
-            tw = int(round(np.median([m['x1'] - m['x0'] for m in meds4])))
-            th = int(round(np.median([m['y1'] - m['y0'] for m in meds4])))
-            acc = np.zeros((th, tw), dtype=np.float32)
-            for m in meds4:
-                crop = b4[m['y0']:m['y1'], m['x0']:m['x1']].astype(np.float32)
-                acc += cv2.resize(crop, (tw, th), interpolation=cv2.INTER_AREA)
-            acc /= float(len(meds4))
-            templates['medallion'] = (acc * 255.0).astype(np.uint8)
+    # Collect medallion crops from sample pages (4, 10, 20, 50) for a robust template
+    med_crops = []
+    med_ws, med_hs = [], []
+    for sp in (4, 10, 20, 50):
+        sp_path = os.path.join(cfg.pages_dir, f'{sp}.png')
+        if not os.path.exists(sp_path):
+            continue
+        b_sp, r_sp, _, _ = load_ink_masks(sp_path, cfg)
+        lines_sp = detect_lines(b_sp, cfg)
+        meds_sp = detect_medallions(b_sp, r_sp, lines_sp, cfg)
+        med_src = r_sp if cfg.medallion_mode == 'any_ring' else b_sp
+        for m in meds_sp:
+            crop = med_src[m['y0']:m['y1'], m['x0']:m['x1']].astype(np.float32)
+            if crop.size > 0:
+                med_crops.append(crop)
+                med_ws.append(m['x1'] - m['x0'])
+                med_hs.append(m['y1'] - m['y0'])
+        if len(med_crops) >= 12:
+            break
+    if med_crops:
+        tw = int(round(np.median(med_ws)))
+        th = int(round(np.median(med_hs)))
+        acc = np.zeros((th, tw), dtype=np.float32)
+        for crop in med_crops:
+            acc += cv2.resize(crop, (tw, th), interpolation=cv2.INTER_AREA)
+        acc /= float(len(med_crops))
+        templates['medallion'] = (acc * 255.0).astype(np.uint8)
 
     if cfg.ornamental_pages:
         p2_path = os.path.join(cfg.pages_dir, f'{cfg.ornamental_pages[0]}.png')

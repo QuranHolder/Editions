@@ -30,22 +30,22 @@
     ]
   },
   "qaSummary": {
-    "medallions": "5710/6236",
+    "medallions": "5761/6236",
     "rubs": "0/239",
     "sajdahs": "0/15",
-    "meanDpCost": 2.894,
-    "flaggedPagesCount": 425
+    "meanDpCost": 2.912,
+    "flaggedPagesCount": 420
   },
   "flaggedPagesSample": [
     {
       "page": 1,
-      "meds": "3/7",
-      "dp": 4.4
+      "meds": "5/7",
+      "dp": 5.272
     },
     {
       "page": 2,
-      "meds": "0/5",
-      "dp": 4.885
+      "meds": "1/5",
+      "dp": 5.116
     },
     {
       "page": 5,
@@ -153,11 +153,6 @@
       "dp": 1.235
     },
     {
-      "page": 39,
-      "meds": "7/8",
-      "dp": 1.79
-    },
-    {
       "page": 41,
       "meds": "4/4",
       "dp": 6.289
@@ -186,7 +181,12 @@
       "page": 51,
       "meds": "6/6",
       "dp": 5.497
+    },
+    {
+      "page": 52,
+      "meds": "7/7",
+      "dp": 5.717
     }
   ],
-  "alignedAt": "2026-12-10T04:51:37Z"
+  "alignedAt": "2026-12-10T05:35:25Z"
 }
