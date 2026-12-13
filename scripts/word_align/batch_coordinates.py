@@ -102,18 +102,13 @@ KNOWN_GEOMETRY: Dict[str, Dict[str, Any]] = {
     },
 }
 
-BOOTSTRAP_BASES = ['madina', 'oldMadina', 'tjwid', 'libya', 'shmrly', 'shmrlyut']
+BOOTSTRAP_BASES = ['madina', 'tjwid', 'libya', 'shmrly', 'shmrlyut']
 
 # Preferred canonical family leaders when multiple identical editions exist (cleanest/highest-res first)
 PREFERRED_LEADERS = [
-    'hafs',
+    'madinaold1',
     'shmrly_nahas_hafs_qasr',
     'shmrlyDoc',
-    'shmrlyT',
-    'shmrly10',
-    'Asbahanitjwid',
-    'madinaold1',
-    'tjwidwarshazrak',
     'warshkf',
 ]
 
@@ -260,7 +255,7 @@ def load_manifest(coords_root: str) -> Dict[str, Any]:
         },
         'dialectDefaults': {
             'madina': 'madina',
-            'oldmadina': 'oldMadina',
+            'oldmadina': 'madinaold1',
             'shmrly': 'shmrly',
         },
         'similarityThresholds': SIM_THRESHOLDS,
@@ -536,13 +531,11 @@ def bootstrap_existing_editions(
     )
     save_base('madina', 'madina', 1, 604, os.path.join(WATHKRO_BOUNDS_DIR, 'madina_bounds.json'), madina_words, 'Books/words/madina + wathkro/madina_bounds.json')
 
-    # 2. oldMadina
+    # 2. tjwid (uses verified Old Madina/Tajweed grid + dedicated tjwid_bounds.json;
+    #    note: oldMadina inherits the newer high-res madinaold1 scans instead of duplicating tjwid)
     oldmadina_words = _load_books_words_as_tuples(
         os.path.join(BOOKS_WORDS_ROOT, 'oldmadina'), 0.0666, 0.0769, (1, 2),
     )
-    save_base('oldMadina', 'oldmadina', 1, 604, os.path.join(WATHKRO_BOUNDS_DIR, 'tjwid_bounds.json'), oldmadina_words, 'Books/words/oldmadina + wathkro/tjwid_bounds.json')
-
-    # 3. tjwid (uses Old Madina verified grid + dedicated tjwid_bounds.json)
     save_base('tjwid', 'oldmadina', 1, 604, os.path.join(WATHKRO_BOUNDS_DIR, 'tjwid_bounds.json'), oldmadina_words, 'Books/words/oldmadina + wathkro/tjwid_bounds.json')
 
     # 4. libya (bounds already verified; words left for alignment if requested)

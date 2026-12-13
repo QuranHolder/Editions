@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-10T05:38:29Z",
+  "updatedAt": "2026-12-13T13:33:27Z",
   "coordFormat": {
     "words": "compact_tuple [id, s, a, n, x, y_bottom, w, h]",
     "bounds": "page -> [[ayaIdx, s, a, xEnd, yEndTop, xStart, yStartTop]]",
@@ -9,7 +9,7 @@
   },
   "dialectDefaults": {
     "madina": "madina",
-    "oldmadina": "oldMadina",
+    "oldmadina": "madinaold1",
     "shmrly": "shmrly"
   },
   "similarityThresholds": {
@@ -22,7 +22,7 @@
     "aamer": {
       "dialect": "madina",
       "mode": "inherits",
-      "inheritsFrom": "hafs",
+      "inheritsFrom": "madina",
       "source": "similarity_check",
       "pagesFrom": 1,
       "pagesTo": 604,
@@ -38,14 +38,11 @@
     },
     "Asbahanitjwid": {
       "dialect": "oldmadina",
-      "mode": "dedicated",
-      "source": "auto_aligned",
+      "mode": "inherits",
+      "inheritsFrom": "tjwid",
+      "source": "visual_consolidation",
       "pagesFrom": 1,
       "pagesTo": 604,
-      "hasWords": true,
-      "hasBounds": true,
-      "hasGeometry": true,
-      "path": "Asbahanitjwid",
       "similarity": {
         "matchedBase": "oldMadina",
         "sampledPages": 10,
@@ -54,19 +51,12 @@
         "lineXCorr": 0.3381,
         "yShift": 0.002,
         "verdict": "different_layout"
-      },
-      "qa": {
-        "medallions": "5761/6236",
-        "rubs": "0/239",
-        "sajdahs": "0/15",
-        "meanDpCost": 2.912,
-        "flaggedPagesCount": 420
       }
     },
     "asbhani": {
       "dialect": "madina",
       "mode": "inherits",
-      "inheritsFrom": "hafs",
+      "inheritsFrom": "madina",
       "source": "similarity_check",
       "pagesFrom": 1,
       "pagesTo": 604,
@@ -82,14 +72,11 @@
     },
     "hafs": {
       "dialect": "madina",
-      "mode": "dedicated",
-      "source": "auto_aligned",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "visual_consolidation",
       "pagesFrom": 1,
       "pagesTo": 604,
-      "hasWords": true,
-      "hasBounds": true,
-      "hasGeometry": true,
-      "path": "hafs",
       "similarity": {
         "matchedBase": "madina",
         "sampledPages": 10,
@@ -98,19 +85,12 @@
         "lineXCorr": 0.7618,
         "yShift": 0.0013,
         "verdict": "different_layout"
-      },
-      "qa": {
-        "medallions": "5841/6236",
-        "rubs": "0/239",
-        "sajdahs": "0/15",
-        "meanDpCost": 2.382,
-        "flaggedPagesCount": 284
       }
     },
     "ibnaamer": {
       "dialect": "madina",
       "mode": "inherits",
-      "inheritsFrom": "hafs",
+      "inheritsFrom": "madina",
       "source": "similarity_check",
       "pagesFrom": 1,
       "pagesTo": 604,
@@ -127,7 +107,7 @@
     "jafar": {
       "dialect": "madina",
       "mode": "inherits",
-      "inheritsFrom": "hafs",
+      "inheritsFrom": "madina",
       "source": "similarity_check",
       "pagesFrom": 1,
       "pagesTo": 604,
@@ -144,7 +124,7 @@
     "kathir": {
       "dialect": "madina",
       "mode": "inherits",
-      "inheritsFrom": "hafs",
+      "inheritsFrom": "madina",
       "source": "similarity_check",
       "pagesFrom": 1,
       "pagesTo": 604,
@@ -259,19 +239,16 @@
     },
     "oldMadina": {
       "dialect": "oldmadina",
-      "mode": "dedicated",
-      "source": "bootstrap",
+      "mode": "inherits",
+      "inheritsFrom": "madinaold1",
+      "source": "visual_consolidation",
       "pagesFrom": 1,
-      "pagesTo": 604,
-      "hasWords": true,
-      "hasBounds": true,
-      "hasGeometry": true,
-      "path": "oldMadina"
+      "pagesTo": 604
     },
     "qalon": {
       "dialect": "madina",
       "mode": "inherits",
-      "inheritsFrom": "hafs",
+      "inheritsFrom": "madina",
       "source": "similarity_check",
       "pagesFrom": 1,
       "pagesTo": 604,
@@ -298,14 +275,11 @@
     },
     "shmrly10": {
       "dialect": "shmrly",
-      "mode": "dedicated",
-      "source": "auto_aligned",
+      "mode": "inherits",
+      "inheritsFrom": "shmrly",
+      "source": "visual_consolidation",
       "pagesFrom": 2,
       "pagesTo": 522,
-      "hasWords": true,
-      "hasBounds": true,
-      "hasGeometry": true,
-      "path": "shmrly10",
       "similarity": {
         "matchedBase": "shmrly",
         "sampledPages": 10,
@@ -314,13 +288,6 @@
         "lineXCorr": 0.736,
         "yShift": 0.0039,
         "verdict": "different_layout"
-      },
-      "qa": {
-        "medallions": "6223/6236",
-        "rubs": "141/239",
-        "sajdahs": "0/15",
-        "meanDpCost": 0.788,
-        "flaggedPagesCount": 6
       }
     },
     "shmrly_nahas_asim_aamer": {
@@ -403,14 +370,11 @@
     },
     "shmrly_nahas_kisaikhalaf": {
       "dialect": "shmrly",
-      "mode": "dedicated",
-      "source": "auto_aligned",
+      "mode": "inherits",
+      "inheritsFrom": "shmrly_nahas_hafs_qasr",
+      "source": "visual_consolidation",
       "pagesFrom": 2,
       "pagesTo": 522,
-      "hasWords": true,
-      "hasBounds": true,
-      "hasGeometry": true,
-      "path": "shmrly_nahas_kisaikhalaf",
       "similarity": {
         "matchedBase": "shmrly_nahas_hafs_qasr",
         "sampledPages": 10,
@@ -419,13 +383,6 @@
         "lineXCorr": 0.3714,
         "yShift": 0.0026,
         "verdict": "different_layout"
-      },
-      "qa": {
-        "medallions": "6044/6236",
-        "rubs": "186/239",
-        "sajdahs": "0/15",
-        "meanDpCost": 1.352,
-        "flaggedPagesCount": 46
       }
     },
     "shmrly_nahas_shoba": {
@@ -593,14 +550,11 @@
     },
     "shmrlyT": {
       "dialect": "shmrly",
-      "mode": "dedicated",
-      "source": "auto_aligned",
+      "mode": "inherits",
+      "inheritsFrom": "shmrlyut",
+      "source": "visual_consolidation",
       "pagesFrom": 2,
       "pagesTo": 522,
-      "hasWords": true,
-      "hasBounds": true,
-      "hasGeometry": true,
-      "path": "shmrlyT",
       "similarity": {
         "matchedBase": "shmrlyut",
         "sampledPages": 10,
@@ -609,13 +563,6 @@
         "lineXCorr": 0.3314,
         "yShift": 0.002,
         "verdict": "different_layout"
-      },
-      "qa": {
-        "medallions": "6112/6236",
-        "rubs": "16/239",
-        "sajdahs": "0/15",
-        "meanDpCost": 0.011,
-        "flaggedPagesCount": 91
       }
     },
     "shmrlyut": {
@@ -632,7 +579,7 @@
     "shoba": {
       "dialect": "madina",
       "mode": "inherits",
-      "inheritsFrom": "hafs",
+      "inheritsFrom": "madina",
       "source": "similarity_check",
       "pagesFrom": 1,
       "pagesTo": 604,
@@ -666,7 +613,7 @@
     "thkwan": {
       "dialect": "madina",
       "mode": "inherits",
-      "inheritsFrom": "hafs",
+      "inheritsFrom": "madina",
       "source": "similarity_check",
       "pagesFrom": 1,
       "pagesTo": 604,
@@ -693,14 +640,11 @@
     },
     "tjwidwarshazrak": {
       "dialect": "oldmadina",
-      "mode": "dedicated",
-      "source": "auto_aligned",
+      "mode": "inherits",
+      "inheritsFrom": "tjwid",
+      "source": "visual_consolidation",
       "pagesFrom": 1,
       "pagesTo": 604,
-      "hasWords": true,
-      "hasBounds": true,
-      "hasGeometry": true,
-      "path": "tjwidwarshazrak",
       "similarity": {
         "matchedBase": "tjwid",
         "sampledPages": 10,
@@ -709,19 +653,12 @@
         "lineXCorr": 0.803,
         "yShift": 0.0026,
         "verdict": "different_layout"
-      },
-      "qa": {
-        "medallions": "6118/6236",
-        "rubs": "0/239",
-        "sajdahs": "0/15",
-        "meanDpCost": -0.344,
-        "flaggedPagesCount": 87
       }
     },
     "twst": {
       "dialect": "madina",
       "mode": "inherits",
-      "inheritsFrom": "hafs",
+      "inheritsFrom": "madina",
       "source": "similarity_check",
       "pagesFrom": 1,
       "pagesTo": 604,
@@ -738,7 +675,7 @@
     "warsh": {
       "dialect": "madina",
       "mode": "inherits",
-      "inheritsFrom": "hafs",
+      "inheritsFrom": "madina",
       "source": "similarity_check",
       "pagesFrom": 1,
       "pagesTo": 604,
