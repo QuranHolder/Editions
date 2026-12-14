@@ -467,7 +467,7 @@
     "approxSizeMb": 31,
     "folder": "mesaha"
   },
-    {
+  {
     "id": "Asbahanitjwid",
     "name": "المعلم برواية ورش من طريق الأصبهاني",
     "englishName": "Warsh Asbahani Tajwid",
@@ -480,7 +480,7 @@
     "approxSizeMb": 42,
     "folder": "Asbahanitjwid"
   },
-    {
+  {
     "id": "mtajwid",
     "name": "مصحف التجويد الملون - جديد",
     "englishName": "Tajweed Mushaf - New",
@@ -531,5 +531,83 @@
     "isImage": true,
     "approxSizeMb": 501,
     "folder": "warshshj"
+  },
+  {
+    "id": "madina_new",
+    "name": "مصحف المدينة المنورة (الإصدار الحديث)",
+    "englishName": "Madina Mushaf (Modern 1441H)",
+    "description": "الإصدار الحديث من مصحف المدينة المنورة لمجمع الملك فهد ١٤٤١هـ (٦٠٤ صفحة)",
+    "dialect": "madina",
+    "pagesFrom": 1,
+    "pagesTo": 604,
+    "totalPages": 604,
+    "isImage": true,
+    "approxSizeMb": 101,
+    "folder": "madina_new"
+  },
+  {
+    "id": "jawami",
+    "name": "المصحف الجوامعي (الخط الكبير)",
+    "englishName": "Jawami Large-Print Mushaf",
+    "description": "طبعة مجمع الملك فهد بالخط الكبير الواضح للمساجد وضعاف البصر (٥٢١ صفحة)",
+    "dialect": "shmrly",
+    "pagesFrom": 2,
+    "pagesTo": 522,
+    "totalPages": 521,
+    "isImage": true,
+    "approxSizeMb": 84,
+    "folder": "jawami"
+  },
+  {
+    "id": "douri",
+    "name": "مصحف الدوري عن أبي عمرو",
+    "englishName": "Al-Douri 'an Abi Amr Mushaf",
+    "description": "رواية الدوري عن أبي عمرو البصري بطبعة مجمع الملك فهد (٦٠٤ صفحة)",
+    "dialect": "madina",
+    "pagesFrom": 1,
+    "pagesTo": 604,
+    "totalPages": 604,
+    "isImage": true,
+    "approxSizeMb": 47,
+    "folder": "douri"
+  },
+  {
+    "id": "susi",
+    "name": "مصحف السوسي عن أبي عمرو",
+    "englishName": "Al-Susi 'an Abi Amr Mushaf",
+    "description": "رواية السوسي عن أبي عمرو البصري بطبعة مجمع الملك فهد (٦٠٤ صفحة)",
+    "dialect": "madina",
+    "pagesFrom": 1,
+    "pagesTo": 604,
+    "totalPages": 604,
+    "isImage": true,
+    "approxSizeMb": 93,
+    "folder": "susi"
+  },
+  {
+    "id": "indonesia",
+    "name": "المصحف القياسي الإندونيسي",
+    "englishName": "Indonesian Standard Mushaf",
+    "description": "المصحف القياسي لوزارة الشؤون الدينية الإندونيسية برسم عثماني واضح (٦٠٤ صفحة)",
+    "dialect": "madina",
+    "pagesFrom": 1,
+    "pagesTo": 604,
+    "totalPages": 604,
+    "isImage": true,
+    "approxSizeMb": 124,
+    "folder": "indonesia"
+  },
+  {
+    "id": "nastaliq",
+    "name": "مصحف المدينة بخط النستعليق",
+    "englishName": "Madina Nastaliq Mushaf",
+    "description": "طبعة مجمع الملك فهد بخط النستعليق برواية حفص عن عاصم (٦١٠ صفحات)",
+    "dialect": "madina",
+    "pagesFrom": 1,
+    "pagesTo": 610,
+    "totalPages": 610,
+    "isImage": true,
+    "approxSizeMb": 104,
+    "folder": "nastaliq"
   }
 ]

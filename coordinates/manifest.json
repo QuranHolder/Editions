@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T13:33:27Z",
+  "updatedAt": "2026-12-14T21:59:58.707Z",
   "coordFormat": {
     "words": "compact_tuple [id, s, a, n, x, y_bottom, w, h]",
     "bounds": "page -> [[ayaIdx, s, a, xEnd, yEndTop, xStart, yStartTop]]",
@@ -29,10 +29,10 @@
       "similarity": {
         "matchedBase": "hafs",
         "sampledPages": 10,
-        "dice": 1.0,
+        "dice": 1,
         "yCorr": 0.9926,
         "lineXCorr": 0.9412,
-        "yShift": 0.0,
+        "yShift": 0,
         "verdict": "identical_layout"
       }
     },
@@ -66,7 +66,7 @@
         "dice": 0.9924,
         "yCorr": 0.9586,
         "lineXCorr": 0.8598,
-        "yShift": 0.0,
+        "yShift": 0,
         "verdict": "identical_layout"
       }
     },
@@ -97,10 +97,10 @@
       "similarity": {
         "matchedBase": "hafs",
         "sampledPages": 10,
-        "dice": 1.0,
+        "dice": 1,
         "yCorr": 0.9936,
         "lineXCorr": 0.935,
-        "yShift": 0.0,
+        "yShift": 0,
         "verdict": "identical_layout"
       }
     },
@@ -230,7 +230,7 @@
       "similarity": {
         "matchedBase": "tjwid",
         "sampledPages": 10,
-        "dice": 1.0,
+        "dice": 1,
         "yCorr": 0.9776,
         "lineXCorr": 0.9744,
         "yShift": 0.0013,
@@ -303,7 +303,7 @@
         "dice": 0.9984,
         "yCorr": 0.9982,
         "lineXCorr": 0.9828,
-        "yShift": 0.0,
+        "yShift": 0,
         "verdict": "identical_layout"
       }
     },
@@ -317,10 +317,10 @@
       "similarity": {
         "matchedBase": "shmrly_nahas_hafs_qasr",
         "sampledPages": 10,
-        "dice": 1.0,
+        "dice": 1,
         "yCorr": 0.9996,
         "lineXCorr": 0.9591,
-        "yShift": 0.0,
+        "yShift": 0,
         "verdict": "identical_layout"
       }
     },
@@ -364,7 +364,7 @@
         "dice": 0.9984,
         "yCorr": 0.9984,
         "lineXCorr": 0.9645,
-        "yShift": 0.0,
+        "yShift": 0,
         "verdict": "identical_layout"
       }
     },
@@ -398,7 +398,7 @@
         "dice": 0.9983,
         "yCorr": 0.996,
         "lineXCorr": 0.9819,
-        "yShift": 0.0,
+        "yShift": 0,
         "verdict": "identical_layout"
       }
     },
@@ -412,10 +412,10 @@
       "similarity": {
         "matchedBase": "shmrly_nahas_hafs_qasr",
         "sampledPages": 10,
-        "dice": 1.0,
+        "dice": 1,
         "yCorr": 0.9989,
         "lineXCorr": 0.9866,
-        "yShift": 0.0,
+        "yShift": 0,
         "verdict": "identical_layout"
       }
     },
@@ -432,7 +432,7 @@
         "dice": 0.9983,
         "yCorr": 0.9936,
         "lineXCorr": 0.9699,
-        "yShift": 0.0,
+        "yShift": 0,
         "verdict": "identical_layout"
       }
     },
@@ -449,7 +449,7 @@
         "dice": 0.9985,
         "yCorr": 0.9982,
         "lineXCorr": 0.9771,
-        "yShift": 0.0,
+        "yShift": 0,
         "verdict": "identical_layout"
       }
     },
@@ -466,7 +466,7 @@
         "dice": 0.9984,
         "yCorr": 0.9984,
         "lineXCorr": 0.9831,
-        "yShift": 0.0,
+        "yShift": 0,
         "verdict": "identical_layout"
       }
     },
@@ -541,7 +541,7 @@
       "similarity": {
         "matchedBase": "shmrly",
         "sampledPages": 10,
-        "dice": 1.0,
+        "dice": 1,
         "yCorr": 0.9834,
         "lineXCorr": 0.9394,
         "yShift": 0.0013,
@@ -586,7 +586,7 @@
       "similarity": {
         "matchedBase": "hafs",
         "sampledPages": 10,
-        "dice": 1.0,
+        "dice": 1,
         "yCorr": 0.9908,
         "lineXCorr": 0.9187,
         "yShift": 0.0007,
@@ -623,7 +623,7 @@
         "dice": 0.9999,
         "yCorr": 0.9908,
         "lineXCorr": 0.9427,
-        "yShift": 0.0,
+        "yShift": 0,
         "verdict": "identical_layout"
       }
     },
@@ -665,10 +665,10 @@
       "similarity": {
         "matchedBase": "hafs",
         "sampledPages": 10,
-        "dice": 1.0,
+        "dice": 1,
         "yCorr": 0.9967,
         "lineXCorr": 0.9612,
-        "yShift": 0.0,
+        "yShift": 0,
         "verdict": "identical_layout"
       }
     },
@@ -685,7 +685,7 @@
         "dice": 0.9938,
         "yCorr": 0.9735,
         "lineXCorr": 0.837,
-        "yShift": 0.0,
+        "yShift": 0,
         "verdict": "identical_layout"
       }
     },
@@ -732,6 +732,54 @@
         "yShift": 0.0013,
         "verdict": "identical_layout"
       }
+    },
+    "madina_new": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604
+    },
+    "douri": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604
+    },
+    "susi": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604
+    },
+    "indonesia": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604
+    },
+    "jawami": {
+      "dialect": "shmrly",
+      "mode": "inherits",
+      "inheritsFrom": "shmrlyut",
+      "source": "manual_registration",
+      "pagesFrom": 2,
+      "pagesTo": 522
+    },
+    "nastaliq": {
+      "dialect": "custom",
+      "mode": "unsupported_layout",
+      "pagesFrom": 1,
+      "pagesTo": 610,
+      "totalPages": 610,
+      "reason": "non_standard_page_count_610"
     }
   }
 }
