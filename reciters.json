@@ -54,18 +54,41 @@
     "isEnabled": true
   },
   {
+    "id": "archive_masarawi_hafs",
+    "name": "أحمد عيسى المعصراوي",
+    "title": "المصحف المرتل",
+    "rewaya": "حفص عن عاصم",
+    "urlOnline": "https://archive.org/download/Maasrawi_Murattal_Ayahs",
+    "order": 7.5,
+    "isEnabled": true
+  },
+  {
     "id": 19,
     "name": "محمود خليل الحصري",
     "rewaya": "قالون عن نافع",
-    "urlOnline": "https://wursha-backup.github.io/hosari-ezaa/qless",
+    "urlOnline": "https://cdn.jsdelivr.net/gh/QuranHolder/husary-qaloon-opus@main",
+    "format": "opus",
+    "audioType": "ayah",
     "order": 8,
+    "isEnabled": true
+  },
+  {
+    "id": "archive_masarawi_qalun",
+    "name": "أحمد عيسى المعصراوي",
+    "title": "المصحف المرتل",
+    "rewaya": "قالون عن نافع",
+    "urlOnline": "https://archive.org/download/AhmadIssaAlMaasaraawi_Qaloun",
+    "audioType": "surah",
+    "order": 8.5,
     "isEnabled": true
   },
   {
     "id": 21,
     "name": "محمود خليل الحصري",
     "rewaya": "ورش عن نافع",
-    "urlOnline": "https://wursha-backup.github.io/hosari-ezaa/warsh",
+    "urlOnline": "https://cdn.jsdelivr.net/gh/QuranHolder/husary-warsh-opus@main",
+    "format": "opus",
+    "audioType": "ayah",
     "order": 9,
     "isEnabled": true
   },
@@ -225,6 +248,16 @@
     "isEnabled": true
   },
   {
+    "id": "archive_hassan_masarawi_warsh_asbahani",
+    "name": "حسن عيسى المعصراوي",
+    "title": "المصحف المرتل",
+    "rewaya": "ورش عن نافع من طريق أبي بكر الأصبهاني",
+    "urlOnline": "https://archive.org/download/002_20200rgvvffdbdgfggfg425",
+    "audioType": "surah",
+    "order": 28.5,
+    "isEnabled": true
+  },
+  {
     "id": 29,
     "name": "عبدالله بصفر",
     "rewaya": "حفص عن عاصم",
@@ -369,11 +402,13 @@
   {
     "id": 63,
     "name": "أحمد سمير",
-    "title": "المصحف كاملاً",
-    "rewaya": "خلف عن حمزة",
+    "title": "حتى سورة الأنبياء",
+    "rewaya": "قراءة حمزة (خلف وخلاد)",
     "urlOnline": "https://sound.quraat.info/ahmedsamir",
     "order": 45,
-    "isEnabled": true
+    "isEnabled": true,
+    "isIncomplete": true,
+    "availableUntilSurah": 21
   },
   {
     "id": 65,
@@ -405,11 +440,11 @@
   {
     "id": 68,
     "name": "إبراهيم المغربي",
-    "title": "المصحف كاملاً",
     "rewaya": "الأصبهاني عن ورش",
     "urlOnline": "https://sound.quraat.info/almaghrbi",
     "order": 49,
-    "isEnabled": true
+    "isEnabled": true,
+    "isIncomplete": true
   },
   {
     "id": 69,
