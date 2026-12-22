@@ -1,0 +1,308 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22T23:27:24Z",
+  "defaultRiwaya": "hafs",
+  "canonicalCountingSystem": "kufi",
+  "totalBundleBytes": 14660454,
+  "countingMaps": {
+    "path": "counting/counting_maps.json",
+    "bytes": 274543,
+    "sha256": "50d147394e91d8e3ff61e26e6b12c143a11f7a09a3c83e97e0d7faec6667b397",
+    "systems": [
+      "kufi",
+      "madani2",
+      "madani1",
+      "basri"
+    ]
+  },
+  "riwayat": [
+    {
+      "id": "hafs",
+      "nameAr": "حفص عن عاصم",
+      "nameEn": "Hafs 'an 'Asim",
+      "imamAr": "عاصم الكوفي",
+      "countingSystem": "kufi",
+      "basmalaInFatiha": true,
+      "totalAyahs": 6236,
+      "isDefault": true,
+      "fontFamily": "WathkroUthmanicHafs",
+      "source": {
+        "provider": "KFGQPC",
+        "folder": "uthmanic-hafs",
+        "archive": "UthmanicHafs_v2-0.zip",
+        "version": "13.0",
+        "archiveSha256": "a7b0e5591945712ec5e4d6142938ae4d1e9b49bdc89dff06222789bfebdfd72c",
+        "archiveMd5": "cf6841aea5b1d1fd70d032b43ff08278"
+      },
+      "files": {
+        "text": {
+          "path": "hafs/text.json",
+          "bytes": 1491215,
+          "sha256": "ecd4e8c0be5d303b7a773ef309739ab0041088d8e9aa2fa5b21e52a6dcda927e"
+        },
+        "font": {
+          "path": "hafs/font.woff2",
+          "bytes": 137480,
+          "sha256": "24f77a022c220d8c6557558f319fc4be65745456e66c821160d5598231e3236e",
+          "format": "woff2",
+          "originalTtfBytes": 795444,
+          "originalFamily": "kfgqpc_hafs_uthmanic _script",
+          "fontVersion": "Version 2.0",
+          "glyphCount": 1572
+        }
+      }
+    },
+    {
+      "id": "qalon",
+      "nameAr": "قالون عن نافع",
+      "nameEn": "Qaloun 'an Nafi'",
+      "imamAr": "نافع المدني",
+      "countingSystem": "madani2",
+      "basmalaInFatiha": false,
+      "totalAyahs": 6214,
+      "isDefault": false,
+      "fontFamily": "WathkroUthmanicQalon",
+      "source": {
+        "provider": "KFGQPC",
+        "folder": "uthmanic-qaloun",
+        "archive": "UthmanicQaloun_v2-1.zip",
+        "version": "5.0",
+        "archiveSha256": "6988b782b4268c70a11bc807223fcf2b131a9879a48aad34eb65af523fcb144d",
+        "archiveMd5": "964208ff04c8aadd3ddc1be262d8cfd3"
+      },
+      "files": {
+        "text": {
+          "path": "qalon/text.json",
+          "bytes": 1536298,
+          "sha256": "8978ddd911dff09c129302f1e55c089a0285ea132fc695f045b8c51e11864840"
+        },
+        "font": {
+          "path": "qalon/font.woff2",
+          "bytes": 125480,
+          "sha256": "19720aae1336af2dac846fbedf4e24376ee7ebd201ba7ffb31deee2143eafe46",
+          "format": "woff2",
+          "originalTtfBytes": 878696,
+          "originalFamily": "kfgqpc_qaloun_uthmanic_script",
+          "fontVersion": "Version 2.1",
+          "glyphCount": 1351
+        },
+        "diffs": {
+          "path": "qalon/diffs.json",
+          "bytes": 1139441,
+          "sha256": "e4670bf3944418ca0d2247c1b340e8313bd40a113db04b5ba348039fbde782cc",
+          "summary": {
+            "totalEntries": 7820,
+            "farshEntries": 1164,
+            "usulEntries": 6656,
+            "farshAyahCount": 944,
+            "usulAyahCount": 3142
+          }
+        }
+      }
+    },
+    {
+      "id": "warsh",
+      "nameAr": "ورش عن نافع",
+      "nameEn": "Warsh 'an Nafi'",
+      "imamAr": "نافع المدني",
+      "countingSystem": "madani2",
+      "basmalaInFatiha": false,
+      "totalAyahs": 6214,
+      "isDefault": false,
+      "fontFamily": "WathkroUthmanicWarsh",
+      "source": {
+        "provider": "KFGQPC",
+        "folder": "uthmanic-warsh",
+        "archive": "UthmanicWarsh_v2-1.zip",
+        "version": "6.0",
+        "archiveSha256": "d847a7e7002dfbed5d28db6684fd1d9c3d50b8bb63ad64cb38a46b9dad788b47",
+        "archiveMd5": "4701e8bbf053098220cf2cf4cda206a1"
+      },
+      "files": {
+        "text": {
+          "path": "warsh/text.json",
+          "bytes": 1541175,
+          "sha256": "f47a5dce5ad6a0e93a70450c320c94f843c1ed7b71c45dd6a5d02d5e21a7c507"
+        },
+        "font": {
+          "path": "warsh/font.woff2",
+          "bytes": 125872,
+          "sha256": "6b60229f21f1b2d8095368622a1ddec473c64b5dfe54fef87376ba76b5901d0f",
+          "format": "woff2",
+          "originalTtfBytes": 871636,
+          "originalFamily": "kfgqpc_warsh_uthmanic_script",
+          "fontVersion": "Version 2.1",
+          "glyphCount": 1351
+        },
+        "diffs": {
+          "path": "warsh/diffs.json",
+          "bytes": 1572978,
+          "sha256": "d63976c35a4b17e9685485e2070f9daa5b72007b3519f72fa1984e9db0f8180b",
+          "summary": {
+            "totalEntries": 12317,
+            "farshEntries": 1094,
+            "usulEntries": 11223,
+            "farshAyahCount": 905,
+            "usulAyahCount": 4584
+          }
+        },
+        "waqf": {
+          "path": "warsh/waqf.json",
+          "bytes": 463922,
+          "sha256": "22ed3c0a2dd4893e0be27c4fc308c4cbddd66044321fc2e40e3f6b78669732d9",
+          "totalMarks": 11130
+        }
+      }
+    },
+    {
+      "id": "douri",
+      "nameAr": "الدوري عن أبي عمرو",
+      "nameEn": "Ad-Douri 'an Abi 'Amr",
+      "imamAr": "أبو عمرو البصري",
+      "countingSystem": "madani1",
+      "basmalaInFatiha": false,
+      "totalAyahs": 6217,
+      "isDefault": false,
+      "fontFamily": "WathkroUthmanicDouri",
+      "source": {
+        "provider": "KFGQPC",
+        "folder": "uthmanic-douri",
+        "archive": "UthmanicDouri_v2-0.zip",
+        "version": "3.0",
+        "archiveSha256": "84e5569790f96b05896b8f44ebe8d82d98377a929ac0e87dd8af4dbec52cb0c1",
+        "archiveMd5": "a60bdd18397b3e27e4617478968a35c8"
+      },
+      "files": {
+        "text": {
+          "path": "douri/text.json",
+          "bytes": 1539021,
+          "sha256": "c78e88448475c2dc972a50cd72b4bf6430038a4609c59b2bf138a329aa026e5a"
+        },
+        "font": {
+          "path": "douri/font.woff2",
+          "bytes": 131684,
+          "sha256": "4350054ef036341e888b99ca93b091af849456f453bf38ebaa46610fce36613d",
+          "format": "woff2",
+          "originalTtfBytes": 800356,
+          "originalFamily": "kfgqpc_douri_uthmanic_script",
+          "fontVersion": "Version 2.0",
+          "glyphCount": 1448
+        },
+        "diffs": {
+          "path": "douri/diffs.json",
+          "bytes": 471503,
+          "sha256": "2043a4bfa747cf5c2b165f7308ad163fed762b8956213c82decc0549f700d3fb",
+          "summary": {
+            "totalEntries": 3390,
+            "farshEntries": 1183,
+            "usulEntries": 2207,
+            "farshAyahCount": 949,
+            "usulAyahCount": 1759
+          }
+        }
+      },
+      "countingNoteAr": "مصحف مجمع الملك فهد لرواية الدوري يعتمد العد المدني الأول (6217 آية) وليس البصري (6204 آية)."
+    },
+    {
+      "id": "shoba",
+      "nameAr": "شعبة عن عاصم",
+      "nameEn": "Shu'bah 'an 'Asim",
+      "imamAr": "عاصم الكوفي",
+      "countingSystem": "kufi",
+      "basmalaInFatiha": true,
+      "totalAyahs": 6236,
+      "isDefault": false,
+      "fontFamily": "WathkroUthmanicShoba",
+      "source": {
+        "provider": "KFGQPC",
+        "folder": "uthmanic-shuba",
+        "archive": "UthmanicShuba_v2-0.zip",
+        "version": "6.0",
+        "archiveSha256": "977e64f3f889c084dc82aec4e97092836ca61777cdc93c3ee7da6f59592efbcf",
+        "archiveMd5": "5cda29121bf0d7234e039002e1fbf600"
+      },
+      "files": {
+        "text": {
+          "path": "shoba/text.json",
+          "bytes": 1491231,
+          "sha256": "76ddca99b69ec390455363fd60f60f707bc6317aed5daf79c14f86cfc90c720e"
+        },
+        "font": {
+          "path": "shoba/font.woff2",
+          "bytes": 123672,
+          "sha256": "14e7d6dde9e481706f91bbac39ea9f8090ab29ff0732dc82dd7a2f7e716f2951",
+          "format": "woff2",
+          "originalTtfBytes": 721108,
+          "originalFamily": "kfgqpc_shuba_uthmanic_script",
+          "fontVersion": "Version 2.0",
+          "glyphCount": 1409
+        },
+        "diffs": {
+          "path": "shoba/diffs.json",
+          "bytes": 88291,
+          "sha256": "7ee3a4d64b73ccf9ed393c202047ccd58c640706fa7205e6bb7cbff49a62748c",
+          "summary": {
+            "totalEntries": 663,
+            "farshEntries": 551,
+            "usulEntries": 112,
+            "farshAyahCount": 462,
+            "usulAyahCount": 102
+          }
+        }
+      }
+    },
+    {
+      "id": "susi",
+      "nameAr": "السوسي عن أبي عمرو",
+      "nameEn": "As-Sousi 'an Abi 'Amr",
+      "imamAr": "أبو عمرو البصري",
+      "countingSystem": "madani1",
+      "basmalaInFatiha": false,
+      "totalAyahs": 6217,
+      "isDefault": false,
+      "fontFamily": "WathkroUthmanicSusi",
+      "source": {
+        "provider": "KFGQPC",
+        "folder": "uthmanic-sousi",
+        "archive": "UthmanicSousi_v2-0.zip",
+        "version": "3.0",
+        "archiveSha256": "e912273b3863bbf97ec4a7b1134967e3cdf21de7fcc06df9dee42bce655ce472",
+        "archiveMd5": "1bf6023e29b7622a52b6171232c17096"
+      },
+      "files": {
+        "text": {
+          "path": "susi/text.json",
+          "bytes": 1530001,
+          "sha256": "dda8f7c0b10ad90a04a399814cb2c6a5078092637242b2a54e24749a4633f470"
+        },
+        "font": {
+          "path": "susi/font.woff2",
+          "bytes": 131740,
+          "sha256": "1b14b61fc9cb449ec05c3a5265bab9b3b3b31666a32b97bd42f4c37b0ebf95ff",
+          "format": "woff2",
+          "originalTtfBytes": 800348,
+          "originalFamily": "kfgqpc_sousi_uthmanic _script",
+          "fontVersion": "Version 2.0",
+          "glyphCount": 1448
+        },
+        "diffs": {
+          "path": "susi/diffs.json",
+          "bytes": 744907,
+          "sha256": "154e26a45c3af7c59389275c6793e171e7dffc016316297376f9db8ada682f21",
+          "summary": {
+            "totalEntries": 5626,
+            "farshEntries": 1226,
+            "usulEntries": 4400,
+            "farshAyahCount": 982,
+            "usulAyahCount": 2837
+          }
+        }
+      },
+      "countingNoteAr": "مصحف مجمع الملك فهد لرواية السوسي يعتمد العد المدني الأول (6217 آية) وليس البصري (6204 آية)."
+    }
+  ],
+  "attribution": {
+    "textAndFonts": "King Fahd Glorious Qur'an Printing Complex (KFGQPC) — archived via quran-ws/kfgqpc-resources",
+    "farshAndCrossValidation": "qeraat_data_simple.db (quran_data, wordsall, wordsall_warsh)"
+  }
+}
