@@ -647,3 +647,34 @@ ValueError: min() iterable argument is empty
 2026-12-10 07:38:25 [INFO]   [QA-IMG] Saved 3 overlay(s) to D:\editions\coordinates\_qa\warshkf
 2026-12-10 07:38:29 [INFO]   [SAVED] D:\editions\coordinates\warshkf + manifest.json updated!
 2026-12-10 07:38:29 [INFO] Batch finished in 429.5s.
+2026-12-22 14:26:12 [INFO] Discovered 48 editions in D:\editions
+2026-12-22 14:26:12 [INFO] --- Aligning dedicated edition: warshkf (مصحف ورش عن نافع - مجمع الملك فهد) ---
+2026-12-22 14:26:13 [INFO]   [CALIBRATED] warshkf: 1086x1688, family=madina, colored=False, crop_box=None, 15-line-grid=True (15/15 samples)
+2026-12-22 14:26:14 [INFO]   Running PAW forced alignment on 11 pages (4 workers)...
+2026-12-22 14:26:16 [INFO]     warshkf: 11/11 pages (3.7s)
+2026-12-22 14:26:16 [INFO]   [QA] warshkf: meds=83/101, rubs=0/1, sajdahs=0/0, meanDP=12.793, flagged=11 (3.8s)
+2026-12-22 14:26:16 [INFO]   [QA-IMG] Saved 6 overlay(s) to D:\editions\coordinates\_qa\warshkf
+2026-12-22 14:26:16 [INFO]   [DRY-RUN/PARTIAL] Skipping manifest & full export write for warshkf.
+2026-12-22 14:26:16 [INFO] Batch finished in 4.5s.
+2026-12-22 14:37:04 [INFO] Discovered 48 editions in D:\editions
+2026-12-22 14:37:04 [INFO] --- Aligning dedicated edition: warshkf (مصحف ورش عن نافع - مجمع الملك فهد) ---
+2026-12-22 14:37:06 [INFO]   Running PAW forced alignment on 11 pages (4 workers)...
+2026-12-22 14:37:07 [INFO]     warshkf: 11/11 pages (3.4s)
+2026-12-22 14:37:07 [INFO]   [QA] warshkf: meds=82/101, rubs=0/1, sajdahs=0/0, meanDP=3.435, flagged=9 (3.5s)
+2026-12-22 14:37:08 [INFO]   [QA-IMG] Saved 8 overlay(s) to D:\editions\coordinates\_qa\warshkf
+2026-12-22 14:37:08 [INFO]   [DRY-RUN/PARTIAL] Skipping manifest & full export write for warshkf.
+2026-12-22 14:37:08 [INFO] Batch finished in 4.1s.
+2026-12-22 14:37:57 [INFO] Discovered 48 editions in D:\editions
+2026-12-22 14:37:57 [INFO] --- Aligning dedicated edition: warshkf (مصحف ورش عن نافع - مجمع الملك فهد) ---
+2026-12-22 14:38:16 [INFO]   Running PAW forced alignment on 604 pages (8 workers)...
+2026-12-22 14:38:23 [INFO]     warshkf: 100/604 pages (26.2s)
+2026-12-22 14:38:28 [INFO]     warshkf: 200/604 pages (31.3s)
+2026-12-22 14:38:33 [INFO]     warshkf: 300/604 pages (36.4s)
+2026-12-22 14:38:39 [INFO]     warshkf: 400/604 pages (41.5s)
+2026-12-22 14:38:43 [INFO]     warshkf: 500/604 pages (46.3s)
+2026-12-22 14:38:48 [INFO]     warshkf: 600/604 pages (51.2s)
+2026-12-22 14:38:48 [INFO]     warshkf: 604/604 pages (51.3s)
+2026-12-22 14:38:49 [INFO]   [QA] warshkf: meds=5612/6236, rubs=0/239, sajdahs=0/15, meanDP=2.856, flagged=435 (51.6s)
+2026-12-22 14:38:49 [INFO]   [QA-IMG] Saved 8 overlay(s) to D:\editions\coordinates\_qa\warshkf
+2026-12-22 14:38:50 [INFO]   [SAVED] D:\editions\coordinates\warshkf + manifest.json updated!
+2026-12-22 14:38:50 [INFO] Batch finished in 53.6s.

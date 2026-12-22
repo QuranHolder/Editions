@@ -23,6 +23,36 @@ def load_ink_masks(
     b = im[:, :, 2].astype(np.int16)
 
     if is_ornamental:
+        if cfg.medallion_mode == 'colored_petals':
+            light = (~alpha) | ((r > 200) & (g > 200) & (b > 200))
+            _, lbl, stats, _ = cv2.connectedComponentsWithStats(light.astype(np.uint8), connectivity=4)
+            center_lbl = lbl[H // 2, W // 2]
+            if center_lbl == 0 and len(stats) > 1:
+                cx_ref, cy_ref = W / 2.0, H / 2.0
+                center_lbl = max(
+                    range(1, len(stats)),
+                    key=lambda idx: stats[idx, cv2.CC_STAT_AREA]
+                    if abs(stats[idx, cv2.CC_STAT_LEFT] + stats[idx, cv2.CC_STAT_WIDTH] / 2.0 - cx_ref) < W * 0.2
+                    and abs(stats[idx, cv2.CC_STAT_TOP] + stats[idx, cv2.CC_STAT_HEIGHT] / 2.0 - cy_ref) < H * 0.2
+                    else 0,
+                )
+            oval_bg = (lbl == center_lbl).astype(np.uint8) if center_lbl > 0 else np.zeros((H, W), dtype=np.uint8)
+            contours, _ = cv2.findContours(oval_bg, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            oval_filled = np.zeros((H, W), dtype=np.uint8)
+            if contours:
+                cv2.drawContours(oval_filled, contours, -1, 1, thickness=cv2.FILLED)
+            oval_inner = cv2.erode(
+                oval_filled,
+                cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)),
+            ) > 0
+            # Guard against outer background leaking into oval_bg
+            if oval_inner.mean() > 0.45 or oval_inner.mean() < 0.08:
+                oval_inner = np.zeros((H, W), dtype=bool)
+                oval_inner[int(H * 0.30):int(H * 0.70), int(W * 0.24):int(W * 0.76)] = True
+            sat_o = np.maximum(np.maximum(r, g), b) - np.minimum(np.minimum(r, g), b)
+            black = oval_inner & alpha & (r < 120) & (g < 120) & (b < 120) & (sat_o <= 22)
+            ring_ink = oval_inner & alpha & (sat_o > 18)
+            return black, ring_ink, W, H
         light = (r > 200) & (g > 210) & (b > 220) & alpha
         _, lbl, stats, _ = cv2.connectedComponentsWithStats(light.astype(np.uint8), connectivity=4)
         center_lbl = lbl[H // 2, W // 2]
@@ -82,6 +112,10 @@ def load_ink_masks(
 
     if cfg.medallion_mode == 'red_petals':
         red = alpha & (r > 125) & ((r - g) > 55) & ((r - b) > 55)
+    elif cfg.medallion_mode == 'colored_petals':
+        max_rgb_all = np.maximum(np.maximum(r, g), b)
+        min_rgb_all = np.minimum(np.minimum(r, g), b)
+        red = alpha & ((max_rgb_all - min_rgb_all) > 18)
     elif cfg.medallion_mode == 'any_ring':
         # Broad medallion mask: captures black, olive-gold (hafs), grey (shmrlyDoc),
         # olive-brown (libya), and pale cyan-grey (warshkf) ayah rings
@@ -192,7 +226,11 @@ def detect_medallions(
 ) -> List[Dict]:
     """Detect Ayah-end ornamental rings (wordsno=999)."""
     if is_ornamental:
+        if cfg.medallion_mode == 'colored_petals':
+            return _detect_medallions_colored_petals(black, red, lines, cfg, is_ornamental=True)
         return _detect_medallions_ornamental(red, lines, orn_med_tmpl)
+    if cfg.medallion_mode == 'colored_petals':
+        return _detect_medallions_colored_petals(black, red, lines, cfg, is_ornamental=False)
     if cfg.medallion_mode == 'red_petals':
         return _detect_medallions_red_petals(black, red, lines, cfg)
     if cfg.medallion_mode == 'any_ring':
@@ -202,6 +240,53 @@ def detect_medallions(
             meds = _detect_medallions_black_ring(closed, lines, cfg)
         return meds
     return _detect_medallions_black_ring(black, lines, cfg)
+
+
+def _detect_medallions_colored_petals(
+    black: np.ndarray,
+    colored: np.ndarray,
+    lines: List[Dict],
+    cfg: EditionConfig,
+    is_ornamental: bool = False,
+) -> List[Dict]:
+    """Detect colored diamond/rosette Ayah markers (e.g., warshkf pink/blue petals) directly."""
+    H, W = black.shape
+    scale = H / 1688.0
+    if is_ornamental:
+        kw = max(15, int(round(29 * (H / 1479.0))) | 1)
+        kh = max(21, int(round(39 * (H / 1479.0))) | 1)
+        s = H / 1479.0
+        min_w, max_w = int(round(22 * s)), int(round(75 * s))
+        min_h, max_h = int(round(34 * s)), int(round(92 * s))
+        min_area = int(round(420 * s * s))
+    else:
+        kw = max(17, int(round(33 * scale)) | 1)
+        kh = max(25, int(round(45 * scale)) | 1)
+        min_w, max_w = int(round(25 * scale)), int(round(95 * scale))
+        min_h, max_h = int(round(45 * scale)), int(round(115 * scale))
+        min_area = int(round(680 * scale * scale))
+
+    kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kw, kh))
+    closed = cv2.morphologyEx(colored.astype(np.uint8), cv2.MORPH_CLOSE, kernel)
+    num, _, stats, cents = cv2.connectedComponentsWithStats(closed, connectivity=8)
+
+    medallions: List[Dict] = []
+    if not lines:
+        return medallions
+    for i in range(1, num):
+        x, y, w, h, area = stats[i]
+        if not (min_w <= w <= max_w and min_h <= h <= max_h and area >= min_area):
+            continue
+        cx, cy = float(cents[i][0]), float(cents[i][1])
+        best_li = min(range(len(lines)), key=lambda li: abs(lines[li]['y_base'] - cy))
+        if abs(lines[best_li]['y_base'] - cy) > 80.0 * scale:
+            continue
+        medallions.append({
+            'x0': int(x), 'y0': int(y), 'x1': int(x + w), 'y1': int(y + h),
+            'cx': cx, 'cy': cy, 'line_idx': best_li,
+            'area': int(w * h), 'hole_area': int(area),
+        })
+    return medallions
 
 
 def _detect_medallions_red_petals(

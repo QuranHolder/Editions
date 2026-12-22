@@ -103,6 +103,32 @@ class EditionConfig:
 
 
 EDITIONS = {
+    'warshkf': EditionConfig(
+        edition_id='warshkf',
+        name='مصحف ورش عن نافع - مجمع الملك فهد',
+        pages_dir=os.path.join(EDITIONS_ROOT, 'warshkf', 'assets', 'edition', 'pages'),
+        pages_from=1,
+        pages_to=604,
+        output_dir=os.path.join(EDITIONS_ROOT, 'words', 'warshkf'),
+        words_db_path=DEFAULT_QERAAT_DB,
+        quran_text_path=DEFAULT_QURAN_TEXT,
+        page_col='page_number1',
+        line_col='lineno2',
+        mshfword_col='mshfword',
+        x_col='x1',
+        y_col='y1',
+        w_col='width1',
+        use_prior_x=False,
+        black_max_rgb=105,
+        include_colored_text=False,
+        crop_box=None,
+        medallion_mode='colored_petals',
+        sajdah_mode='black_arch',
+        rub_mode='black_star',
+        rub_template_page=11,
+        sajdah_template_page=176,
+        ornamental_pages=(1, 2),
+    ),
     'shmrly': EditionConfig(
         edition_id='shmrly',
         name='مصحف الشمرلي',
