@@ -856,5 +856,18 @@
     "isImage": true,
     "approxSizeMb": 58,
     "folder": "miw_idris"
+  },
+  {
+    "id": "warsh_maghribi",
+    "name": "المصحف الشريف بالرسم المغربي الأصيل برواية ورش عن نافع من طريق الأزرق",
+    "englishName": "Authentic Maghribi Warsh Mushaf",
+    "description": "المصحف الشريف بالرسم المغربي الأصيل برواية ورش عن نافع من طريق الأزرق (٦٣٨ صفحة)",
+    "dialect": "madina",
+    "pagesFrom": 1,
+    "pagesTo": 638,
+    "totalPages": 638,
+    "isImage": true,
+    "approxSizeMb": 58,
+    "folder": "warsh_maghribi"
   }
 ]
