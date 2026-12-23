@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T12:38:50Z",
+  "updatedAt": "2026-12-23T21:14:15Z",
   "coordFormat": {
     "words": "compact_tuple [id, s, a, n, x, y_bottom, w, h]",
     "bounds": "page -> [[ayaIdx, s, a, xEnd, yEndTop, xStart, yStartTop]]",
@@ -779,6 +779,329 @@
         "lineXCorr": 0.8051,
         "yShift": 0.0013,
         "verdict": "identical_layout"
+      }
+    },
+    "miw_qaloon": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.7515,
+        "yCorr": 0.6059,
+        "lineXCorr": 0.3523,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_warsh": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.7487,
+        "yCorr": 0.6086,
+        "lineXCorr": 0.3328,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_albazzi": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.7249,
+        "yCorr": 0.6104,
+        "lineXCorr": 0.2725,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_qunbul": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.7158,
+        "yCorr": 0.6125,
+        "lineXCorr": 0.2497,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_aldoori_aa": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.712,
+        "yCorr": 0.6131,
+        "lineXCorr": 0.2471,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_alsoosi": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.752,
+        "yCorr": 0.6161,
+        "lineXCorr": 0.3033,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_hesham": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.7535,
+        "yCorr": 0.62,
+        "lineXCorr": 0.3307,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_ibn_thakwan": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.7471,
+        "yCorr": 0.6174,
+        "lineXCorr": 0.3203,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_shoubah": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.7514,
+        "yCorr": 0.62,
+        "lineXCorr": 0.3183,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_khalaf": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.7428,
+        "yCorr": 0.617,
+        "lineXCorr": 0.2984,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_khallad": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.7546,
+        "yCorr": 0.617,
+        "lineXCorr": 0.317,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_abu_alhareth": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.7602,
+        "yCorr": 0.6133,
+        "lineXCorr": 0.3714,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_aldoori_k": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.7577,
+        "yCorr": 0.6184,
+        "lineXCorr": 0.3277,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_ibn_wardan": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.7598,
+        "yCorr": 0.6202,
+        "lineXCorr": 0.3321,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_ibn_jammaz": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.757,
+        "yCorr": 0.6141,
+        "lineXCorr": 0.3174,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_ruways": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.7695,
+        "yCorr": 0.6219,
+        "lineXCorr": 0.3786,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_rawh": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.7604,
+        "yCorr": 0.6187,
+        "lineXCorr": 0.3414,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_ishaq": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.772,
+        "yCorr": 0.6133,
+        "lineXCorr": 0.3854,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
+      }
+    },
+    "miw_idris": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604,
+      "similarity": {
+        "matchedBase": "warshkf",
+        "sampledPages": 10,
+        "dice": 0.772,
+        "yCorr": 0.6133,
+        "lineXCorr": 0.3854,
+        "yShift": 0.0013,
+        "verdict": "different_layout"
       }
     }
   }
