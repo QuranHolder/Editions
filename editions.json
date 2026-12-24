@@ -869,5 +869,18 @@
     "isImage": true,
     "approxSizeMb": 58,
     "folder": "warsh_maghribi"
+  },
+  {
+    "id": "pakistan",
+    "name": "المصحف الباكستاني (١٥ سطراً)",
+    "englishName": "Pakistani Mushaf (IndoPak 15-Line)",
+    "description": "المصحف الباكستاني بخط النسخ الهندوباكستاني مع علامات الأركاع والمنازل (٤١٧ صفحة)",
+    "dialect": "madina",
+    "pagesFrom": 1,
+    "pagesTo": 417,
+    "totalPages": 417,
+    "isImage": true,
+    "approxSizeMb": 37,
+    "folder": "pakistan"
   }
 ]

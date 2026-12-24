@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T22:48:48Z",
+  "updatedAt": "2026-12-24T12:59:58Z",
   "coordFormat": {
     "words": "compact_tuple [id, s, a, n, x, y_bottom, w, h]",
     "bounds": "page -> [[ayaIdx, s, a, xEnd, yEndTop, xStart, yStartTop]]",
@@ -1111,6 +1111,14 @@
       "pagesTo": 638,
       "totalPages": 638,
       "reason": "non_standard_page_count_638"
+    },
+    "pakistan": {
+      "dialect": "custom",
+      "mode": "unsupported_layout",
+      "pagesFrom": 1,
+      "pagesTo": 417,
+      "totalPages": 417,
+      "reason": "non_standard_page_count_417"
     }
   }
 }
