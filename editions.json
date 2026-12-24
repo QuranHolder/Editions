@@ -87,7 +87,7 @@
     "pagesTo": 604,
     "totalPages": 604,
     "isImage": true,
-    "approxSizeMb": 51,
+    "approxSizeMb": 90,
     "folder": "warshkf"
   },
   {
@@ -360,7 +360,7 @@
     "pagesTo": 523,
     "totalPages": 522,
     "isImage": true,
-    "approxSizeMb": 54,
+    "approxSizeMb": 64,
     "folder": "shmrly_nahas_shoba"
   },
   {
@@ -435,8 +435,8 @@
     "description": "رواية  حفص عن عاصم الكوفي بتخطيط مصحف الشمرلي (٥٢٢ صفحة) - إعداد محمد شلبي",
     "dialect": "shmrly",
     "pagesFrom": 2,
-    "pagesTo": 522,
-    "totalPages": 521,
+    "pagesTo": 523,
+    "totalPages": 522,
     "isImage": true,
     "approxSizeMb": 35,
     "folder": "shmrlyDoc"
@@ -472,7 +472,7 @@
     "name": "المعلم برواية ورش من طريق الأصبهاني",
     "englishName": "Warsh Asbahani Tajwid",
     "description": "مصحف برواية ورش من طريق الأصبهاني",
-    "dialect": "madina",
+    "dialect": "oldmadina",
     "pagesFrom": 1,
     "pagesTo": 604,
     "totalPages": 604,
@@ -529,7 +529,7 @@
     "pagesTo": 604,
     "totalPages": 604,
     "isImage": true,
-    "approxSizeMb": 501,
+    "approxSizeMb": 52,
     "folder": "warshshj"
   },
   {

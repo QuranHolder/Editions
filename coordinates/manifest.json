@@ -253,7 +253,7 @@
       "reason": "non_standard_page_count_826"
     },
     "mtajwid": {
-      "dialect": "madina",
+      "dialect": "oldmadina",
       "mode": "inherits",
       "inheritsFrom": "tjwid",
       "source": "similarity_check",
