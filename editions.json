@@ -882,5 +882,18 @@
     "isImage": true,
     "approxSizeMb": 37,
     "folder": "pakistan"
+  },
+  {
+    "id": "shobakf",
+    "name": "مصحف مجمع الملك فهد برواية شعبة عن عاصم",
+    "englishName": "Shu'bah 'an Asim Mushaf KF Complex",
+    "description": "رواية شعبة بن عياش عن عاصم الكوفي - طبعة مجمع الملك فهد ١٤٤١هـ (٦٠٤ صفحة)",
+    "dialect": "madina",
+    "pagesFrom": 1,
+    "pagesTo": 604,
+    "totalPages": 604,
+    "isImage": true,
+    "approxSizeMb": 57,
+    "folder": "shobakf"
   }
 ]

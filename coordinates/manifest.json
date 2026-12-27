@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T12:59:58Z",
+  "updatedAt": "2026-12-27T14:35:00Z",
   "coordFormat": {
     "words": "compact_tuple [id, s, a, n, x, y_bottom, w, h]",
     "bounds": "page -> [[ayaIdx, s, a, xEnd, yEndTop, xStart, yStartTop]]",
@@ -632,6 +632,14 @@
         "yShift": 0.0007,
         "verdict": "identical_layout"
       }
+    },
+    "shobakf": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604
     },
     "susi": {
       "dialect": "madina",
