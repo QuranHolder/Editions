@@ -462,6 +462,20 @@
     "folder": "shmrly_shoba"
   },
   {
+    "id": "shmrly_susi",
+    "name": "مصحف السوسي عن أبي عمرو (تخطيط الشمرلي)",
+    "englishName": "Shamarly Al-Susi Mushaf",
+    "description": "مصحف موافق للشمرلي برواية السوسي عن أبي عمرو البصري (٥٢١ صفحة)",
+    "dialect": "shmrly",
+    "riwaya": "abu_amr",
+    "pagesFrom": 2,
+    "pagesTo": 522,
+    "totalPages": 521,
+    "isImage": true,
+    "approxSizeMb": 76,
+    "folder": "shmrly_susi"
+  },
+  {
     "id": "shmrlyDoc",
     "name": "مصحف الشمرلي خط حاسوب",
     "englishName": "Shamarly  Mushaf",
