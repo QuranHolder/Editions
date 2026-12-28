@@ -964,5 +964,19 @@
     "isImage": true,
     "approxSizeMb": 58,
     "folder": "miw_idris"
+  },
+  {
+    "id": "dorikf",
+    "name": "مصحف مجمع الملك فهد برواية الدوري عن أبي عمرو",
+    "englishName": "Ad-Douri 'an Abi Amr Mushaf KF Complex",
+    "description": "رواية الدوري عن أبي عمرو البصري - طبعة مجمع الملك فهد ١٤٤١هـ (٦٠٤ صفحة)",
+    "dialect": "madina",
+    "riwaya": "abu_amr",
+    "pagesFrom": 1,
+    "pagesTo": 604,
+    "totalPages": 604,
+    "isImage": true,
+    "approxSizeMb": 57,
+    "folder": "dorikf"
   }
 ]

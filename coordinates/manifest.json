@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-27T14:35:00Z",
+  "updatedAt": "2026-12-28T13:35:00Z",
   "coordFormat": {
     "words": "compact_tuple [id, s, a, n, x, y_bottom, w, h]",
     "bounds": "page -> [[ayaIdx, s, a, xEnd, yEndTop, xStart, yStartTop]]",
@@ -69,6 +69,14 @@
         "yShift": 0,
         "verdict": "identical_layout"
       }
+    },
+    "dorikf": {
+      "dialect": "madina",
+      "mode": "inherits",
+      "inheritsFrom": "madina",
+      "source": "manual_registration",
+      "pagesFrom": 1,
+      "pagesTo": 604
     },
     "douri": {
       "dialect": "madina",
