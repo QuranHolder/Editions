@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-28T15:12:00Z",
+  "updatedAt": "2026-12-28T16:45:00Z",
   "coordFormat": {
     "words": "compact_tuple [id, s, a, n, x, y_bottom, w, h]",
     "bounds": "page -> [[ayaIdx, s, a, xEnd, yEndTop, xStart, yStartTop]]",
@@ -551,6 +551,14 @@
         "yShift": 0.0013,
         "verdict": "identical_layout"
       }
+    },
+    "shmrly_dori": {
+      "dialect": "shmrly",
+      "mode": "inherits",
+      "inheritsFrom": "shmrlyut",
+      "source": "similarity_check",
+      "pagesFrom": 2,
+      "pagesTo": 522
     },
     "shmrly_susi": {
       "dialect": "shmrly",
