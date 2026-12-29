@@ -1006,5 +1006,47 @@
     "isImage": true,
     "approxSizeMb": 57,
     "folder": "dorikf"
+  },
+  {
+    "id": "tahajud",
+    "name": "مصحف التهجد (٣٠ سطراً)",
+    "englishName": "Tahajud Night-Prayer Mushaf (244 Pages)",
+    "description": "مصحف التهجد والقيام برواية حفص عن عاصم وبخط واضح من ٣٠ سطراً (٢٤٤ صفحة)",
+    "dialect": "madina",
+    "riwaya": "hafs",
+    "pagesFrom": 1,
+    "pagesTo": 244,
+    "totalPages": 244,
+    "isImage": true,
+    "approxSizeMb": 63,
+    "folder": "tahajud"
+  },
+  {
+    "id": "tahajud2",
+    "name": "مصحف التهجد المجمع (٣٠٦ صفحات)",
+    "englishName": "Compact Tahajud Mushaf (306 Pages)",
+    "description": "مصحف التهجد والقيام بصفحات مدمجة وخط واضح برواية حفص عن عاصم (٣٠٦ صفحات)",
+    "dialect": "madina",
+    "riwaya": "hafs",
+    "pagesFrom": 1,
+    "pagesTo": 306,
+    "totalPages": 306,
+    "isImage": true,
+    "approxSizeMb": 64,
+    "folder": "tahajud2"
+  },
+  {
+    "id": "tahajud_color",
+    "name": "مصحف التهجد بالتفصيل الموضوعي الملون",
+    "englishName": "Thematic Color-Coded Tahajud Mushaf (152 Pages)",
+    "description": "مصحف التهجد المربع بالتفصيل الموضوعي الملون للآيات برواية حفص عن عاصم (١٥٢ صفحة)",
+    "dialect": "madina",
+    "riwaya": "hafs",
+    "pagesFrom": 1,
+    "pagesTo": 152,
+    "totalPages": 152,
+    "isImage": true,
+    "approxSizeMb": 122,
+    "folder": "tahajud_color"
   }
 ]

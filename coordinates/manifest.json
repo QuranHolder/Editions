@@ -1151,6 +1151,30 @@
       "pagesTo": 417,
       "totalPages": 417,
       "reason": "non_standard_page_count_417"
+    },
+    "tahajud": {
+      "dialect": "custom",
+      "mode": "unsupported_layout",
+      "pagesFrom": 1,
+      "pagesTo": 244,
+      "totalPages": 244,
+      "reason": "non_standard_page_count_244"
+    },
+    "tahajud2": {
+      "dialect": "custom",
+      "mode": "unsupported_layout",
+      "pagesFrom": 1,
+      "pagesTo": 306,
+      "totalPages": 306,
+      "reason": "non_standard_page_count_306"
+    },
+    "tahajud_color": {
+      "dialect": "custom",
+      "mode": "unsupported_layout",
+      "pagesFrom": 1,
+      "pagesTo": 152,
+      "totalPages": 152,
+      "reason": "non_standard_page_count_152"
     }
   }
 }
