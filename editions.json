@@ -55,6 +55,21 @@
     "approxSizeMb": 49,
     "folder": "madinaold1"
   },
+  ,
+  {
+    "id": "oldMadina1",
+    "name": "مصحف المدينة القديم - ملون",
+    "englishName": "Old Madina Mushaf",
+    "description": "إصدار مصحف المدينة الكلاسيكي الأول (خط عثمان طه)",
+    "dialect": "oldmadina",
+    "riwaya": "hafs",
+    "pagesFrom": 1,
+    "pagesTo": 604,
+    "totalPages": 604,
+    "isImage": true,
+    "approxSizeMb": 49,
+    "folder": "oldMadina"
+  },
   {
     "id": "shmrlyT",
     "name": "مصحف الشمرلي بالتجويد",
