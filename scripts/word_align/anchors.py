@@ -53,23 +53,36 @@ def load_ink_masks(
             black = oval_inner & alpha & (r < 120) & (g < 120) & (b < 120) & (sat_o <= 22)
             ring_ink = oval_inner & alpha & (sat_o > 18)
             return black, ring_ink, W, H
-        light = (r > 200) & (g > 210) & (b > 220) & alpha
-        _, lbl, stats, _ = cv2.connectedComponentsWithStats(light.astype(np.uint8), connectivity=4)
-        center_lbl = lbl[H // 2, W // 2]
-        if center_lbl == 0 and len(stats) > 1:
-            # Center pixel landed on ink; pick largest bright region near center
-            center_lbl = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
-        oval_bg = (lbl == center_lbl).astype(np.uint8) if center_lbl > 0 else np.zeros((H, W), dtype=np.uint8)
-        contours, _ = cv2.findContours(oval_bg, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        oval_filled = np.zeros((H, W), dtype=np.uint8)
-        if contours:
-            cv2.drawContours(oval_filled, contours, -1, 1, thickness=cv2.FILLED)
-        oval_inner = cv2.erode(
-            oval_filled,
-            cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21)),
-        ) > 0
-        black = oval_inner & (r < 115) & (g < 115) & (b < 120)
-        ring_ink = oval_inner & (r < 180) & (g < 180) & (b < 190)
+        def _extract_orn_inner(mask: np.ndarray) -> np.ndarray:
+            _, l_cc, st_cc, _ = cv2.connectedComponentsWithStats(mask.astype(np.uint8), connectivity=4)
+            c_lbl = int(l_cc[H // 2, W // 2])
+            if c_lbl == 0 and len(st_cc) > 1:
+                cx_r, cy_r = W / 2.0, H / 2.0
+                c_lbl = max(
+                    range(1, len(st_cc)),
+                    key=lambda idx: st_cc[idx, cv2.CC_STAT_AREA]
+                    if abs(st_cc[idx, cv2.CC_STAT_LEFT] + st_cc[idx, cv2.CC_STAT_WIDTH] / 2.0 - cx_r) < W * 0.2
+                    and abs(st_cc[idx, cv2.CC_STAT_TOP] + st_cc[idx, cv2.CC_STAT_HEIGHT] / 2.0 - cy_r) < H * 0.2
+                    else 0,
+                )
+            ov_bg = (l_cc == c_lbl).astype(np.uint8) if c_lbl > 0 else np.zeros((H, W), dtype=np.uint8)
+            cnts, _ = cv2.findContours(ov_bg, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+            ov_fld = np.zeros((H, W), dtype=np.uint8)
+            if cnts:
+                cv2.drawContours(ov_fld, cnts, -1, 1, thickness=cv2.FILLED)
+            return cv2.erode(
+                ov_fld,
+                cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21)),
+            ) > 0
+
+        oval_inner = _extract_orn_inner((r > 200) & (g > 210) & (b > 220) & alpha)
+        if oval_inner.mean() < 0.08 or (oval_inner & alpha & (r < 115) & (g < 115) & (b < 120)).sum() < 500:
+            # Handle opening pages whose inner panel background was keyed transparent (~alpha)
+            cand = _extract_orn_inner((~alpha) | ((r > 200) & (g > 210) & (b > 220)))
+            if 0.08 <= cand.mean() <= 0.45:
+                oval_inner = cand
+        black = oval_inner & alpha & (r < 115) & (g < 115) & (b < 120)
+        ring_ink = oval_inner & alpha & (r < 195) & (g < 195) & (b < 200)
         # Only use oval-cropped result if it actually captured an ornamental oval with text;
         # otherwise fall through to standard ink extraction (handles transparent/white opening pages).
         if oval_inner.mean() >= 0.08 and black.sum() >= 500:

@@ -1062,5 +1062,19 @@
     "isImage": true,
     "approxSizeMb": 122,
     "folder": "tahajud_color"
+  },
+  {
+    "id": "hafskw",
+    "name": "مصحف دولة الكويت (حفص)",
+    "englishName": "Kuwait State Mushaf (Hafs)",
+    "description": "مصحف دولة الكويت برواية حفص عن عاصم بخط عثمان طه (٦٠٤ صفحة)",
+    "dialect": "madina",
+    "riwaya": "hafs",
+    "pagesFrom": 1,
+    "pagesTo": 604,
+    "totalPages": 604,
+    "isImage": true,
+    "approxSizeMb": 109,
+    "folder": "hafskw"
   }
 ]

@@ -1,0 +1,192 @@
+{
+  "edition": "hafskw",
+  "name": "hafskw",
+  "dialect": "madina",
+  "source": "auto_aligned",
+  "pagesFrom": 1,
+  "pagesTo": 604,
+  "hasWords": true,
+  "hasBounds": true,
+  "totalWordTokens": 83926,
+  "calibration": {
+    "includeColoredText": false,
+    "cropBox": null,
+    "lineYCenters": [
+      0.0517,
+      0.1155,
+      0.1804,
+      0.2447,
+      0.3093,
+      0.3747,
+      0.4396,
+      0.5058,
+      0.5699,
+      0.6355,
+      0.7015,
+      0.7658,
+      0.8318,
+      0.8966,
+      0.9618
+    ]
+  },
+  "qaSummary": {
+    "medallions": "5939/6236",
+    "rubs": "0/239",
+    "sajdahs": "0/15",
+    "meanDpCost": 0.49,
+    "flaggedPagesCount": 262
+  },
+  "flaggedPagesSample": [
+    {
+      "page": 1,
+      "meds": "0/7",
+      "dp": 4.112
+    },
+    {
+      "page": 2,
+      "meds": "0/5",
+      "dp": 9.919
+    },
+    {
+      "page": 5,
+      "meds": "4/5",
+      "dp": -0.181
+    },
+    {
+      "page": 7,
+      "meds": "10/11",
+      "dp": 0.37
+    },
+    {
+      "page": 11,
+      "meds": "6/7",
+      "dp": 0.279
+    },
+    {
+      "page": 14,
+      "meds": "4/5",
+      "dp": 0.495
+    },
+    {
+      "page": 16,
+      "meds": "3/4",
+      "dp": 0.528
+    },
+    {
+      "page": 21,
+      "meds": "6/7",
+      "dp": 0.651
+    },
+    {
+      "page": 24,
+      "meds": "9/10",
+      "dp": -0.027
+    },
+    {
+      "page": 26,
+      "meds": "6/7",
+      "dp": 0.498
+    },
+    {
+      "page": 29,
+      "meds": "3/4",
+      "dp": -0.075
+    },
+    {
+      "page": 31,
+      "meds": "5/6",
+      "dp": -0.078
+    },
+    {
+      "page": 34,
+      "meds": "3/4",
+      "dp": 0.21
+    },
+    {
+      "page": 37,
+      "meds": "2/3",
+      "dp": 0.207
+    },
+    {
+      "page": 39,
+      "meds": "7/8",
+      "dp": 0.61
+    },
+    {
+      "page": 41,
+      "meds": "3/4",
+      "dp": 0.221
+    },
+    {
+      "page": 44,
+      "meds": "4/5",
+      "dp": 0.161
+    },
+    {
+      "page": 46,
+      "meds": "4/5",
+      "dp": 0.832
+    },
+    {
+      "page": 48,
+      "meds": "0/1",
+      "dp": 0.481
+    },
+    {
+      "page": 51,
+      "meds": "5/6",
+      "dp": 1.187
+    },
+    {
+      "page": 54,
+      "meds": "7/8",
+      "dp": 0.774
+    },
+    {
+      "page": 55,
+      "meds": "8/8",
+      "dp": 2.547
+    },
+    {
+      "page": 56,
+      "meds": "6/7",
+      "dp": 0.52
+    },
+    {
+      "page": 59,
+      "meds": "6/7",
+      "dp": 1.088
+    },
+    {
+      "page": 62,
+      "meds": "8/9",
+      "dp": 0.38
+    },
+    {
+      "page": 64,
+      "meds": "6/7",
+      "dp": 0.295
+    },
+    {
+      "page": 66,
+      "meds": "10/11",
+      "dp": 0.147
+    },
+    {
+      "page": 69,
+      "meds": "4/5",
+      "dp": 1.003
+    },
+    {
+      "page": 72,
+      "meds": "7/8",
+      "dp": 0.051
+    },
+    {
+      "page": 74,
+      "meds": "5/6",
+      "dp": 0.183
+    }
+  ],
+  "alignedAt": "2026-12-30T21:57:44Z"
+}

@@ -678,3 +678,44 @@ ValueError: min() iterable argument is empty
 2026-12-22 14:38:49 [INFO]   [QA-IMG] Saved 8 overlay(s) to D:\editions\coordinates\_qa\warshkf
 2026-12-22 14:38:50 [INFO]   [SAVED] D:\editions\coordinates\warshkf + manifest.json updated!
 2026-12-22 14:38:50 [INFO] Batch finished in 53.6s.
+2026-12-30 23:49:51 [INFO] Discovered 77 editions in D:\editions
+2026-12-30 23:49:51 [INFO] --- Aligning dedicated edition: hafskw (hafskw) ---
+2026-12-30 23:49:52 [INFO]   [CALIBRATED] hafskw: 1200x1896, family=madina, colored=False, crop_box=None, 15-line-grid=True (14/15 samples)
+2026-12-30 23:49:53 [INFO]   Running PAW forced alignment on 8 pages (8 workers)...
+2026-12-30 23:49:54 [INFO]     hafskw: 8/8 pages (3.8s)
+2026-12-30 23:49:54 [INFO]   [QA] hafskw: meds=63/75, rubs=0/0, sajdahs=0/0, meanDP=2.636, flagged=2 (3.9s)
+2026-12-30 23:49:55 [INFO]   [QA-IMG] Saved 4 overlay(s) to D:\editions\coordinates\_qa\hafskw
+2026-12-30 23:49:55 [INFO]   [DRY-RUN/PARTIAL] Skipping manifest & full export write for hafskw.
+2026-12-30 23:49:55 [INFO] Batch finished in 5.5s.
+2026-12-30 23:55:50 [INFO] Discovered 77 editions in D:\editions
+2026-12-30 23:55:50 [INFO] --- Aligning dedicated edition: hafskw (hafskw) ---
+2026-12-30 23:55:51 [INFO]   [CALIBRATED] hafskw: 1200x1896, family=madina, colored=False, crop_box=None, 15-line-grid=True (14/15 samples)
+2026-12-30 23:55:52 [INFO]   Running PAW forced alignment on 8 pages (8 workers)...
+2026-12-30 23:55:54 [INFO]     hafskw: 8/8 pages (3.8s)
+2026-12-30 23:55:54 [INFO]   [QA] hafskw: meds=63/75, rubs=0/0, sajdahs=0/0, meanDP=2.038, flagged=2 (3.9s)
+2026-12-30 23:55:54 [INFO]   [QA-IMG] Saved 5 overlay(s) to D:\editions\coordinates\_qa\hafskw
+2026-12-30 23:55:54 [INFO]   [DRY-RUN/PARTIAL] Skipping manifest & full export write for hafskw.
+2026-12-30 23:55:54 [INFO] Batch finished in 4.4s.
+2026-12-30 23:56:05 [INFO] Discovered 77 editions in D:\editions
+2026-12-30 23:56:05 [INFO] --- Aligning dedicated edition: hafskw (hafskw) ---
+2026-12-30 23:56:07 [INFO]   [CALIBRATED] hafskw: 1200x1896, family=madina, colored=False, crop_box=None, 15-line-grid=True (14/15 samples)
+2026-12-30 23:56:07 [INFO]   Running PAW forced alignment on 2 pages (2 workers)...
+2026-12-30 23:56:08 [INFO]   [QA] hafskw: meds=0/12, rubs=0/0, sajdahs=0/0, meanDP=7.016, flagged=2 (2.4s)
+2026-12-30 23:56:08 [INFO]   [QA-IMG] Saved 1 overlay(s) to D:\editions\coordinates\_qa\hafskw
+2026-12-30 23:56:08 [INFO]   [DRY-RUN/PARTIAL] Skipping manifest & full export write for hafskw.
+2026-12-30 23:56:08 [INFO] Batch finished in 2.8s.
+2026-12-30 23:56:46 [INFO] Discovered 77 editions in D:\editions
+2026-12-30 23:56:46 [INFO] --- Aligning dedicated edition: hafskw (hafskw) ---
+2026-12-30 23:56:47 [INFO]   [CALIBRATED] hafskw: 1200x1896, family=madina, colored=False, crop_box=None, 15-line-grid=True (14/15 samples)
+2026-12-30 23:57:07 [INFO]   Running PAW forced alignment on 604 pages (8 workers)...
+2026-12-30 23:57:15 [INFO]     hafskw: 100/604 pages (29.0s)
+2026-12-30 23:57:20 [INFO]     hafskw: 200/604 pages (34.4s)
+2026-12-30 23:57:25 [INFO]     hafskw: 300/604 pages (39.3s)
+2026-12-30 23:57:31 [INFO]     hafskw: 400/604 pages (45.0s)
+2026-12-30 23:57:36 [INFO]     hafskw: 500/604 pages (50.4s)
+2026-12-30 23:57:42 [INFO]     hafskw: 600/604 pages (55.7s)
+2026-12-30 23:57:42 [INFO]     hafskw: 604/604 pages (55.8s)
+2026-12-30 23:57:42 [INFO]   [QA] hafskw: meds=5939/6236, rubs=0/239, sajdahs=0/15, meanDP=0.49, flagged=262 (56.1s)
+2026-12-30 23:57:43 [INFO]   [QA-IMG] Saved 6 overlay(s) to D:\editions\coordinates\_qa\hafskw
+2026-12-30 23:57:44 [INFO]   [SAVED] D:\editions\coordinates\hafskw + manifest.json updated!
+2026-12-30 23:57:44 [INFO] Batch finished in 58.7s.
