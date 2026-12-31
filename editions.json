@@ -1090,5 +1090,19 @@
     "isImage": true,
     "approxSizeMb": 98,
     "folder": "shmrly_new"
+  },
+  {
+    "id": "tahajud_warsh",
+    "name": "مصحف التهجد برواية ورش عن نافع",
+    "englishName": "Warsh Tahajud Mushaf (245 Pages)",
+    "description": "مصحف التهجد والقيام برواية ورش عن نافع من طريق الأزرق مع فهرس الأرباع والسور (٢٤٥ صفحة)",
+    "dialect": "madina",
+    "riwaya": "warsh",
+    "pagesFrom": 1,
+    "pagesTo": 245,
+    "totalPages": 245,
+    "isImage": true,
+    "approxSizeMb": 32,
+    "folder": "tahajud_warsh"
   }
 ]
