@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T21:57:44Z",
+  "updatedAt": "2026-12-31T12:39:50Z",
   "coordFormat": {
     "words": "compact_tuple [id, s, a, n, x, y_bottom, w, h]",
     "bounds": "page -> [[ayaIdx, s, a, xEnd, yEndTop, xStart, yStartTop]]",
@@ -874,6 +874,25 @@
         "lineXCorr": 0.9831,
         "yShift": 0,
         "verdict": "identical_layout"
+      }
+    },
+    "shmrly_new": {
+      "dialect": "shmrly",
+      "mode": "dedicated",
+      "source": "auto_aligned",
+      "pagesFrom": 2,
+      "pagesTo": 522,
+      "hasWords": true,
+      "hasBounds": true,
+      "hasGeometry": true,
+      "path": "shmrly_new",
+      "similarity": null,
+      "qa": {
+        "medallions": "6236/6236",
+        "rubs": "237/239",
+        "sajdahs": "15/15",
+        "meanDpCost": 0.576,
+        "flaggedPagesCount": 0
       }
     },
     "shmrly_qalon": {

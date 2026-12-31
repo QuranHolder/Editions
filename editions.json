@@ -1076,5 +1076,19 @@
     "isImage": true,
     "approxSizeMb": 109,
     "folder": "hafskw"
+  },
+  {
+    "id": "shmrly_new",
+    "name": "مصحف الشمرلي (الإصدار الثامن)",
+    "englishName": "Shamarly Mushaf (8th Digital Edition)",
+    "description": "الإصدار الثامن الرقمي لمصحف الشمرلي بخط دقيق وزخارف الطبعة الأصلية (٥٢١ صفحة)",
+    "dialect": "shmrly",
+    "riwaya": "hafs",
+    "pagesFrom": 2,
+    "pagesTo": 522,
+    "totalPages": 521,
+    "isImage": true,
+    "approxSizeMb": 98,
+    "folder": "shmrly_new"
   }
 ]

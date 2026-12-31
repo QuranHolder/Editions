@@ -658,6 +658,16 @@ def build_marker_templates(cfg: EditionConfig, conn) -> Dict[str, Optional[np.nd
                                     best_d = d
                                     best = (lbl[y:y + h, x:x + w] == i).astype(np.uint8) * 255
                     templates['sajdah'] = best
+                if templates['sajdah'] is None:
+                    # Fallback for editions whose Sajdah emblem is vivid red (e.g. shmrly_new)
+                    im_s = np.array(Image.open(img_path).convert('RGBA'))
+                    cr_m = (im_s[:, :, 3] >= 128) & (im_s[:, :, 0].astype(np.int16) > 125) & ((im_s[:, :, 0].astype(np.int16) - im_s[:, :, 2].astype(np.int16)) > 55) & (im_s[:, :, 1].astype(np.int16) < 130)
+                    n_c, lbl_c, st_c, _ = cv2.connectedComponentsWithStats(cr_m.astype(np.uint8), connectivity=8)
+                    for i in range(1, n_c):
+                        cx_i, cy_i, cw_i, ch_i, ca_i = st_c[i]
+                        if 25 <= cw_i <= 75 and 45 <= ch_i <= 105 and ca_i >= 500:
+                            templates['sajdah'] = (lbl_c[cy_i:cy_i + ch_i, cx_i:cx_i + cw_i] == i).astype(np.uint8) * 255
+                            break
             else:
                 num, lbl, stats, _ = cv2.connectedComponentsWithStats(red.astype(np.uint8), connectivity=8)
                 for i in range(1, num):
@@ -784,6 +794,12 @@ def detect_sajdahs(
                 continue
             res = cv2.matchTemplate(b_u8[y0:y1, :], sajdah_tmpl, cv2.TM_CCOEFF_NORMED)
             _, max_val, _, max_loc = cv2.minMaxLoc(res)
+            if max_val < 0.65:
+                r_u8 = red.astype(np.uint8) * 255
+                res_r = cv2.matchTemplate(r_u8[y0:y1, :], sajdah_tmpl, cv2.TM_CCOEFF_NORMED)
+                _, mv_r, _, ml_r = cv2.minMaxLoc(res_r)
+                if mv_r >= 0.65 and mv_r > max_val:
+                    max_val, max_loc = mv_r, ml_r
             if max_val >= 0.65:
                 rx0, ry0 = int(max_loc[0]), int(y0 + max_loc[1])
                 rx1, ry1 = rx0 + tw, ry0 + th

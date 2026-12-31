@@ -1,0 +1,41 @@
+{
+  "edition": "shmrly_new",
+  "name": "shmrly_new",
+  "dialect": "shmrly",
+  "source": "auto_aligned",
+  "pagesFrom": 2,
+  "pagesTo": 522,
+  "hasWords": true,
+  "hasBounds": true,
+  "totalWordTokens": 83926,
+  "calibration": {
+    "includeColoredText": false,
+    "cropBox": null,
+    "lineYCenters": [
+      0.0676,
+      0.1329,
+      0.1976,
+      0.2613,
+      0.3241,
+      0.3883,
+      0.452,
+      0.5151,
+      0.5793,
+      0.6441,
+      0.7076,
+      0.7711,
+      0.8358,
+      0.8981,
+      0.9646
+    ]
+  },
+  "qaSummary": {
+    "medallions": "6236/6236",
+    "rubs": "237/239",
+    "sajdahs": "15/15",
+    "meanDpCost": 0.576,
+    "flaggedPagesCount": 0
+  },
+  "flaggedPagesSample": [],
+  "alignedAt": "2026-12-31T12:39:50Z"
+}

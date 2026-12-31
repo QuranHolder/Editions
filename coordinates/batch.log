@@ -719,3 +719,35 @@ ValueError: min() iterable argument is empty
 2026-12-30 23:57:43 [INFO]   [QA-IMG] Saved 6 overlay(s) to D:\editions\coordinates\_qa\hafskw
 2026-12-30 23:57:44 [INFO]   [SAVED] D:\editions\coordinates\hafskw + manifest.json updated!
 2026-12-30 23:57:44 [INFO] Batch finished in 58.7s.
+2026-12-31 14:34:41 [INFO] Discovered 78 editions in D:\editions
+2026-12-31 14:34:41 [INFO] --- Aligning dedicated edition: shmrly_new (shmrly_new) ---
+2026-12-31 14:34:43 [INFO]   [CALIBRATED] shmrly_new: 1409x2189, family=shmrly, colored=False, crop_box=None, 15-line-grid=True (10/15 samples)
+2026-12-31 14:34:43 [INFO]   Running PAW forced alignment on 7 pages (7 workers)...
+2026-12-31 14:34:45 [INFO]     shmrly_new: 7/7 pages (3.6s)
+2026-12-31 14:34:45 [INFO]   [QA] shmrly_new: meds=54/54, rubs=3/3, sajdahs=0/1, meanDP=0.682, flagged=0 (3.7s)
+2026-12-31 14:34:45 [INFO]   [QA-IMG] Saved 4 overlay(s) to D:\editions\coordinates\_qa\shmrly_new
+2026-12-31 14:34:45 [INFO]   [DRY-RUN/PARTIAL] Skipping manifest & full export write for shmrly_new.
+2026-12-31 14:34:45 [INFO] Batch finished in 4.5s.
+2026-12-31 14:37:44 [INFO] Discovered 78 editions in D:\editions
+2026-12-31 14:37:44 [INFO] --- Aligning dedicated edition: shmrly_new (shmrly_new) ---
+2026-12-31 14:37:46 [INFO]   [CALIBRATED] shmrly_new: 1409x2189, family=shmrly, colored=False, crop_box=None, 15-line-grid=True (10/15 samples)
+2026-12-31 14:37:47 [INFO]   Running PAW forced alignment on 7 pages (7 workers)...
+2026-12-31 14:37:48 [INFO]     shmrly_new: 7/7 pages (3.7s)
+2026-12-31 14:37:48 [INFO]   [QA] shmrly_new: meds=54/54, rubs=3/3, sajdahs=1/1, meanDP=0.681, flagged=0 (3.8s)
+2026-12-31 14:37:48 [INFO]   [QA-IMG] Saved 4 overlay(s) to D:\editions\coordinates\_qa\shmrly_new
+2026-12-31 14:37:48 [INFO]   [DRY-RUN/PARTIAL] Skipping manifest & full export write for shmrly_new.
+2026-12-31 14:37:48 [INFO] Batch finished in 4.3s.
+2026-12-31 14:38:55 [INFO] Discovered 78 editions in D:\editions
+2026-12-31 14:38:55 [INFO] --- Aligning dedicated edition: shmrly_new (shmrly_new) ---
+2026-12-31 14:38:56 [INFO]   [CALIBRATED] shmrly_new: 1409x2189, family=shmrly, colored=False, crop_box=None, 15-line-grid=True (10/15 samples)
+2026-12-31 14:39:17 [INFO]   Running PAW forced alignment on 521 pages (8 workers)...
+2026-12-31 14:39:25 [INFO]     shmrly_new: 100/521 pages (30.6s)
+2026-12-31 14:39:31 [INFO]     shmrly_new: 200/521 pages (36.0s)
+2026-12-31 14:39:36 [INFO]     shmrly_new: 300/521 pages (41.3s)
+2026-12-31 14:39:41 [INFO]     shmrly_new: 400/521 pages (46.7s)
+2026-12-31 14:39:46 [INFO]     shmrly_new: 500/521 pages (51.8s)
+2026-12-31 14:39:47 [INFO]     shmrly_new: 521/521 pages (52.5s)
+2026-12-31 14:39:48 [INFO]   [QA] shmrly_new: meds=6236/6236, rubs=237/239, sajdahs=15/15, meanDP=0.576, flagged=0 (52.9s)
+2026-12-31 14:39:48 [INFO]   [QA-IMG] Saved 6 overlay(s) to D:\editions\coordinates\_qa\shmrly_new
+2026-12-31 14:39:50 [INFO]   [SAVED] D:\editions\coordinates\shmrly_new + manifest.json updated!
+2026-12-31 14:39:50 [INFO] Batch finished in 55.9s.
