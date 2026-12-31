@@ -75,17 +75,23 @@ def load_ink_masks(
                 cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21)),
             ) > 0
 
-        oval_inner = _extract_orn_inner((r > 200) & (g > 210) & (b > 220) & alpha)
-        if oval_inner.mean() < 0.08 or (oval_inner & alpha & (r < 115) & (g < 115) & (b < 120)).sum() < 500:
-            # Handle opening pages whose inner panel background was keyed transparent (~alpha)
-            cand = _extract_orn_inner((~alpha) | ((r > 200) & (g > 210) & (b > 220)))
-            if 0.08 <= cand.mean() <= 0.45:
+        center_transp = (~alpha[max(0, H // 2 - 40):min(H, H // 2 + 40), max(0, W // 2 - 40):min(W, W // 2 + 40)]).mean() > 0.25
+        opaque_mask = (r > 200) & (g > 210) & (b > 220) & alpha
+        transp_mask = (~alpha) | ((r > 200) & (g > 210) & (b > 220))
+
+        oval_inner = np.zeros((H, W), dtype=bool)
+        masks_order = (transp_mask, opaque_mask) if center_transp else (opaque_mask, transp_mask)
+        for m_cand in masks_order:
+            cand = _extract_orn_inner(m_cand)
+            blk_cand = cand & alpha & (r < 115) & (g < 115) & (b < 120)
+            if 0.08 <= cand.mean() <= 0.45 and blk_cand.sum() >= 500:
                 oval_inner = cand
+                break
         black = oval_inner & alpha & (r < 115) & (g < 115) & (b < 120)
         ring_ink = oval_inner & alpha & (r < 195) & (g < 195) & (b < 200)
         # Only use oval-cropped result if it actually captured an ornamental oval with text;
         # otherwise fall through to standard ink extraction (handles transparent/white opening pages).
-        if oval_inner.mean() >= 0.08 and black.sum() >= 500:
+        if 0.08 <= oval_inner.mean() <= 0.45 and black.sum() >= 500:
             return black, ring_ink, W, H
 
     t = cfg.black_max_rgb

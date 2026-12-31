@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T13:06:42Z",
+  "updatedAt": "2026-12-31T13:58:18Z",
   "coordFormat": {
     "words": "compact_tuple [id, s, a, n, x, y_bottom, w, h]",
     "bounds": "page -> [[ayaIdx, s, a, xEnd, yEndTop, xStart, yStartTop]]",
@@ -891,7 +891,7 @@
         "medallions": "6236/6236",
         "rubs": "234/239",
         "sajdahs": "15/15",
-        "meanDpCost": 0.565,
+        "meanDpCost": 0.563,
         "flaggedPagesCount": 0
       }
     },
