@@ -751,3 +751,17 @@ ValueError: min() iterable argument is empty
 2026-12-31 14:39:48 [INFO]   [QA-IMG] Saved 6 overlay(s) to D:\editions\coordinates\_qa\shmrly_new
 2026-12-31 14:39:50 [INFO]   [SAVED] D:\editions\coordinates\shmrly_new + manifest.json updated!
 2026-12-31 14:39:50 [INFO] Batch finished in 55.9s.
+2026-12-31 15:05:49 [INFO] Discovered 78 editions in D:\editions
+2026-12-31 15:05:49 [INFO] --- Aligning dedicated edition: shmrly_new (مصحف الشمرلي (الإصدار الثامن)) ---
+2026-12-31 15:05:51 [INFO]   [CALIBRATED] shmrly_new: 1320x2189, family=shmrly, colored=False, crop_box=None, 15-line-grid=True (10/15 samples)
+2026-12-31 15:06:10 [INFO]   Running PAW forced alignment on 521 pages (8 workers)...
+2026-12-31 15:06:18 [INFO]     shmrly_new: 100/521 pages (28.4s)
+2026-12-31 15:06:23 [INFO]     shmrly_new: 200/521 pages (34.0s)
+2026-12-31 15:06:28 [INFO]     shmrly_new: 300/521 pages (39.3s)
+2026-12-31 15:06:34 [INFO]     shmrly_new: 400/521 pages (44.8s)
+2026-12-31 15:06:39 [INFO]     shmrly_new: 500/521 pages (50.0s)
+2026-12-31 15:06:40 [INFO]     shmrly_new: 521/521 pages (50.7s)
+2026-12-31 15:06:40 [INFO]   [QA] shmrly_new: meds=6236/6236, rubs=234/239, sajdahs=15/15, meanDP=0.565, flagged=0 (51.1s)
+2026-12-31 15:06:41 [INFO]   [QA-IMG] Saved 6 overlay(s) to D:\editions\coordinates\_qa\shmrly_new
+2026-12-31 15:06:42 [INFO]   [SAVED] D:\editions\coordinates\shmrly_new + manifest.json updated!
+2026-12-31 15:06:42 [INFO] Batch finished in 53.4s.
